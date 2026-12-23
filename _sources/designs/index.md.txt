@@ -1,0 +1,90 @@
+# Design Catalog
+
+This page is *reference*. Eight FPGA Ethernet images are being brought to one
+standard: four boards, each with two sample transports (libiio **IIOD-UDP sample
+mode** and **VRT49**, VITA 49.2 over UDP), each with the Tick timed-command
+scheduler inside, each proven on hardware by a fail-closed CI job. The images live
+in `tfcollinsinc/vrt49` under `hdl/projects/`; this hub owns the catalog that says,
+per image, what builds it, where it is proven, what rate it must produce and what
+has been shown so far.
+
+The matrix below is **rendered, not written**. `designs/catalog.json` holds one
+entry per image with the vrt49 pin, the project path and make arguments, the
+labgrid place, the receive host, NIC and engine, the expected payload, packet and
+wire rates **with their arithmetic inputs**, the test selectors, the CRO pool, the
+workflow and its inputs, the Tick integration status, and the status with its
+evidence. `datax-designs check` validates the catalog against its schema,
+recomputes every expected rate from its inputs and fails on a mismatch, requires
+the vrt49 pin to equal the one in `sources.json`, and requires the matrix workflow
+to call exactly the workflows the catalog marks callable, at that pin.
+`datax-designs render` writes the fragments under `docs/_generated/`, and CI fails
+when the committed fragments are stale.
+
+## The eight images
+
+Rates are per stream; the AD9081 carries four streams on four links. *Proposed*
+marks numbers computed for an image that has not run. The **ETH-8** column is the
+programme's bar for one image: transport *and* Tick both validated, by the
+definition below. No image meets it yet: the validated rows were validated
+without Tick.
+
+```{include} ../_generated/designs-matrix.md
+```
+
+Status words are the three of {doc}`../requirements-documentation`. *Validated*
+here means the image's transport passed its hardware gates in a CI run through its
+labgrid place, with evidence a reader can open; it mirrors the row of vrt49's
+`support.json` that the catalog names (`support_feature`), and the
+{doc}`../support-matrix` renders that row. *Integration artifacts* covers images
+proven by hand or from a branch but not by a CI run on `main`. *Planned* is
+documented intent, with the arithmetic already fixed so the first measurement has
+something to be compared against.
+
+## What "validated" means for an ETH-8 image
+
+Every image, no exceptions:
+
+1. Boots the exact CI artifacts (bitstream, kernel, device tree, module with
+   matching provenance) through its labgrid place.
+2. Packet rate within 0.1 % of the computed rate. The payload, packet and wire
+   rates are computed **before** measuring and the arithmetic is recorded; the
+   catalog is where it is recorded.
+3. A 60 s zero-loss bracket: host count equals FPGA count, FPGA drop and
+   length-error deltas are 0, NIC error counters are 0, with sent, received and
+   lost reported per stage (FPGA, NIC, kernel, receiver). Loss is never judged with
+   a Python `recvfrom` loop. A 600 s soak runs nightly, not per pull request.
+4. Content: ramp or PRBS bit-exact, plus one live-ADC capture.
+5. An enable-cycle (restart) test.
+6. Tick: a timed-GPIO staircase executed with zero skew, and a Tick-timed stream
+   start at tick T (VRT: the first packet timestamp equals T; IIOD-UDP: the
+   framer's first-beat tick latch equals T).
+7. A `hardware-gate` job that fails unless the hardware leg ran and passed with no
+   skips; a `support.json` row *validated* at tier 2 naming the workflow and the
+   run; `datax-support check support.json --repo-root .` passes.
+
+A skipped check is never a pass. Tick is vendored in vrt49 (`hdl/vendor/tick`,
+`kernel/vendor/tick`, hash-pinned in `TICK_PROVENANCE.md`); the reference
+integration is `hdl/projects/adrv9361z7035_vrt49_sfp/system_bd.tcl` and
+`system_bd_iiod_udp.tcl` (IP `tick_vendor`), and every other image reuses that
+pattern rather than inventing a second one.
+
+## How the images run from here
+
+`.github/workflows/designs.yml` builds its job matrix from the catalog
+(`datax-designs matrix`) and calls vrt49's reusable workflows at the pinned
+revision, one concurrency group per labgrid place, on manual dispatch and
+nightly. Only `hdl-corundum.yml` (ZU11EG) and `hdl-adrv9361-sfp.yml` (Z7035)
+carry a `workflow_call` trigger at the pin, so only those four legs are wired; the
+AD9081 and VCU118 legs are declared in the catalog and held with their reasons
+until their workflows become callable. The hardware gates remain vrt49's own
+(`hardware-gate` jobs); this repository adds no gate of its own and never merges
+on a skipped one.
+
+```{toctree}
+:maxdepth: 1
+
+adrv9009-zu11eg
+adrv9361-z7035
+ad9081-zcu102
+vcu118-daq3
+```

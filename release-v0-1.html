@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="This page is reference. It says which Support Matrix rows the first tagged libdatax release ships on each board, and what must be true to tag it. The plan behind it is milestone V0.1 in plan/plan.yaml (objective O1: ship v0.1 on three boards). Status: confirmed by the owner 2026-12-15 (decision D9 in plan/plan.yaml): three boards, target 2027-01-31, with the ADRV9361-Z7035 timed rows in scope." name="description" />
+
+    <title>Release v0.1 scope &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Roadmap" href="roadmap.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Release v0.1 scope</a><ul>
+<li><a class="reference internal" href="#what-v0-1-is">What v0.1 is</a></li>
+<li><a class="reference internal" href="#rows-per-board">Rows per board</a><ul>
+<li><a class="reference internal" href="#adrv9009-zu11eg-tron-the-reference">ADRV9009-ZU11EG (<code class="docutils literal notranslate"><span class="pre">tron</span></code>, the reference)</a></li>
+<li><a class="reference internal" href="#adrv9009-zc706-nemo">ADRV9009 / ZC706 (<code class="docutils literal notranslate"><span class="pre">nemo</span></code>)</a></li>
+<li><a class="reference internal" href="#adrv9361-z7035-lablp">ADRV9361-Z7035 (<code class="docutils literal notranslate"><span class="pre">lablp</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#not-in-v0-1">Not in v0.1</a></li>
+<li><a class="reference internal" href="#release-criteria">Release criteria</a></li>
+<li><a class="reference internal" href="#dates-proposed">Dates (proposed)</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="release-v0-1-scope">
+<h1>Release v0.1 scope<a class="headerlink" href="#release-v0-1-scope" title="Link to this heading"></a></h1>
+<p>This page is <em>reference</em>. It says which <a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a> rows the first tagged
+libdatax release ships on each board, and what must be true to tag it. The plan
+behind it is milestone <code class="docutils literal notranslate"><span class="pre">V0.1</span></code> in <code class="docutils literal notranslate"><span class="pre">plan/plan.yaml</span></code> (objective O1: ship v0.1 on three
+boards). Status: <strong>confirmed by the owner 2026-12-15</strong> (decision D9 in
+<code class="docutils literal notranslate"><span class="pre">plan/plan.yaml</span></code>): three boards, target 2027-01-31, with the ADRV9361-Z7035 timed
+rows in scope.</p>
+<section id="what-v0-1-is">
+<h2>What v0.1 is<a class="headerlink" href="#what-v0-1-is" title="Link to this heading"></a></h2>
+<p>A tagged libdatax <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> with a changelog, a Python package and <strong>release pins</strong>
+per board and image, after the <a class="reference internal" href="checklists.html"><span class="doc">Phase-Gate and Release Checklists</span></a> release checklist has run once.
+v0.1 claims only what is <em>validated</em> in the support matrix on the release commit;
+everything else on this page is listed so that leaving it out is a decision, not an
+accident. The release procedure and tooling live in libdatax: <code class="docutils literal notranslate"><span class="pre">RELEASING.md</span></code>,
+<code class="docutils literal notranslate"><span class="pre">scripts/release/</span></code> and the <code class="docutils literal notranslate"><span class="pre">release.yml</span></code> workflow.</p>
+</section>
+<section id="rows-per-board">
+<h2>Rows per board<a class="headerlink" href="#rows-per-board" title="Link to this heading"></a></h2>
+<p><em>In</em> rows must be re-validated by libdatax <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> on the release commit.
+<em>Stretch</em> rows ship only if their work lands and validates before the scope freeze
+(below); otherwise they move to v0.2 with no other change to the release.</p>
+<section id="adrv9009-zu11eg-tron-the-reference">
+<h3>ADRV9009-ZU11EG (<code class="docutils literal notranslate"><span class="pre">tron</span></code>, the reference)<a class="headerlink" href="#adrv9009-zu11eg-tron-the-reference" title="Link to this heading"></a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Row</p></th>
+<th class="head"><p>Image</p></th>
+<th class="head"><p>v0.1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>immediate RX/TX streaming</p></td>
+<td><p>stock</p></td>
+<td><p>in</p></td>
+</tr>
+<tr class="row-odd"><td><p>SDK timed control (scheduler, timed tunes, device time)</p></td>
+<td><p>hopcap-sfp</p></td>
+<td><p>in</p></td>
+</tr>
+<tr class="row-even"><td><p>timed GPIO</p></td>
+<td><p>hopcap-sfp</p></td>
+<td><p>in</p></td>
+</tr>
+<tr class="row-odd"><td><p>Talise FHM hop (timed tunes, PLL readback)</p></td>
+<td><p>hopcap-sfp</p></td>
+<td><p>in</p></td>
+</tr>
+<tr class="row-even"><td><p>multi-chip sync (verify only; <code class="docutils literal notranslate"><span class="pre">PHASE_COHERENT</span></code> false)</p></td>
+<td><p>hopcap-sfp</p></td>
+<td><p>in, as verify-only</p></td>
+</tr>
+<tr class="row-odd"><td><p>timed capture, timed TX start, stream gate, timestamps</p></td>
+<td><p>timed-dma</p></td>
+<td><p>in</p></td>
+</tr>
+<tr class="row-even"><td><p>RX mid-stream gating</p></td>
+<td><p>timed-dma</p></td>
+<td><p>stretch (#39)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="adrv9009-zc706-nemo">
+<h3>ADRV9009 / ZC706 (<code class="docutils literal notranslate"><span class="pre">nemo</span></code>)<a class="headerlink" href="#adrv9009-zc706-nemo" title="Link to this heading"></a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Row</p></th>
+<th class="head"><p>Image</p></th>
+<th class="head"><p>v0.1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>immediate RX/TX streaming</p></td>
+<td><p>stock Kuiper</p></td>
+<td><p>in</p></td>
+</tr>
+<tr class="row-odd"><td><p>SDK timed control</p></td>
+<td><p>—</p></td>
+<td><p>out (#11; the ZC706 is a streaming board for the SDK)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="adrv9361-z7035-lablp">
+<h3>ADRV9361-Z7035 (<code class="docutils literal notranslate"><span class="pre">lablp</span></code>)<a class="headerlink" href="#adrv9361-z7035-lablp" title="Link to this heading"></a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Row</p></th>
+<th class="head"><p>Image</p></th>
+<th class="head"><p>v0.1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>immediate RX/TX streaming</p></td>
+<td><p>stock Kuiper</p></td>
+<td><p>in</p></td>
+</tr>
+<tr class="row-odd"><td><p>SDK timed control</p></td>
+<td><p>hopcap <code class="docutils literal notranslate"><span class="pre">adrv9361</span></code> image loaded at runtime (#61)</p></td>
+<td><p>in (D9); validated by the <code class="docutils literal notranslate"><span class="pre">lablp-adrv9361</span></code> leg of <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> (2026-12-07, run 47901867642)</p></td>
+</tr>
+<tr class="row-even"><td><p>timed GPIO through libdatax</p></td>
+<td><p>hopcap <code class="docutils literal notranslate"><span class="pre">adrv9361</span></code> image loaded at runtime (#61)</p></td>
+<td><p>stretch; not tested by the leg (Tick’s own timed GPIO is validated by Tick CI)</p></td>
+</tr>
+<tr class="row-odd"><td><p>FastLock timed tunes</p></td>
+<td><p>hopcap <code class="docutils literal notranslate"><span class="pre">adrv9361</span></code> image loaded at runtime (#61)</p></td>
+<td><p>in (D9) (design: <code class="docutils literal notranslate"><span class="pre">specs/2026-12-06-libdatax-p4-ad936x-fastlock-design.md</span></code>); validated by the <code class="docutils literal notranslate"><span class="pre">lablp-adrv9361</span></code> leg of <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> (2026-12-07, run 47901867642)</p></td>
+</tr>
+<tr class="row-even"><td><p>VRT49 RX streaming through libdatax (public bind API, libdatax sets up the framer; block timestamps from the VRT stamps)</p></td>
+<td><p>hopcap <code class="docutils literal notranslate"><span class="pre">adrv9361</span></code></p></td>
+<td><p>in (D11); needs a vrt49 driver attribute for the PPS period, and a green <code class="docutils literal notranslate"><span class="pre">lablp</span></code> VRT leg (#13, libdatax #47)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Z7035 timed control and FastLock rows are <em>in</em> (D9, 2026-12-15): the owner
+keeps the ADRV9361 in scope for v0.1, so a red <code class="docutils literal notranslate"><span class="pre">lablp-adrv9361</span></code> leg on the release
+commit is a release blocker to debug, not a reason to drop the rows. Timed GPIO
+through libdatax stays <em>stretch</em> until the leg tests it.</p>
+</section>
+</section>
+<section id="not-in-v0-1">
+<h2>Not in v0.1<a class="headerlink" href="#not-in-v0-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>RF-measured evidence of any kind: settle (REQ-TEST-031, #9, #12), phase coherence
+(REQ-TEST-032, #8), scope-vs-PPS staircase (#7). These wait on the RF bench.</p></li>
+<li><p>An external 1PPS into Tick on the Z7035 (#14), by decision D10: there is no PPS
+hardware on the bench. Z7035 Tick time is reset-relative in v0.1, so its timed
+rows are not PPS-disciplined (REQ-HW-002).</p></li>
+<li><p>The network plane and RF-sample offload (P5, P6), by decision D3: the NIC tier,
+RoCEv2 (#72), TX offload and the 100G tier. First-class VRT49 receive through
+libdatax on the Z7035 is <em>in</em> (D11).</p></li>
+<li><p>Public builds of the private dependencies (vrt49, the libiio daqiri fork). v0.1
+builds against the libiio fork pinned in libdatax <code class="docutils literal notranslate"><span class="pre">pins.json</span></code>, which is public.</p></li>
+</ul>
+</section>
+<section id="release-criteria">
+<h2>Release criteria<a class="headerlink" href="#release-criteria" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Every <em>in</em> row green in one <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span> <span class="pre">place=all</span></code> run on the release commit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/release/release_pins.py</span> <span class="pre">check</span></code> clean on that run’s outputs, or each gap
+recorded with its reason in the release checklist. Known gap today: the Kuiper
+legs (ZC706, Z7035) record no boot-file hashes.</p></li>
+<li><p>The <a class="reference internal" href="checklists.html"><span class="doc">Phase-Gate and Release Checklists</span></a> release checklist completed and archived with the release,
+including the timed newcomer walkthrough on real hardware.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> section dated, tag pushed, draft release reviewed and published.</p></li>
+</ol>
+</section>
+<section id="dates-proposed">
+<h2>Dates (proposed)<a class="headerlink" href="#dates-proposed" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Date</p></th>
+<th class="head"><p>What</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2026-12-19</p></td>
+<td><p>Sprint S-2026-12-08 ends: release tooling merged, Z7035 Tick image recipe and FastLock design reviewed</p></td>
+</tr>
+<tr class="row-odd"><td><p>2027-01-15</p></td>
+<td><p>Scope freeze: stretch rows in or moved to v0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>2027-01-22</p></td>
+<td><p>Release-candidate <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> run, pins built, checklist run</p></td>
+</tr>
+<tr class="row-odd"><td><p>2027-01-31</p></td>
+<td><p>Tag <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> (target, to be confirmed)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="roadmap.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Roadmap</a>
+    <div></div>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

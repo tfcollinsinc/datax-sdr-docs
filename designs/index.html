@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="This page is reference. Eight FPGA Ethernet images are being brought to one standard: four boards, each with two sample transports (libiio IIOD-UDP sample mode and VRT49, VITA 49.2 over UDP), each with the Tick timed-command scheduler inside, each proven on hardware by a fail-closed CI job. The images live in tfcollinsinc/vrt49 under hdl/projects/; this hub owns the catalog that says, per image, what builds it, where it is proven, what rate it must produce and what has been shown so far." name="description" />
+
+    <title>Design Catalog &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="../_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ADRV9009-ZU11EG images" href="adrv9009-zu11eg.html" />
+    <link rel="prev" title="Platform Parity" href="../platform-parity.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Design Catalog</a><ul>
+<li><a class="reference internal" href="#the-eight-images">The eight images</a></li>
+<li><a class="reference internal" href="#what-validated-means-for-an-eth-8-image">What “validated” means for an ETH-8 image</a></li>
+<li><a class="reference internal" href="#how-the-images-run-from-here">How the images run from here</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="../index.html">
+      <img class="only-light" src="../_static/logo.svg"/>
+      <img class="only-dark" src="../_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1" checked=""/><div class="collapse"><a class="current reference internal" href="#">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="design-catalog">
+<h1>Design Catalog<a class="headerlink" href="#design-catalog" title="Link to this heading"></a></h1>
+<p>This page is <em>reference</em>. Eight FPGA Ethernet images are being brought to one
+standard: four boards, each with two sample transports (libiio <strong>IIOD-UDP sample
+mode</strong> and <strong>VRT49</strong>, VITA 49.2 over UDP), each with the Tick timed-command
+scheduler inside, each proven on hardware by a fail-closed CI job. The images live
+in <code class="docutils literal notranslate"><span class="pre">tfcollinsinc/vrt49</span></code> under <code class="docutils literal notranslate"><span class="pre">hdl/projects/</span></code>; this hub owns the catalog that says,
+per image, what builds it, where it is proven, what rate it must produce and what
+has been shown so far.</p>
+<p>The matrix below is <strong>rendered, not written</strong>. <code class="docutils literal notranslate"><span class="pre">designs/catalog.json</span></code> holds one
+entry per image with the vrt49 pin, the project path and make arguments, the
+labgrid place, the receive host, NIC and engine, the expected payload, packet and
+wire rates <strong>with their arithmetic inputs</strong>, the test selectors, the CRO pool, the
+workflow and its inputs, the Tick integration status, and the status with its
+evidence. <code class="docutils literal notranslate"><span class="pre">datax-designs</span> <span class="pre">check</span></code> validates the catalog against its schema,
+recomputes every expected rate from its inputs and fails on a mismatch, requires
+the vrt49 pin to equal the one in <code class="docutils literal notranslate"><span class="pre">sources.json</span></code>, and requires the matrix workflow
+to call exactly the workflows the catalog marks callable, at that pin.
+<code class="docutils literal notranslate"><span class="pre">datax-designs</span> <span class="pre">render</span></code> writes the fragments under <code class="docutils literal notranslate"><span class="pre">docs/_generated/</span></code>, and CI fails
+when the committed fragments are stale.</p>
+<section id="the-eight-images">
+<h2>The eight images<a class="headerlink" href="#the-eight-images" title="Link to this heading"></a></h2>
+<p>Rates are per stream; the AD9081 carries four streams on four links. <em>Proposed</em>
+marks numbers computed for an image that has not run. The <strong>ETH-8</strong> column is the
+programme’s bar for one image: transport <em>and</em> Tick both validated, by the
+definition below. No image meets it yet: the validated rows were validated
+without Tick.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Board (place)</p></th>
+<th class="head"><p>Transport</p></th>
+<th class="head"><p>Image</p></th>
+<th class="head"><p>Receive</p></th>
+<th class="head"><p>Expected per stream</p></th>
+<th class="head"><p>Tick</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>ETH-8</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AD9081-FMCA-EBZ / ZCU102 (<code class="docutils literal notranslate"><span class="pre">mini2</span></code>)</p></td>
+<td><p>IIOD-UDP sample mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/ad9081_zcu102_iiod_udp</span></code> (default build)</p></td>
+<td><p>nemo: Intel XL710 in 4x10G mode (i40e), lane enp4s0f3np3 behind the 4xSFP+-to-QSFP breakout; DAQIRI socket engine in the iiodudp network namespace, MTU 9000 (hand run)</p></td>
+<td><p>8.000 Gb/s payload, 111,807 pkt/s, 8.073 Gb/s wire</p></td>
+<td><p>planned</p></td>
+<td><p>integration artifacts</p></td>
+<td><p>not met</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/feat/iiod-udp-ad9081-zcu102/docs/reports/2026-11-12-ad9081-udp-iq-qualification.md" target="_blank">evidence</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>AD9081-FMCA-EBZ / ZCU102 (<code class="docutils literal notranslate"><span class="pre">mini2</span></code>)</p></td>
+<td><p>VRT49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/ad9081_zcu102_vrt49_corundum</span></code> (VRT_PATTERN_ONLY=0)</p></td>
+<td><p>nemo: Intel XL710 in 4x10G mode (i40e), enp4s0f0np0..f3np3 behind the 4xSFP+-to-QSFP breakout; lane map is not identity; vrt49-dpdk-rx –lanes independent (af_xdp, MTU 3046)</p></td>
+<td><p>8.000 Gb/s payload, 336,022 pkt/s, 8.253 Gb/s wire per stream, x4</p></td>
+<td><p>planned</p></td>
+<td><p>integration artifacts</p></td>
+<td><p>not met</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/ad9081_zcu102.md" target="_blank">evidence</a></p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC (<code class="docutils literal notranslate"><span class="pre">tron</span></code>)</p></td>
+<td><p>IIOD-UDP sample mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/adrv9009zu11eg_vrt49_corundum</span></code> (IIOD_UDP_ENABLE=1)</p></td>
+<td><p>nemo: Intel 82599 10G SFP+ (ixgbe), direct point-to-point link from the board’s SFP+; DAQIRI socket engine in the libiio-daqiri-ci container, MTU 1500</p></td>
+<td><p>7.864 Gb/s payload, 675,165 pkt/s, 8.307 Gb/s wire</p></td>
+<td><p>planned</p></td>
+<td><p>validated, T2</p></td>
+<td><p>not met</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/iiod-udp/platforms/zu11eg.md#hardware-runs" target="_blank">evidence</a>, <a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/47409843118" target="_blank">run</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC (<code class="docutils literal notranslate"><span class="pre">tron</span></code>)</p></td>
+<td><p>VRT49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/adrv9009zu11eg_vrt49_corundum</span></code> (default build)</p></td>
+<td><p>nemo: Intel 82599 10G SFP+ (ixgbe), direct point-to-point link from the board’s SFP+; vrt49 SFP qualification capture of hdl-corundum.yml (corundum-hardware-init job)</p></td>
+<td><p>7.864 Gb/s payload, 682,667 pkt/s, 8.378 Gb/s wire</p></td>
+<td><p>planned</p></td>
+<td><p>validated, T2</p></td>
+<td><p>not met</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/hw-results-zu11eg.md" target="_blank">evidence</a>, <a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/47431719504" target="_blank">run</a></p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9361-Z7035 (<code class="docutils literal notranslate"><span class="pre">lablp</span></code>)</p></td>
+<td><p>IIOD-UDP sample mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/adrv9361z7035_vrt49_sfp</span></code> (IIOD_UDP_ENABLE=1)</p></td>
+<td><p>bq: 1G port named by VRT49_SFP_RX_INTERFACE at run time, from the board’s 1G SFP (1000BASE-X); DAQIRI socket engine in the libiio-daqiri-ci container (z7035-socket-mtu1500.yaml), MTU 1500</p></td>
+<td><p>0.640 Gb/s payload, 54,945 pkt/s, 0.676 Gb/s wire</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/adrv9361-tick-examples.md" target="_blank">integration artifacts</a></p></td>
+<td><p>validated, T2</p></td>
+<td><p>not met</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/iiod-udp/platforms/z7035.md#hardware-runs" target="_blank">evidence</a>, <a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/47398217063" target="_blank">run</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9361-Z7035 (<code class="docutils literal notranslate"><span class="pre">lablp</span></code>)</p></td>
+<td><p>VRT49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/adrv9361z7035_vrt49_sfp</span></code> (default build)</p></td>
+<td><p>bq: 1G port named by VRT49_SFP_RX_INTERFACE at run time, from the board’s 1G SFP (1000BASE-X); adrv9361_sfp_hil capture of test_hw_adrv9361_sfp.py (UDP socket on the 1G port), iiod-vrt49 –fabric-config on the runner</p></td>
+<td><p>0.082 Gb/s payload, 10,281 pkt/s, 0.090 Gb/s wire</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/adrv9361-tick-examples.md" target="_blank">integration artifacts</a></p></td>
+<td><p>validated, T2</p></td>
+<td><p>not met</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/how-to/adrv9361-sfp-1g.md#hardware-results" target="_blank">evidence</a>, <a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/47450247256" target="_blank">run</a></p></td>
+</tr>
+<tr class="row-even"><td><p>VCU118 + FMCDAQ3 (<code class="docutils literal notranslate"><span class="pre">nuc</span></code>)</p></td>
+<td><p>IIOD-UDP sample mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/daq3/vcu118_vrt49_100g</span></code> (IIOD_UDP_ENABLE=1)</p></td>
+<td><p>picard: Mellanox ConnectX-5 100G QSFP28 (mlx5, enp101s0np0), direct-attach copper from QSFP1; DAQIRI ibverbs engine (proposed; a kernel socket cannot keep up at this rate)</p></td>
+<td><p>39.467 Gb/s payload, 551,580 pkt/s, 39.829 Gb/s wire (proposed)</p></td>
+<td><p>planned</p></td>
+<td><p>planned</p></td>
+<td><p>not met</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>VCU118 + FMCDAQ3 (<code class="docutils literal notranslate"><span class="pre">nuc</span></code>)</p></td>
+<td><p>VRT49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/daq3/vcu118_vrt49_100g</span></code> (default build)</p></td>
+<td><p>picard: Mellanox ConnectX-5 100G QSFP28 (mlx5, enp101s0np0), direct-attach copper from QSFP1; vrt49-daqiri-rx, DAQIRI ibverbs engine with an mlx5 striding receive queue, MTU 9000</p></td>
+<td><p>39.467 Gb/s payload, 606,955 pkt/s, 39.923 Gb/s wire</p></td>
+<td><p>planned</p></td>
+<td><p>integration artifacts</p></td>
+<td><p>not met</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/vcu118_daq3.md" target="_blank">evidence</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Status words are the three of <a class="reference internal" href="../requirements-documentation.html"><span class="doc">Documentation Requirements</span></a>. <em>Validated</em>
+here means the image’s transport passed its hardware gates in a CI run through its
+labgrid place, with evidence a reader can open; it mirrors the row of vrt49’s
+<code class="docutils literal notranslate"><span class="pre">support.json</span></code> that the catalog names (<code class="docutils literal notranslate"><span class="pre">support_feature</span></code>), and the
+<a class="reference internal" href="../support-matrix.html"><span class="doc">Support Matrix</span></a> renders that row. <em>Integration artifacts</em> covers images
+proven by hand or from a branch but not by a CI run on <code class="docutils literal notranslate"><span class="pre">main</span></code>. <em>Planned</em> is
+documented intent, with the arithmetic already fixed so the first measurement has
+something to be compared against.</p>
+</section>
+<section id="what-validated-means-for-an-eth-8-image">
+<h2>What “validated” means for an ETH-8 image<a class="headerlink" href="#what-validated-means-for-an-eth-8-image" title="Link to this heading"></a></h2>
+<p>Every image, no exceptions:</p>
+<ol class="arabic simple">
+<li><p>Boots the exact CI artifacts (bitstream, kernel, device tree, module with
+matching provenance) through its labgrid place.</p></li>
+<li><p>Packet rate within 0.1 % of the computed rate. The payload, packet and wire
+rates are computed <strong>before</strong> measuring and the arithmetic is recorded; the
+catalog is where it is recorded.</p></li>
+<li><p>A 60 s zero-loss bracket: host count equals FPGA count, FPGA drop and
+length-error deltas are 0, NIC error counters are 0, with sent, received and
+lost reported per stage (FPGA, NIC, kernel, receiver). Loss is never judged with
+a Python <code class="docutils literal notranslate"><span class="pre">recvfrom</span></code> loop. A 600 s soak runs nightly, not per pull request.</p></li>
+<li><p>Content: ramp or PRBS bit-exact, plus one live-ADC capture.</p></li>
+<li><p>An enable-cycle (restart) test.</p></li>
+<li><p>Tick: a timed-GPIO staircase executed with zero skew, and a Tick-timed stream
+start at tick T (VRT: the first packet timestamp equals T; IIOD-UDP: the
+framer’s first-beat tick latch equals T).</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">hardware-gate</span></code> job that fails unless the hardware leg ran and passed with no
+skips; a <code class="docutils literal notranslate"><span class="pre">support.json</span></code> row <em>validated</em> at tier 2 naming the workflow and the
+run; <code class="docutils literal notranslate"><span class="pre">datax-support</span> <span class="pre">check</span> <span class="pre">support.json</span> <span class="pre">--repo-root</span> <span class="pre">.</span></code> passes.</p></li>
+</ol>
+<p>A skipped check is never a pass. Tick is vendored in vrt49 (<code class="docutils literal notranslate"><span class="pre">hdl/vendor/tick</span></code>,
+<code class="docutils literal notranslate"><span class="pre">kernel/vendor/tick</span></code>, hash-pinned in <code class="docutils literal notranslate"><span class="pre">TICK_PROVENANCE.md</span></code>); the reference
+integration is <code class="docutils literal notranslate"><span class="pre">hdl/projects/adrv9361z7035_vrt49_sfp/system_bd.tcl</span></code> and
+<code class="docutils literal notranslate"><span class="pre">system_bd_iiod_udp.tcl</span></code> (IP <code class="docutils literal notranslate"><span class="pre">tick_vendor</span></code>), and every other image reuses that
+pattern rather than inventing a second one.</p>
+</section>
+<section id="how-the-images-run-from-here">
+<h2>How the images run from here<a class="headerlink" href="#how-the-images-run-from-here" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">.github/workflows/designs.yml</span></code> builds its job matrix from the catalog
+(<code class="docutils literal notranslate"><span class="pre">datax-designs</span> <span class="pre">matrix</span></code>) and calls vrt49’s reusable workflows at the pinned
+revision, one concurrency group per labgrid place, on manual dispatch and
+nightly. Only <code class="docutils literal notranslate"><span class="pre">hdl-corundum.yml</span></code> (ZU11EG) and <code class="docutils literal notranslate"><span class="pre">hdl-adrv9361-sfp.yml</span></code> (Z7035)
+carry a <code class="docutils literal notranslate"><span class="pre">workflow_call</span></code> trigger at the pin, so only those four legs are wired; the
+AD9081 and VCU118 legs are declared in the catalog and held with their reasons
+until their workflows become callable. The hardware gates remain vrt49’s own
+(<code class="docutils literal notranslate"><span class="pre">hardware-gate</span></code> jobs); this repository adds no gate of its own and never merges
+on a skipped one.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="../platform-parity.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Platform Parity</a>
+    <a href="adrv9009-zu11eg.html" title="Next document (Alt+Shift+RightArrow)" class="next">ADRV9009-ZU11EG images</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

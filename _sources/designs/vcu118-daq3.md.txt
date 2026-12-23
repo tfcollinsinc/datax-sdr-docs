@@ -1,0 +1,25 @@
+# VCU118 + FMCDAQ3 images
+
+Board: Xilinx VCU118 with the EVAL-FMCDAQ3-EBZ, labgrid place `nuc` (fabric boot
+over JTAG: bitstream, then a MicroBlaze `simpleImage`; the board has no SD or
+flash boot). QSFP1 runs direct-attach copper to picard's Mellanox ConnectX-5; the
+link is up only while the FPGA drives its CMAC. The VRT49 image is
+`hdl/projects/daq3/vcu118_vrt49_100g` in its default UDP mode: both AD9680
+channels at 1233.33 MSPS, 16-bit, 39.47 Gb/s of samples in 8198-byte frames at
+about 607 kpps, received by `vrt49-daqiri-rx` through DAQIRI's raw `ibverbs`
+engine. A kernel socket cannot keep up at this rate, so no socket-engine receive
+is planned for this board.
+
+The VRT49 image is *integration artifacts*: zero loss by hand over 60 s brackets
+with `scripts/vcu118-cold-run.py --daqiri-rx`, but no CI workflow builds or runs
+it (`hdl-vivado.yml` only synthesizes out of context, on dispatch). The RoCEv2
+variant of the same project (`ROCE_ENABLE=1`) is the row vrt49's `support.json`
+marks *validated*; it is a different transport and not one of the eight images.
+The IIOD-UDP image does not exist: its catalog entry is *planned*, with proposed
+inputs (both channels, 8944-byte payloads at MTU 9000, the DAQIRI `ibverbs`
+engine) so the first measurement has a computed rate to be held against. G6 owns
+both legs and a callable VCU118 workflow; the catalog holds them until the vrt49
+pin has it. Tick is *planned* on both.
+
+```{include} ../_generated/designs-vcu118-daq3.md
+```

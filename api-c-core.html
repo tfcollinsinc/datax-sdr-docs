@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Prototype-level specification of libdatax. Semantics follow the API Object Model; this page is the contract implementations are written against (Documentation Requirements: every public symbol appears here before it is implemented)." name="description" />
+
+    <title>C Core API Reference &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "deterministicIds": true},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "deterministicIds": true},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Python Bindings" href="api-python.html" />
+    <link rel="prev" title="API Object Model" href="api-object-model.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">C Core API Reference</a><ul>
+<li><a class="reference internal" href="#types">Types</a></li>
+<li><a class="reference internal" href="#context">Context</a></li>
+<li><a class="reference internal" href="#device">Device</a></li>
+<li><a class="reference internal" href="#stream">Stream</a><ul>
+<li><a class="reference internal" href="#immediate-streaming-semantics">Immediate streaming semantics</a></li>
+<li><a class="reference internal" href="#timed-start-and-stream-gating-p3b">Timed start and stream gating (P3b)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#scheduler">Scheduler</a><ul>
+<li><a class="reference internal" href="#scheduler-semantics">Scheduler semantics</a></li>
+<li><a class="reference internal" href="#abstracting-the-tick-submission-bottleneck">Abstracting the Tick submission bottleneck</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#events">Events</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="c-core-api-reference">
+<h1>C Core API Reference<a class="headerlink" href="#c-core-api-reference" title="Link to this heading"></a></h1>
+<p>Prototype-level specification of <code class="docutils literal notranslate"><span class="pre">libdatax</span></code>. Semantics follow the
+<a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a>; this page is the contract implementations are
+written against (<a class="reference internal" href="requirements-documentation.html"><span class="doc">Documentation Requirements</span></a>: every public symbol
+appears here before it is implemented).</p>
+<p>Conventions: all functions return <code class="docutils literal notranslate"><span class="pre">int</span></code> (0 or negative errno) unless a
+handle or count is the documented return; all handles are opaque; <code class="docutils literal notranslate"><span class="pre">ch</span></code>
+arguments are channel indices, <code class="docutils literal notranslate"><span class="pre">mask</span></code> arguments are channel bitmasks.</p>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">datax_time</span><span class="p">;</span><span class="w">       </span><span class="cm">/* device ticks (see api-object-model) */</span>
+<span class="cp">#define DATAX_TIME_NOW ((datax_time)0)       </span><span class="cm">/* immediate, software path */</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="n">datax_direction</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">DATAX_RX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_TX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">};</span>
+
+<span class="cp">#define DATAX_ERR_LATE (-ETIME)              </span><span class="cm">/* deadline unmeetable at submit */</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="n">datax_cap</span><span class="w"> </span><span class="p">{</span><span class="w">                             </span><span class="cm">/* order matches the capability matrix */</span>
+<span class="w">    </span><span class="n">DATAX_CAP_TIMED_COMMANDS</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_CAP_RX_ARM</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_CAP_TX_ARM</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_CAP_STREAM_GATE</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_CAP_TIMESTAMPS</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_CAP_FASTLOCK_HOP</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_CAP_FHM_HOP</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_CAP_MCS</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_CAP_PHASE_COHERENT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_CAP_NET_OFFLOAD_NIC</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_CAP_NET_OFFLOAD_SAMPLES</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_CAP_COUNT</span>
+<span class="p">};</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">datax_limit</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DATAX_LIMIT_TICK_HZ</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_LIMIT_QUEUE_DEPTH</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_LIMIT_HOP_TABLE_DEPTH</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_LIMIT_GUARD_MARGIN_MS</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_LIMIT_MAX_CHANNELS</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_LIMIT_REPORT_SPACING_US</span><span class="p">,</span><span class="w">          </span><span class="cm">/* min spacing of reported commands (measured) */</span>
+<span class="w">    </span><span class="n">DATAX_LIMIT_HOP_STAGE_US</span><span class="p">,</span><span class="w">               </span><span class="cm">/* measured FHM/fastlock staging round trip */</span>
+<span class="w">    </span><span class="n">DATAX_LIMIT_COUNT</span>
+<span class="p">};</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="n">datax_time_source</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DATAX_TIME_FREE_RUN</span><span class="p">,</span><span class="w">      </span><span class="cm">/* internal clock, never aligned */</span>
+<span class="w">    </span><span class="n">DATAX_TIME_PPS_ALIGNED</span><span class="p">,</span><span class="w">   </span><span class="cm">/* epoch loaded on a fabric PPS edge */</span>
+<span class="w">    </span><span class="n">DATAX_TIME_SOFT_ALIGNED</span><span class="p">,</span><span class="w">  </span><span class="cm">/* aligned to the host clock in software (no PPS) */</span>
+<span class="w">    </span><span class="n">DATAX_TIME_PPS_HOLDOVER</span><span class="w">   </span><span class="cm">/* was PPS-aligned; PPS lost; running on the internal clock */</span>
+<span class="p">};</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">datax_caps_has</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_caps</span><span class="w"> </span><span class="o">*</span><span class="n">caps</span><span class="p">,</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">datax_cap</span><span class="w"> </span><span class="n">cap</span><span class="p">);</span>
+<span class="kt">int</span><span class="w">  </span><span class="nf">datax_caps_get_limit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_caps</span><span class="w"> </span><span class="o">*</span><span class="n">caps</span><span class="p">,</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">datax_limit</span><span class="w"> </span><span class="n">which</span><span class="p">,</span>
+<span class="w">                          </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="o">*</span><span class="n">value</span><span class="p">);</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">datax_event</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="n">datax_event_type</span><span class="w"> </span><span class="n">type</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ticks</span><span class="p">;</span><span class="w">                </span><span class="cm">/* device time of the event, 0 if unknown */</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w">                                </span><span class="cm">/* scheduler sequence id, -1 if none */</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">detail</span><span class="p">;</span><span class="w">                      </span><span class="cm">/* human-readable, valid during the callback */</span>
+<span class="p">};</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="n">datax_completion_status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DATAX_COMPLETION_OK</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_COMPLETION_LATE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_COMPLETION_DROPPED</span><span class="p">,</span><span class="w"> </span><span class="n">DATAX_COMPLETION_FLUSHED</span>
+<span class="p">};</span>
+
+<span class="cp">#define DATAX_VERSION_MAJOR 0                </span><span class="cm">/* mirrored by datax_context_get_version() */</span>
+<span class="cp">#define DATAX_VERSION_MINOR 1</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">datax_caps</span></code> is opaque, like every other handle; a flag reads true only
+when this library can perform the capability on this context, which is
+stricter than “the hardware is present”. Implementations may expose what
+the probe detected through diagnostics (<code class="docutils literal notranslate"><span class="pre">datax</span> <span class="pre">doctor</span></code>), never through
+<code class="docutils literal notranslate"><span class="pre">datax_caps_has</span></code>.</p>
+</section>
+<section id="context">
+<h2>Context<a class="headerlink" href="#context" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w">  </span><span class="nf">datax_context_create_from_uri</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">**</span><span class="n">ctx</span><span class="p">);</span>
+<span class="kt">int</span><span class="w">  </span><span class="nf">datax_context_create_local</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">**</span><span class="n">ctx</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">datax_context_destroy</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">);</span>
+
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">datax_context_get_device_count</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">);</span>
+<span class="kt">int</span><span class="w">  </span><span class="nf">datax_context_get_device</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">,</span>
+<span class="w">                              </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">**</span><span class="n">dev</span><span class="p">);</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">iio_context</span><span class="w"> </span><span class="o">*</span><span class="n">datax_context_get_iio_context</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">);</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">datax_context_get_last_error</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">);</span>
+<span class="kt">int</span><span class="w">  </span><span class="nf">datax_context_get_version</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">,</span>
+<span class="w">                               </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">minor</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">create_from_uri</span></code> accepts any libiio URI (<code class="docutils literal notranslate"><span class="pre">ip:</span></code>, <code class="docutils literal notranslate"><span class="pre">usb:</span></code>, <code class="docutils literal notranslate"><span class="pre">serial:</span></code>,
+<code class="docutils literal notranslate"><span class="pre">local:</span></code>) — the radiohead is remote or local with no other code change.
+Creation runs capability discovery (<a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a>) once and
+caches the result on each device. Only radio families become
+<code class="docutils literal notranslate"><span class="pre">datax_device</span></code> objects (AD936x; the ADRV9009 pair folded into one
+device), in IIO enumeration order; every other IIO device — monitors,
+clock chips, streaming blocks, the Tick scheduler — stays reachable
+through <code class="docutils literal notranslate"><span class="pre">datax_context_get_iio_context()</span></code>.</p>
+</section>
+<section id="device">
+<h2>Device<a class="headerlink" href="#device" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">datax_device_get_name</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">);</span>
+<span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_caps</span><span class="w"> </span><span class="o">*</span><span class="n">datax_device_get_caps</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">);</span>
+
+<span class="cm">/* Radio functions — 'when' is a device time; DATAX_TIME_NOW = immediate. */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_set_frequency</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span>
+<span class="w">                               </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">hz</span><span class="p">,</span><span class="w"> </span><span class="n">datax_time</span><span class="w"> </span><span class="n">when</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_get_frequency</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span>
+<span class="w">                               </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="o">*</span><span class="n">hz</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_set_gain</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span>
+<span class="w">                          </span><span class="kt">double</span><span class="w"> </span><span class="n">db</span><span class="p">,</span><span class="w"> </span><span class="n">datax_time</span><span class="w"> </span><span class="n">when</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_get_gain</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">db</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_set_sample_rate</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<span class="w">                                 </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">sps</span><span class="p">);</span><span class="w">   </span><span class="cm">/* never timed */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_get_sample_rate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<span class="w">                                 </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="o">*</span><span class="n">sps</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_set_bandwidth</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span>
+<span class="w">                               </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">hz</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_get_bandwidth</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span>
+<span class="w">                               </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="o">*</span><span class="n">hz</span><span class="p">);</span>
+
+<span class="cm">/* Hop staging — pre-loads fastlock profiles (Z7035) or the FHM table</span>
+<span class="cm"> * (ZU11EG). Milliseconds-scale, never timed; stage before scheduling. */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_stage_hop_table</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<span class="w">                                 </span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="o">*</span><span class="n">freqs_hz</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+
+<span class="cm">/* Device time */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_get_time</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<span class="w">                          </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="o">*</span><span class="n">ticks</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="o">*</span><span class="n">tick_hz</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_set_time_next_pps</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<span class="w">                                   </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">epoch_ticks</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_get_time_source</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<span class="w">                                 </span><span class="k">enum</span><span class="w"> </span><span class="n">datax_time_source</span><span class="w"> </span><span class="o">*</span><span class="n">src</span><span class="p">);</span>
+
+<span class="cm">/* Multi-chip sync (DATAX_CAP_MCS) */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_run_mcs</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">);</span>
+
+<span class="cm">/* VITA 49 RX: the vrt49 framer as the device's RX path */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">datax_vrt_config</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">local_addr</span><span class="p">;</span><span class="w">     </span><span class="cm">/* this host's IPv4 on the framer's link (required) */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="p">;</span><span class="w">          </span><span class="cm">/* UDP port to receive on; 0: 4991 */</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">local_mac</span><span class="p">;</span><span class="w">      </span><span class="cm">/* NULL: the MAC of local_addr's interface */</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">board_addr</span><span class="p">;</span><span class="w">     </span><span class="cm">/* the framer's source IPv4 (required) */</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">board_mac</span><span class="p">;</span><span class="w">      </span><span class="cm">/* NULL: 02:00:00:00:00:01 */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">board_port</span><span class="p">;</span><span class="w">    </span><span class="cm">/* 0: same as port */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">stream_id</span><span class="p">;</span><span class="w">     </span><span class="cm">/* 0: 0x01000000 */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">mtu</span><span class="p">;</span><span class="w">           </span><span class="cm">/* bytes; 0: keep the framer's */</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pps_source</span><span class="p">;</span><span class="w">     </span><span class="cm">/* NULL: keep the framer's ("tick" on the ADRV9361) */</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">;</span><span class="w">             </span><span class="cm">/* a blocking recv's packet wait; 0: 1000 */</span>
+<span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_bind_vrt</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_vrt_config</span><span class="w"> </span><span class="o">*</span><span class="n">cfg</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_device_unbind_vrt</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A timed <code class="docutils literal notranslate"><span class="pre">set_frequency</span></code> requires a staged hop table containing the target
+frequency; otherwise it returns <code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code> with extended error “frequency
+not staged”.</p>
+<p><strong>Device time and PPS.</strong> Device time is the scheduler’s free-running
+counter on the fabric’s internal clock. It runs, and every timed call
+works, without any PPS. <code class="docutils literal notranslate"><span class="pre">set_time_next_pps(epoch)</span></code> aligns on the next PPS
+edge when the hardware sees one within 2 s, and the source becomes
+<code class="docutils literal notranslate"><span class="pre">PPS_ALIGNED</span></code>. Otherwise it <strong>falls back</strong> instead of failing:</p>
+<ul class="simple">
+<li><p>libdatax aligns to the host clock in software, accurate to about one
+network round trip, and the source becomes <code class="docutils literal notranslate"><span class="pre">SOFT_ALIGNED</span></code>;</p></li>
+<li><p>the call still returns 0;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DATAX_EVT_PPS_LOCK_CHANGE</span></code> fires, naming the fallback.</p></li>
+</ul>
+<p>The software offset is applied wherever device time crosses the API.
+Losing PPS after alignment gives <code class="docutils literal notranslate"><span class="pre">PPS_HOLDOVER</span></code> where the hardware reports a live PPS (the current Tick latches “PPS seen” until reset, so it cannot, tfcollinsinc/tick#39). A PPS that appears later
+never makes time jump; its event only says that a hard alignment is now
+possible. One exception comes from the hardware. If a hard alignment timed out while the
+scheduler still reported a PPS, the scheduler stays armed. A late edge then makes device time
+jump to the epoch. libdatax adopts it: the source becomes <code class="docutils literal notranslate"><span class="pre">PPS_ALIGNED</span></code>, and every command that
+was written and not yet executed completes <code class="docutils literal notranslate"><span class="pre">DROPPED</span></code> with detail “device time jumped on a late
+PPS edge”, with an event. A command falling due in the short window between the edge and its
+adoption can run at the wrong wall time and still report on time. “PPS” means whatever drives the scheduler’s PPS input. On the
+ZU11EG hopcap image, that is an external PPS when one is connected, and
+otherwise Corundum’s free-running PTP second. Either way it is not GNSS
+time unless an external GNSS PPS is wired.</p>
+<p><code class="docutils literal notranslate"><span class="pre">set_time_next_pps</span></code> returns <code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code> while any timed tune is live,
+including one still in the builder (“a timed tune is queued or not yet
+committed; commit and wait for it, or flush, before aligning time”). After
+any change to device time (an alignment, or an adopted late PPS edge), the
+next tune gets a new priming edge, so it needs <code class="docutils literal notranslate"><span class="pre">when</span> <span class="pre">≥</span> <span class="pre">now</span> <span class="pre">+</span> <span class="pre">guard</span> <span class="pre">+</span> <span class="pre">lead</span></code>.
+A late-edge adoption also drops the timed tunes it had not yet written,
+with the same detail.</p>
+<p><strong>Hop staging.</strong> <code class="docutils literal notranslate"><span class="pre">stage_hop_table</span></code> records the set of frequencies a timed
+tune may use (up to <code class="docutils literal notranslate"><span class="pre">DATAX_LIMIT_HOP_TABLE_DEPTH</span></code>). On the ZU11EG it
+enables Talise FHM. The engine is one stage deep, so the scheduler emits a
+priming edge, which lands on the chip’s FHM initial frequency, and keeps
+one frequency staged ahead. Every <em>reported</em> tune is checked by PLL readback; with
+dense hops only every Nth tune reports (to keep the report spacing), and <code class="docutils literal notranslate"><span class="pre">wait()</span></code> on
+an unreported tune returns <code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>. Tunes must be queued in time order, and the
+first tune after staging (or after the hop schedule has run dry, or a timed
+<code class="docutils literal notranslate"><span class="pre">set_frequency</span></code> that needs a new priming edge) needs <code class="docutils literal notranslate"><span class="pre">when</span></code> at least the guard
+margin plus one priming lead ahead, because the scheduler inserts a priming edge
+before it. The priming lead is at least the guard margin, so on the ZU11EG the
+first tune needs <code class="docutils literal notranslate"><span class="pre">when</span> <span class="pre">≥</span> <span class="pre">now</span> <span class="pre">+</span> <span class="pre">20</span> <span class="pre">ms</span></code>; an earlier one is refused with
+<code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code>. A tune whose previous edge is known not to have fired
+completes <code class="docutils literal notranslate"><span class="pre">DROPPED</span></code> (“lands one behind”). A timed <code class="docutils literal notranslate"><span class="pre">set_frequency</span></code> keeps no
+completion; a non-OK outcome raises <code class="docutils literal notranslate"><span class="pre">DATAX_EVT_LATE_COMMAND</span></code> naming the status.
+Staging enables FHM, which briefly restarts the transceiver’s radio, so stage before
+starting streams; libdatax disables FHM again when the context is destroyed. Hops
+need about <code class="docutils literal notranslate"><span class="pre">DATAX_LIMIT_HOP_STAGE_US</span></code> between them. The hop trigger pulse is 10 ms
+wherever the schedule allows, and narrower only between dense hops in the same
+commit. So queue a dense hop sequence in one commit: the first tune of a later
+commit (or a repeated timed <code class="docutils literal notranslate"><span class="pre">set_frequency</span></code>) must be at least 20 ms after the
+previous committed tune. Timed tunes are
+supported on the channels whose chip has its hop trigger wired to the
+scheduler; elsewhere they return <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code> naming the chip.</p>
+<p><strong>FastLock hops (AD936x, ADRV9361-Z7035).</strong> On the AD936x <code class="docutils literal notranslate"><span class="pre">stage_hop_table</span></code>
+stores up to 8 frequencies as AD9361 FastLock profiles, profile k = <code class="docutils literal notranslate"><span class="pre">freqs[k]</span></code>,
+in both the RX and the TX synthesizer: <strong>RX and TX hop together</strong>, and a tune
+on any channel moves both LOs. Staging turns the driver’s FastLock pin control
+off, stores the profiles, recalls profile 0, parks the scheduler’s GPIO lines
+0-2 at code 0 and then sets Profile Pin Select, so those lines (wired to
+CTRL_IN[3:1] on the Z7035 image) select the profile. A tune is one GPIO write
+of the profile’s code at <code class="docutils literal notranslate"><span class="pre">when</span></code>; there is no priming edge, so any tune needs
+only the guard margin. Tunes need <code class="docutils literal notranslate"><span class="pre">DATAX_LIMIT_HOP_STAGE_US</span></code> (15 us) between
+them, and a tune is unreported unless <code class="docutils literal notranslate"><span class="pre">datax_sched_report()</span></code> marks it.
+Restaging while tunes are queued returns <code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code>. While a table is staged an
+immediate <code class="docutils literal notranslate"><span class="pre">set_frequency</span></code> returns <code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code>, because an LO write would turn pin
+select off behind the scheduler; restage, or destroy the context, which turns
+pin select off and restores the driver’s pin-control settings. On a carrier
+whose image does not route the GPIO lines to CTRL_IN, <code class="docutils literal notranslate"><span class="pre">DATAX_CAP_FASTLOCK_HOP</span></code>
+is false and staging returns <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code>.</p>
+<p><strong>MCS.</strong> <code class="docutils literal notranslate"><span class="pre">run_mcs()</span></code> verifies that the JESD204 multi-chip sync sequence
+has completed on every chip. It returns 0 when it has, and <code class="docutils literal notranslate"><span class="pre">-EIO</span></code> naming
+the chip and the FSM state when it has not. It does not resynchronise
+running links. <code class="docutils literal notranslate"><span class="pre">DATAX_CAP_MCS</span></code> means the board supports MCS.
+<code class="docutils literal notranslate"><span class="pre">DATAX_CAP_PHASE_COHERENT</span></code> is a live state. It is true only while MCS has
+completed, the transceivers’ RF PLL phase sync is enabled, and no
+single-chip tune has happened since. Without RF PLL phase sync it stays
+false, because JESD sync alone does not fix the LO phase between chips. This keeps the pre-staged contract explicit rather than
+letting the SDK silently reload profile tables mid-schedule
+(<a class="reference internal" href="timing-synchronization.html"><span class="doc">Timing and Synchronization</span></a>).</p>
+<p><strong>VITA 49 RX.</strong> On images that carry the vrt49 framer (the ADRV9361-Z7035’s
+timed-streaming path, <a class="reference internal" href="platform-adrv9361-z7035.html"><span class="doc">Platform: ADRV9361-Z7035</span></a>),
+<code class="docutils literal notranslate"><span class="pre">datax_device_bind_vrt</span></code> makes the framer the device’s RX path. It does what
+the hopcap lab bring-up does, over libiio:</p>
+<ul class="simple">
+<li><p>binds a UDP receiver on <code class="docutils literal notranslate"><span class="pre">local_addr:port</span></code> first, so the framer never sends
+to a closed port;</p></li>
+<li><p>programs the framer’s UDP endpoint (addresses, ports, MACs, stream ID, MTU);</p></li>
+<li><p>arms the framer’s time base on the PPS it shares with the scheduler and
+waits for it to lock;</p></li>
+<li><p>loads framer second N and device time <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">*</span> <span class="pre">tick_hz</span></code> on the same PPS edge,
+and checks they agree (device time becomes <code class="docutils literal notranslate"><span class="pre">PPS_ALIGNED</span></code>);</p></li>
+<li><p>reads the framer’s sample-time scale and its <strong>measured</strong> beats per PPS
+(<code class="docutils literal notranslate"><span class="pre">v49_tb_pps_period</span></code>), which must lie within the overlay margin of nominal.</p></li>
+</ul>
+<p>From then on RX streams arrive over VRT, one channel (CI16) per stream.
+Stream start enables the framer and stop disables it, and every block’s
+<code class="docutils literal notranslate"><span class="pre">timestamp_ticks</span></code> is the device time of its first sample, converted exactly
+from the framer’s stamp. A lost packet marks the next block discontinuous;
+its time is still its own. It returns <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code> without a scheduler or the
+<code class="docutils literal notranslate"><span class="pre">vrt49_framer</span></code> device, <code class="docutils literal notranslate"><span class="pre">-ENOENT</span></code> on a vrt49 driver without
+<code class="docutils literal notranslate"><span class="pre">v49_tb_pps_period</span></code>, <code class="docutils literal notranslate"><span class="pre">-ETIMEDOUT</span></code> when the time base does not lock, <code class="docutils literal notranslate"><span class="pre">-EIO</span></code>
+when the alignment check or the measured period fails, and <code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code> while an
+RX stream exists or the device is already bound. Re-aligning device time
+afterwards invalidates the binding, so bind again. <code class="docutils literal notranslate"><span class="pre">datax_device_unbind_vrt</span></code>
+returns the RX streams to libiio and disables the framer. Destroying the
+context does the same.</p>
+<p>The board must hold its RX DMA open with every converter channel enabled,
+because the framer taps the packed sample stream. That stays outside the API
+for v0.1 (hopcap’s <code class="docutils literal notranslate"><span class="pre">rx_buffer</span></code> stage).</p>
+</section>
+<section id="stream">
+<h2>Stream<a class="headerlink" href="#stream" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream_config</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="n">datax_direction</span><span class="w"> </span><span class="n">direction</span><span class="p">;</span><span class="w">     </span><span class="cm">/* DATAX_RX or DATAX_TX */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">channel_mask</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">block_samples</span><span class="p">;</span><span class="w">               </span><span class="cm">/* samples per block, per channel */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">block_count</span><span class="p">;</span><span class="w">           </span><span class="cm">/* buffers in flight */</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">cyclic</span><span class="p">;</span><span class="w">                        </span><span class="cm">/* TX: repeat from fabric memory */</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w">  </span><span class="nf">datax_stream_create</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<span class="w">                         </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream_config</span><span class="w"> </span><span class="o">*</span><span class="n">cfg</span><span class="p">,</span>
+<span class="w">                         </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">**</span><span class="n">stream</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">datax_stream_destroy</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">);</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_stream_start</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_stream_start_at</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="n">datax_time</span><span class="w"> </span><span class="n">when</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_stream_stop</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">);</span>
+
+<span class="cm">/* Copying I/O — interleaved int16 I/Q, host order. */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_stream_recv</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">samples</span><span class="p">,</span>
+<span class="w">                      </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_block_info</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_stream_send</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">samples</span><span class="p">,</span>
+<span class="w">                      </span><span class="kt">int</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+
+<span class="cm">/* Zero-copy — borrow the mapped block, return it when done. */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_stream_get_block</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">**</span><span class="n">data</span><span class="p">,</span>
+<span class="w">                           </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_block_info</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_stream_put_block</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">);</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">datax_block_info</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">timestamp_ticks</span><span class="p">;</span><span class="w"> </span><span class="cm">/* first-sample time; 0 = unknown */</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">discontinuous</span><span class="p">;</span><span class="w">                 </span><span class="cm">/* overflow occurred before this block */</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">valid_samples</span><span class="p">;</span><span class="w">               </span><span class="cm">/* reduced by the stripped tag, block 0 */</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<section id="immediate-streaming-semantics">
+<h3>Immediate streaming semantics<a class="headerlink" href="#immediate-streaming-semantics" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Sample layout.</strong> Samples are int16 I/Q in host byte order, in the DMA
+frame order: for each sample instant, the enabled radio channels in
+ascending index, each as I then Q. A “sample” in every count is one such
+instant across all enabled channels. There is no scaling or format
+conversion, so the copying and zero-copy paths share one layout. AD9361
+samples are 12 bits sign-extended in 16.</p></li>
+<li><p><strong>One stream per direction per device.</strong> A second <code class="docutils literal notranslate"><span class="pre">create</span></code> in the same
+direction returns <code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code>. <code class="docutils literal notranslate"><span class="pre">cyclic</span></code> is TX only and forces
+<code class="docutils literal notranslate"><span class="pre">block_count</span></code> to 1.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">recv</span></code></strong> copies up to <code class="docutils literal notranslate"><span class="pre">samples</span></code> instants and returns the number copied
+(&gt; 0), or <code class="docutils literal notranslate"><span class="pre">-ETIMEDOUT</span></code> if nothing arrived within <code class="docutils literal notranslate"><span class="pre">timeout_ms</span></code>. Any
+<code class="docutils literal notranslate"><span class="pre">samples</span></code> value works with any block size: the stream keeps a cursor
+into the current block. <code class="docutils literal notranslate"><span class="pre">info</span></code> describes the first block the call
+touched.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">send</span></code></strong>, one-shot: fills blocks and enqueues each full one; a final
+partial block waits for the next <code class="docutils literal notranslate"><span class="pre">send</span></code>, or is padded with zeros by
+<code class="docutils literal notranslate"><span class="pre">stop()</span></code>. Cyclic: exactly one <code class="docutils literal notranslate"><span class="pre">send</span></code> of at most <code class="docutils literal notranslate"><span class="pre">block_samples</span></code>; exactly
+those <code class="docutils literal notranslate"><span class="pre">samples</span></code> instants repeat until <code class="docutils literal notranslate"><span class="pre">stop()</span></code>; a second <code class="docutils literal notranslate"><span class="pre">send</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code>. A cyclic stream starts transmitting at that <code class="docutils literal notranslate"><span class="pre">send</span></code>, not at
+<code class="docutils literal notranslate"><span class="pre">start()</span></code>, so enable errors surface there.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">get_block</span></code>/<code class="docutils literal notranslate"><span class="pre">put_block</span></code></strong>: RX lends the next filled block, TX lends a
+free one. Blocks go back in the order they were lent (<code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>
+otherwise, and for a pointer that is not a lent block). When every block
+is lent, <code class="docutils literal notranslate"><span class="pre">get_block</span></code> returns <code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code>, and a failed <code class="docutils literal notranslate"><span class="pre">get_block</span></code> sets
+<code class="docutils literal notranslate"><span class="pre">*data</span></code> to NULL. <code class="docutils literal notranslate"><span class="pre">stop()</span></code> invalidates every lent block. Mixing copying
+and zero-copy calls on one stream returns <code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">send</span></code> return value</strong>: the number of instants accepted. It is a
+partial count when the wait for a free block timed out after some data
+was taken, and <code class="docutils literal notranslate"><span class="pre">-ETIMEDOUT</span></code> when none was.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">timeout_ms</span></code></strong>: &lt; 0 waits forever, 0 polls, &gt; 0 waits up to that long.
+The bound is approximate: a single libiio block operation waits up to
+the libiio context timeout in force when the stream was created, on
+both the binary and the legacy <code class="docutils literal notranslate"><span class="pre">iiod</span></code> protocol. Polling with 0 is
+unreliable over a binary-protocol <code class="docutils literal notranslate"><span class="pre">iiod</span></code> until a libiio fix lands
+(datax_sdk_sdr#26).</p></li>
+<li><p><strong>Start and stop.</strong> Starting a started stream returns <code class="docutils literal notranslate"><span class="pre">-EALREADY</span></code>;
+stopping a stopped stream returns 0. A later <code class="docutils literal notranslate"><span class="pre">start()</span></code> begins afresh.
+One-shot TX <code class="docutils literal notranslate"><span class="pre">stop()</span></code> drains: it returns 0 once every sample passed to
+<code class="docutils literal notranslate"><span class="pre">send</span></code> has reached the DMA, or <code class="docutils literal notranslate"><span class="pre">-ETIMEDOUT</span></code> (after disabling anyway) if
+a block did not drain within the context timeout. RX <code class="docutils literal notranslate"><span class="pre">stop()</span></code> also
+drains its queued blocks, stopping at the first failure. A stalled
+stream therefore makes <code class="docutils literal notranslate"><span class="pre">stop()</span></code>, <code class="docutils literal notranslate"><span class="pre">destroy()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">datax_context_destroy()</span></code> wait up to one context timeout; with an
+infinite context timeout they can block.</p></li>
+<li><p><strong>Lifetime.</strong> <code class="docutils literal notranslate"><span class="pre">datax_context_destroy()</span></code> destroys the context’s streams;
+stream handles are invalid afterwards. Drain results are reported only
+by <code class="docutils literal notranslate"><span class="pre">stop()</span></code>; <code class="docutils literal notranslate"><span class="pre">destroy()</span></code> drains but returns nothing.</p></li>
+<li><p><strong>Threads.</strong> A stream is driven by one thread at a time. Stream I/O
+does not take the context lock (only claiming and releasing the
+device’s per-direction slot does), so separate streams can run on
+separate threads. The last error is per context and shared by every
+thread using that context.</p></li>
+<li><p><strong>Mode latch.</strong> A stream’s copying-or-zero-copy mode is fixed by its
+first <code class="docutils literal notranslate"><span class="pre">recv</span></code>/<code class="docutils literal notranslate"><span class="pre">send</span></code>/<code class="docutils literal notranslate"><span class="pre">get_block</span></code>/<code class="docutils literal notranslate"><span class="pre">put_block</span></code> call, even one that fails.</p></li>
+<li><p><strong>Overflow.</strong> When the converter core reports a DMA overflow, the next RX
+block is marked <code class="docutils literal notranslate"><span class="pre">discontinuous</span></code>. Streams started with <code class="docutils literal notranslate"><span class="pre">start_at</span></code> differ:
+see “After an overflow” under <code class="docutils literal notranslate"><span class="pre">timestamp_ticks</span></code>. Over GigE this is the normal case at
+native rates. Where the core’s status cannot be read, <code class="docutils literal notranslate"><span class="pre">discontinuous</span></code> is
+always false and <code class="docutils literal notranslate"><span class="pre">datax</span> <span class="pre">doctor</span></code> says detection is unavailable.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">timestamp_ticks</span></code></strong> (P3b, implemented in libdatax; on an image whose Tick
+has no <code class="docutils literal notranslate"><span class="pre">stream_gate_map</span></code> it stays 0 and <code class="docutils literal notranslate"><span class="pre">start_at()</span></code> returns <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code>):</p>
+<ul>
+<li><p><strong>Block 0 of each release is hardware-stamped.</strong> The release is the
+opening of a <code class="docutils literal notranslate"><span class="pre">start_at</span></code>. libdatax checks the tag’s magic and flags,
+strips the 32-byte header as whole frames (<code class="docutils literal notranslate"><span class="pre">ceil(32</span> <span class="pre">/</span> <span class="pre">frame_bytes)</span></code>:
+8, 4 or 2 frames at 2, 4 or 8 converters, and 3 frames at 6) and
+reduces <code class="docutils literal notranslate"><span class="pre">valid_samples</span></code> by that count. The overwritten samples are
+lost, not shifted. <code class="docutils literal notranslate"><span class="pre">timestamp_ticks</span></code> is the time of the first
+returned sample: the opening command’s tick plus
+<code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">stripped</span> <span class="pre">frames)</span> <span class="pre">/</span> <span class="pre">sample_rate</span></code>. The fabric drops the first
+sample after a gap. A fixed per-image fabric release latency (about
+18 device clocks on the ZU11EG) comes on top, and the platform page
+states its measured value.</p></li>
+<li><p><strong>Later blocks are derived:</strong> <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">+</span> <span class="pre">round(samples_since_release</span> <span class="pre">×</span> <span class="pre">tick_hz</span> <span class="pre">/</span> <span class="pre">sample_rate)</span></code>. These are exact only at the device rate;
+the rounding is the caller’s to allow for.</p></li>
+<li><p><strong>After an overflow.</strong> The <code class="docutils literal notranslate"><span class="pre">block_count</span></code> blocks enqueued before T are
+filled back to back from the release, so they keep their timestamps
+and are not marked <code class="docutils literal notranslate"><span class="pre">discontinuous</span></code>.</p>
+<ul>
+<li><p>An overflow detected while those blocks are dequeued is attributed
+to block <code class="docutils literal notranslate"><span class="pre">block_count</span></code>, the first block re-armed after the release.</p></li>
+<li><p>From that block on, every block reads <code class="docutils literal notranslate"><span class="pre">timestamp_ticks</span> <span class="pre">=</span> <span class="pre">0</span></code>
+(“unknown”) with <code class="docutils literal notranslate"><span class="pre">discontinuous</span></code> set, until the next <code class="docutils literal notranslate"><span class="pre">start_at</span></code>
+re-anchors.</p></li>
+<li><p>A bandwidth gap inside the pre-T blocks is therefore reported only
+from block <code class="docutils literal notranslate"><span class="pre">block_count</span></code>.</p></li>
+<li><p>A lost block (a failed read on the network path) marks the
+stream’s timestamps unknown at once.</p></li>
+</ul>
+</li>
+<li><p><strong>Ring depth.</strong> The rule above assumes the server’s kernel ring holds
+the stream’s <code class="docutils literal notranslate"><span class="pre">block_count</span></code> blocks. A network context’s iiod (v0,
+Kuiper) keeps 4, so a timed RX <code class="docutils literal notranslate"><span class="pre">start_at</span></code> over the network with
+<code class="docutils literal notranslate"><span class="pre">block_count</span> <span class="pre">&gt;</span> <span class="pre">4</span></code> returns <code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>.</p></li>
+<li><p>A stream started with <code class="docutils literal notranslate"><span class="pre">start()</span></code> is untagged: always 0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DATAX_CAP_TIMESTAMPS</span></code> means exactly “block 0 of each release is
+hardware-stamped”.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="timed-start-and-stream-gating-p3b">
+<h3>Timed start and stream gating (P3b)<a class="headerlink" href="#timed-start-and-stream-gating-p3b" title="Link to this heading"></a></h3>
+<p><em>Implemented in libdatax (P3b S3, S4). The symbols return <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code> on an
+image whose Tick has no <code class="docutils literal notranslate"><span class="pre">stream_gate_map</span></code>; the <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> ZU11EG image has
+one. Its capability rows flip at P3b phase exit (<a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a>).</em> The mechanism is per board
+(<a class="reference internal" href="streaming-model.html"><span class="doc">Streaming Model</span></a>): on the ZU11EG a Tick <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> level drives
+a fabric gate beside the DMA; on the AD9081 a <code class="docutils literal notranslate"><span class="pre">data_offload</span></code> is armed and
+released. The contract below is the same for both.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">datax_stream_start_at(stream,</span> <span class="pre">T)</span></code></strong> — the first RX sample, or the first
+TX sample on the DAC, is the sample at device time T.</p>
+<ul class="simple">
+<li><p><em>Sequence:</em> close the gate, arm the DMA, open at T. All buffers are
+enqueued (RX) or loaded (TX: every block for streaming TX, the one
+buffer for cyclic TX) <strong>before</strong> T. The stream is <code class="docutils literal notranslate"><span class="pre">started</span></code> at once;
+<code class="docutils literal notranslate"><span class="pre">recv</span></code> blocks until data arrives.</p></li>
+<li><p><em>Guard margin:</em> T closer than the guard margin (queryable via caps;
+default 10 ms) returns <code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code> from <code class="docutils literal notranslate"><span class="pre">start_at</span></code>. The execute-now
+setup commands are exempt from the margin.</p></li>
+<li><p><em>Late at dispatch:</em> if the opening command is late when Tick dispatches
+it, <code class="docutils literal notranslate"><span class="pre">DATAX_EVT_LATE_COMMAND</span></code> is raised, the stream is marked failed and
+<code class="docutils literal notranslate"><span class="pre">recv</span></code>/<code class="docutils literal notranslate"><span class="pre">send</span></code> return <code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code>. The capture never starts shifted.</p></li>
+<li><p><em><code class="docutils literal notranslate"><span class="pre">stop()</span></code> on an armed stream</em> cancels the stream’s queued gate commands,
+the pending opening command included, and forces the gate open (the
+reset state). It then tears down as usual. Other commands already
+queued on the scheduler are kept. A
+later <code class="docutils literal notranslate"><span class="pre">start()</span></code> therefore finds the gate open; a later <code class="docutils literal notranslate"><span class="pre">start_at</span></code>
+repeats the sequence. <code class="docutils literal notranslate"><span class="pre">start()</span></code> also forces the gate open first, so a
+crashed earlier process cannot leave it closed.</p></li>
+<li><p><em>Latency:</em> the gate opens a fixed CDC latency after tick T, plus or
+minus one device clock (the tick and device clocks are asynchronous).</p></li>
+<li><p><em>TX preload:</em> TX data is loaded before <code class="docutils literal notranslate"><span class="pre">start_at</span></code> by copy-mode
+<code class="docutils literal notranslate"><span class="pre">datax_stream_send()</span></code> on an <strong>unstarted</strong> TX stream.</p>
+<ul>
+<li><p>It fills up to <code class="docutils literal notranslate"><span class="pre">block_count</span></code> blocks, or one cyclic buffer, and
+enqueues nothing.</p></li>
+<li><p>When the blocks are full it returns a partial count, or <code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code> if
+it took nothing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start_at</span></code> transmits the preload from T. An untimed <code class="docutils literal notranslate"><span class="pre">start()</span></code>
+transmits it at once.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_block</span></code> / <code class="docutils literal notranslate"><span class="pre">put_block</span></code> cannot preload.</p></li>
+</ul>
+</li>
+<li><p><em>Errors:</em></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code> without <code class="docutils literal notranslate"><span class="pre">DATAX_CAP_RX_ARM</span></code> / <code class="docutils literal notranslate"><span class="pre">DATAX_CAP_TX_ARM</span></code> for the
+direction;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code> for TX <code class="docutils literal notranslate"><span class="pre">start_at</span></code> with a partial channel mask on images
+that restrict it;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code> for TX <code class="docutils literal notranslate"><span class="pre">start_at</span></code> with nothing preloaded (“preload with
+send() first”);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-EALREADY</span></code> on a started stream.</p></li>
+</ul>
+</li>
+<li><p><em>TX:</em> non-cyclic TX over a network context cannot feed native rates and
+underflows (<code class="docutils literal notranslate"><span class="pre">DATAX_EVT_STREAM_UNDERFLOW</span></code>) after the preloaded blocks
+drain; cyclic TX preloads one buffer and does not.</p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">datax_sched_queue_stream_gate(sched,</span> <span class="pre">when,</span> <span class="pre">stream,</span> <span class="pre">enable)</span></code></strong> — gate a
+running stream on or off on a tick boundary.</p>
+<ul class="simple">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">when</span></code> before the stream’s <code class="docutils literal notranslate"><span class="pre">start_at</span></code> T returns <code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>.</p></li>
+<li><p>The stream must have been started with <code class="docutils literal notranslate"><span class="pre">start_at</span></code>; otherwise it returns
+<code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code> (“stream is not in timed mode; use start_at”), because an
+untimed stream ignores the level.</p></li>
+<li><p>Requires <code class="docutils literal notranslate"><span class="pre">DATAX_CAP_STREAM_GATE</span></code>, else <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code>. The usual guard
+margin and late rules of the scheduler apply.</p></li>
+<li><p><strong>TX gating</strong> (supported on the ZU11EG): a burst is <code class="docutils literal notranslate"><span class="pre">gate(t1,</span> <span class="pre">true)</span></code>
+then <code class="docutils literal notranslate"><span class="pre">gate(t2,</span> <span class="pre">false)</span></code>. While closed the DAC outputs zero, but the TX
+FIFO keeps being read: the buffer is muted, not paused, and stays
+time-aligned. A cyclic buffer resumes at the sample it would have
+reached anyway. A true pause behind the ZU11EG’s DDR <code class="docutils literal notranslate"><span class="pre">axi_dacfifo</span></code>
+corrupts samples.</p></li>
+<li><p><strong>RX mid-stream gating returns <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code> on the ZU11EG</strong> (“RX gating
+needs a DMA with end-of-burst (tlast) on this image”): the RX DMA has
+no end-of-burst, so a closing gate cannot end a block, and later
+timestamps would be wrong. RX opens once per <code class="docutils literal notranslate"><span class="pre">start_at</span></code> and closes only
+at <code class="docutils literal notranslate"><span class="pre">stop</span></code>. Platforms with an end-of-burst DMA may allow it, with one
+tagged block per opening. The platform page states the per-board
+position.</p></li>
+</ul>
+</section>
+</section>
+<section id="scheduler">
+<h2>Scheduler<a class="headerlink" href="#scheduler" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w">  </span><span class="nf">datax_sched_create</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">**</span><span class="n">sched</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">datax_sched_destroy</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">);</span>
+
+<span class="cm">/* Queue builders — accumulate client-side, in timestamp order. Each</span>
+<span class="cm"> * returns a sequence id for completion matching. */</span>
+<span class="kt">long</span><span class="w"> </span><span class="nf">datax_sched_queue_gpio</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">,</span><span class="w"> </span><span class="n">datax_time</span><span class="w"> </span><span class="n">when</span><span class="p">,</span>
+<span class="w">                            </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">mask</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+<span class="kt">long</span><span class="w"> </span><span class="nf">datax_sched_queue_marker</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">,</span><span class="w"> </span><span class="n">datax_time</span><span class="w"> </span><span class="n">when</span><span class="p">,</span>
+<span class="w">                              </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width_ticks</span><span class="p">);</span>
+<span class="kt">long</span><span class="w"> </span><span class="nf">datax_sched_queue_tune</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">,</span><span class="w"> </span><span class="n">datax_time</span><span class="w"> </span><span class="n">when</span><span class="p">,</span>
+<span class="w">                            </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">hz</span><span class="p">);</span>
+<span class="kt">long</span><span class="w"> </span><span class="nf">datax_sched_queue_stream_gate</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">,</span><span class="w"> </span><span class="n">datax_time</span><span class="w"> </span><span class="n">when</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_stream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">enable</span><span class="p">);</span>
+
+<span class="cm">/* Mark an already-queued command (by its seq) to report completion. */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_sched_report</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">seq</span><span class="p">);</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_sched_commit</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_sched_flush</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">);</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_sched_wait</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">seq</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">,</span>
+<span class="w">                     </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_completion</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_sched_get_completions</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_sched</span><span class="w"> </span><span class="o">*</span><span class="n">sched</span><span class="p">,</span>
+<span class="w">                                </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_completion</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">max</span><span class="p">,</span>
+<span class="w">                                </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">count</span><span class="p">);</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">datax_completion</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span>
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="n">datax_completion_status</span><span class="w"> </span><span class="n">status</span><span class="p">;</span><span class="w">  </span><span class="cm">/* OK, LATE, DROPPED, FLUSHED */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">requested_ticks</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">executed_ticks</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<section id="scheduler-semantics">
+<h3>Scheduler semantics<a class="headerlink" href="#scheduler-semantics" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>One scheduler per device.</strong> A second <code class="docutils literal notranslate"><span class="pre">datax_sched_create</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code>. A timed device call (<code class="docutils literal notranslate"><span class="pre">set_frequency</span></code> with a <code class="docutils literal notranslate"><span class="pre">when</span></code>) uses the
+device’s scheduler and creates it if needed. The scheduler hardware is
+exclusive, so other users of the board’s scheduler (applications,
+<code class="docutils literal notranslate"><span class="pre">iio_attr</span></code>) must not run at the same time.</p></li>
+<li><p><strong>Commits stream.</strong> <code class="docutils literal notranslate"><span class="pre">commit()</span></code> accepts any number of queued commands.
+The poller then keeps the hardware queue topped up in timestamp order,
+leaving one entry spare. A command that the host could not write before
+its timestamp minus the guard margin completes <code class="docutils literal notranslate"><span class="pre">DATAX_COMPLETION_LATE</span></code>
+(detail “host could not keep the queue fed”) and is never written. A
+command already inside the guard margin when <code class="docutils literal notranslate"><span class="pre">commit()</span></code> is called makes
+<code class="docutils literal notranslate"><span class="pre">commit()</span></code> return <code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code>. The same is true of a spacing
+violation, which returns <code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>. In either case <strong>the whole uncommitted
+batch is discarded</strong>: nothing in it is written, and its sequence ids are
+no longer known to <code class="docutils literal notranslate"><span class="pre">wait()</span></code>.</p></li>
+<li><p><strong>Late never executes silently.</strong> Commands are queued with drop-on-late.
+A command the hardware finds late completes <code class="docutils literal notranslate"><span class="pre">LATE</span></code> (when reported) and
+is counted, and the count raises <code class="docutils literal notranslate"><span class="pre">DATAX_EVT_LATE_COMMAND</span></code>.</p></li>
+<li><p><strong>Reporting is sparse and spaced.</strong> Only commands marked with
+<code class="docutils literal notranslate"><span class="pre">datax_sched_report()</span></code> produce a completion; <code class="docutils literal notranslate"><span class="pre">queue_tune</span></code> marks its hop
+edge itself. The scheduler hardware holds a reported command while its
+single completion slot is unacknowledged, then records it as on time
+(tfcollinsinc/tick#38). So <code class="docutils literal notranslate"><span class="pre">commit()</span></code> refuses, with <code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>, reported
+commands closer together than <code class="docutils literal notranslate"><span class="pre">DATAX_LIMIT_REPORT_SPACING_US</span></code>, a value
+measured when the scheduler is created. A completion drained later than
+the next reported command’s time marks that command <code class="docutils literal notranslate"><span class="pre">LATE</span></code>, with detail
+“poller lagged”. <code class="docutils literal notranslate"><span class="pre">wait(seq)</span></code> on a command that was not reported returns
+<code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>. A reported command whose completion is proven lost completes
+<code class="docutils literal notranslate"><span class="pre">DROPPED</span></code>, with detail naming the scheduler’s overflow count. It is
+proven lost when its time has passed, the completion slot has been seen
+empty since, and no record arrived. Until that is proven, <code class="docutils literal notranslate"><span class="pre">wait()</span></code>
+returns <code class="docutils literal notranslate"><span class="pre">-ETIMEDOUT</span></code>.</p></li>
+<li><p><strong>The implicit scheduler lives as long as the context.</strong> After a timed
+device call has created it, <code class="docutils literal notranslate"><span class="pre">datax_sched_create</span></code> on that device returns
+<code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code> until the context is destroyed.</p></li>
+<li><p><strong>Reserved lines.</strong> On platforms where scheduler GPIO lines trigger or
+select hops (ZU11EG: the FHM trigger; AD936x with FastLock: lines 0-2),
+<code class="docutils literal notranslate"><span class="pre">queue_gpio</span></code> refuses a mask that touches them (<code class="docutils literal notranslate"><span class="pre">-EINVAL</span></code>); only
+<code class="docutils literal notranslate"><span class="pre">queue_tune</span></code> drives them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">queue_stream_gate</span></code> and <code class="docutils literal notranslate"><span class="pre">stream_start_at</span></code> return <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code> on a
+platform or image without timed-stream hardware (ZU11EG: only the
+<code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> image has it); see “Timed start and stream gating” above.</p></li>
+</ul>
+</section>
+<section id="abstracting-the-tick-submission-bottleneck">
+<h3>Abstracting the Tick submission bottleneck<a class="headerlink" href="#abstracting-the-tick-submission-bottleneck" title="Link to this heading"></a></h3>
+<p>This section exists because the current kernel interface shapes the API.
+Today, the Tick IIO driver accepts <strong>one 48-byte descriptor per sysfs
+attribute write</strong> (a CSV of twelve 32-bit words) and reports completions
+through a <strong>polled one-entry window</strong> with no interrupt. Naive per-call
+submission would bottleneck and lose completions. The SDK therefore:</p>
+<ul class="simple">
+<li><p><strong>batches</strong> — <code class="docutils literal notranslate"><span class="pre">queue_*</span></code> builders accumulate descriptors client-side,
+sorted by timestamp; <code class="docutils literal notranslate"><span class="pre">commit()</span></code> hands the batch to the scheduler’s
+thread, which streams it into the hardware queue in timestamp order,
+keeping one entry spare (see “Scheduler semantics”);</p></li>
+<li><p><strong>polls centrally</strong> — the same thread drains the completion window into
+a per-scheduler completion table, acking each entry, and delivers
+events; <code class="docutils literal notranslate"><span class="pre">wait</span></code>/<code class="docutils literal notranslate"><span class="pre">get_completions</span></code> read the table and never race the
+hardware window. Event callbacks run on that thread, so a callback must
+not call <code class="docutils literal notranslate"><span class="pre">datax_sched_wait</span></code> (it returns <code class="docutils literal notranslate"><span class="pre">-EDEADLK</span></code>);</p></li>
+<li><p><strong>stays replaceable</strong> — the builder/commit shape is exactly what a
+future kernel fast path (chardev bulk submit, IRQ-driven completions —
+a Tick roadmap item) wants. When it lands, <code class="docutils literal notranslate"><span class="pre">commit()</span></code> becomes one
+ioctl and the poller thread retires, <strong>with no API change</strong>.</p></li>
+</ul>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant App
+    participant SDK as libdatax
+    participant DRV as Tick IIO driver
+    participant HW as scheduler (fabric)
+
+    App-&gt;&gt;SDK: queue_tune / queue_gpio / ... (client-side, sorted)
+    App-&gt;&gt;SDK: commit()
+    SDK-&gt;&gt;DRV: descriptor writes, back-to-back, one pass
+    DRV-&gt;&gt;HW: 48-byte descriptors → command FIFO
+    HW--&gt;&gt;DRV: completions (polled one-entry window)
+    loop SDK poller thread
+        SDK-&gt;&gt;DRV: drain + ack window
+        SDK-&gt;&gt;SDK: append to completion ring
+    end
+    App-&gt;&gt;SDK: wait(seq) / get_completions()
+    SDK--&gt;&gt;App: {seq, status, requested, executed}
+    </pre><p>Rates that fit this design: hundreds of commands per commit at
+millisecond cadence — hop schedules, TDD frames, capture batches. Not
+per-sample control (<a class="reference internal" href="non-goals.html"><span class="doc">Non-Goals</span></a>).</p>
+</section>
+</section>
+<section id="events">
+<h2>Events<a class="headerlink" href="#events" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">datax_event_type</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DATAX_EVT_LATE_COMMAND</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_EVT_QUEUE_OVERFLOW</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_EVT_STREAM_OVERFLOW</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_EVT_STREAM_UNDERFLOW</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATAX_EVT_PPS_LOCK_CHANGE</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">datax_event_cb</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_event</span><span class="w"> </span><span class="o">*</span><span class="n">evt</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">user</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">datax_context_set_event_callback</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">datax_context</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">,</span>
+<span class="w">                                     </span><span class="n">datax_event_cb</span><span class="w"> </span><span class="n">cb</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">user</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Callbacks fire on the SDK’s poller thread and must not block; a NULL
+callback disables delivery (errors remain visible through return codes
+and completions). One exception: when the device has no scheduler,
+<code class="docutils literal notranslate"><span class="pre">DATAX_EVT_PPS_LOCK_CHANGE</span></code> from <code class="docutils literal notranslate"><span class="pre">set_time_next_pps</span></code> or <code class="docutils literal notranslate"><span class="pre">get_time</span></code> fires
+synchronously on the calling thread, inside that call. Destroying the
+scheduler or the context from a callback is ignored (both calls return
+<code class="docutils literal notranslate"><span class="pre">void</span></code>); destroy them from another thread. The same holds for streams. On the poller thread
+<code class="docutils literal notranslate"><span class="pre">datax_stream_stop()</span></code> returns <code class="docutils literal notranslate"><span class="pre">-EDEADLK</span></code> with a last error.
+<code class="docutils literal notranslate"><span class="pre">datax_stream_destroy()</span></code> is refused: it returns <code class="docutils literal notranslate"><span class="pre">void</span></code> and leaves the
+stream valid, so the caller must destroy it again from another thread or
+it leaks. Freeing there could run a pending hook on freed memory.</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="api-object-model.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">API Object Model</a>
+    <a href="api-python.html" title="Next document (Alt+Shift+RightArrow)" class="next">Python Bindings</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

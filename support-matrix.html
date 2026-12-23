@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="This page is reference. One table lists, per hardware platform, every feature a repository claims for it, which repository backs the claim, at which test tier of Test Requirements, and where the evidence is. Status words are the three of Documentation Requirements: validated, integration artifacts, planned." name="description" />
+
+    <title>Support Matrix &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Platform Parity" href="platform-parity.html" />
+    <link rel="prev" title="Platform: ADRV9009 on ZC706" href="platform-adrv9009-zc706.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Support Matrix</a><ul>
+<li><a class="reference internal" href="#projects">Projects</a></li>
+<li><a class="reference internal" href="#by-platform">By platform</a></li>
+<li><a class="reference internal" href="#what-validated-means-here">What “validated” means here</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="support-matrix">
+<h1>Support Matrix<a class="headerlink" href="#support-matrix" title="Link to this heading"></a></h1>
+<p>This page is <em>reference</em>. One table lists, per hardware platform, every
+feature a repository claims for it, which repository backs the claim,
+at which test tier of <a class="reference internal" href="requirements-test.html"><span class="doc">Test Requirements</span></a>, and where the evidence
+is. Status words are the three of <a class="reference internal" href="requirements-documentation.html"><span class="doc">Documentation Requirements</span></a>:
+<em>validated</em>, <em>integration artifacts</em>, <em>planned</em>.</p>
+<p>The table is <strong>rendered, not written</strong>. Each repository owns a
+<code class="docutils literal notranslate"><span class="pre">support.json</span></code> manifest that its own CI checks fail-closed (a
+<em>validated</em> row must name a workflow that exists there and link
+durable evidence). The SDK pins the manifests in <code class="docutils literal notranslate"><span class="pre">sources.json</span></code>,
+renders them into <code class="docutils literal notranslate"><span class="pre">docs/_generated/</span></code> with <code class="docutils literal notranslate"><span class="pre">datax-support</span> <span class="pre">render</span></code>, and
+a CI job fails if the committed fragments are stale. A nightly
+re-renders from branch tips, checks that every <em>validated</em> row’s
+workflow last passed, and link-checks the evidence; drift opens the
+issue “support matrix: drift/red”. The design is
+<code class="docutils literal notranslate"><span class="pre">specs/2026-11-03-support-matrix-and-planning-hub-design.md</span></code>.</p>
+<section id="projects">
+<h2>Projects<a class="headerlink" href="#projects" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>tick</strong> — FPGA-resident timed-command scheduler: Python wire model,
+RTL, IIO kernel driver, UAPI. <a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/" target="_blank">https://tfcollinsinc.github.io/tick-docs/</a></p></li>
+<li><p><strong>vrt49</strong> — VITA 49.2 stack: C library, libiio host backend,
+<code class="docutils literal notranslate"><span class="pre">iiod-vrt49</span></code> daemon, framer/deframer HDL, kernel buffer driver,
+reference designs. <a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49" target="_blank">https://github.com/tfcollinsinc/vrt49</a> (private;
+its evidence links resolve only for collaborators and are marked).</p></li>
+<li><p><strong>libiio</strong> — the <code class="docutils literal notranslate"><span class="pre">daqiri:</span></code> backend on the <code class="docutils literal notranslate"><span class="pre">feature/daqiri-udp</span></code> branch
+of the libiio fork: high-rate UDP sample receive through NVIDIA
+DAQIRI, plus the <code class="docutils literal notranslate"><span class="pre">iiod</span></code> UDP stream setup command. Its rows are
+software-validated and say so. The platform is <code class="docutils literal notranslate"><span class="pre">host</span></code>.
+<a class="icon git reference external" href="https://github.com/tfcollins/libiio/tree/feature/daqiri-udp" target="_blank">https://github.com/tfcollins/libiio/tree/feature/daqiri-udp</a></p></li>
+<li><p><strong>libdatax</strong> — the SDK core itself: C11 <code class="docutils literal notranslate"><span class="pre">libdatax</span></code> over libiio v1 with
+the ctypes <code class="docutils literal notranslate"><span class="pre">datax</span></code> package. P1 (context, device, capabilities, Tick
+time) is software-validated against the libiio emulator; immediate
+streaming (P2) is validated on the ADRV9009-ZU11EG, the ADRV9009/ZC706
+and the ADRV9361-Z7035, and timed control (P3a) on the ZU11EG, by its
+<code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code>. <a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax" target="_blank">https://github.com/tfcollinsinc/libdatax</a></p></li>
+<li><p><strong>hopcap</strong> — composite application on the ADRV9009-ZU11EG:
+Tick-timed Talise FHM hop with hardware-gated VRT49 capture over
+the dedicated SFP+ link. <a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/" target="_blank">https://tfcollinsinc.github.io/hopcap-docs/</a></p></li>
+</ul>
+</section>
+<section id="by-platform">
+<h2>By platform<a class="headerlink" href="#by-platform" title="Link to this heading"></a></h2>
+<p>One row per board. Each cell lists the features in that state as
+<em>feature (project, tier)</em>, linked to the evidence; a feature two
+projects back on the same board appears once per project. <em>(software)</em>
+marks a software-only validation; <em>(private)</em> marks evidence inside a
+private repository.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Validated</p></th>
+<th class="head"><p>Integration artifacts</p></th>
+<th class="head"><p>Planned</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AD9081-FMCA-EBZ / ZCU102 (<code class="docutils literal notranslate"><span class="pre">mini2</span></code>)</p></td>
+<td><p><a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/example-timed-capture.html" target="_blank">timed capture</a> (tick, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/example-timed-gpio-staircase.html" target="_blank">timed GPIO</a> (tick, T2)</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/ad9081_zcu102.md" target="_blank">VITA 49.2 over UDP, 10G</a> (private) (vrt49, T1)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC (<code class="docutils literal notranslate"><span class="pre">tron</span></code>)</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/hw-results-zu11eg.md" target="_blank">Corundum NIC</a> (private) (vrt49, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/iiod-udp/platforms/zu11eg.md#hardware-runs" target="_blank">libiio UDP sample mode sent from PL Ethernet (daqiri receive)</a> (private) (vrt49, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-10-23-tron-first-run.html" target="_blank">Talise FHM hop</a> (hopcap, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-11-tron/README.md" target="_blank">Talise FHM hop</a> (libdatax, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9009-fhm-hop.html" target="_blank">Talise FHM hop</a> (tick, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-11-tron/README.md" target="_blank">multi-chip sync</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-11-tron/README.md" target="_blank">SDK timed control (scheduler, timed tunes, device time)</a> (libdatax, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-10-23-tron-first-run.html" target="_blank">stream gate</a> (hopcap, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-01-tron-timed-dma/README.md" target="_blank">stream gate</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-11-tron/README.md" target="_blank">immediate RX streaming</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-11-tron/README.md" target="_blank">immediate TX streaming</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-01-tron-timed-dma/README.md" target="_blank">timed capture</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-11-tron/README.md" target="_blank">timed GPIO</a> (libdatax, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9009-zu11eg-bringup.html" target="_blank">timed GPIO</a> (tick, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-01-tron-timed-dma/README.md" target="_blank">timed TX start</a> (libdatax, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-10-25-tron-vrt-timestamps.html" target="_blank">timestamps</a> (hopcap, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-01-tron-timed-dma/README.md" target="_blank">timestamps</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/hw-results-zu11eg.md" target="_blank">timestamps</a> (private) (vrt49, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/hw-results-zu11eg.md" target="_blank">VITA 49.2 transmit, host DMA into the FPGA deframer</a> (private) (vrt49, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-10-23-tron-first-run.html" target="_blank">VITA 49.2 over UDP, 10G</a> (hopcap, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/hw-results-zu11eg.md" target="_blank">VITA 49.2 over UDP, 10G</a> (private) (vrt49, T2)</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/adrv9009zu11eg.md" target="_blank">stream gate</a> (private) (vrt49, T1)</p></td>
+<td><p>timed capture (hopcap)<br>VITA 49.2 transmit, network into the FPGA deframer (no PS DDR) (vrt49)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009 / ZC706</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-23-zc706/README.md" target="_blank">immediate RX streaming</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-23-zc706/README.md" target="_blank">immediate TX streaming</a> (libdatax, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9009-zc706-hop.html" target="_blank">timed GPIO</a> (tick, T2)</p></td>
+<td><p>—</p></td>
+<td><p>Talise FHM hop (tick)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9361-Z7035 (<code class="docutils literal notranslate"><span class="pre">lablp</span></code>)</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/iiod-udp/platforms/z7035.md#hardware-runs" target="_blank">libiio UDP sample mode sent from PL Ethernet (daqiri receive)</a> (private) (vrt49, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-11-26-lablp-hop-timing.html" target="_blank">AD936x fastlock hop</a> (hopcap, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-07-lablp-adrv9361/README.md" target="_blank">AD936x fastlock hop</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-07-lablp-adrv9361/README.md" target="_blank">SDK timed control (scheduler, timed tunes, device time)</a> (libdatax, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-11-26-lablp-hop-timing.html" target="_blank">stream gate</a> (hopcap, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-23-lablp/README.md" target="_blank">immediate RX streaming</a> (libdatax, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-23-lablp/README.md" target="_blank">immediate TX streaming</a> (libdatax, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9361z7035-tick.html" target="_blank">timed GPIO</a> (tick, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-11-30-lablp-vrt-timestamps.html" target="_blank">timestamps</a> (hopcap, T2)<br><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-11-26-lablp-hop-timing.html" target="_blank">VITA 49.2 over UDP, 1G</a> (hopcap, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/how-to/adrv9361-sfp-1g.md#hardware-results" target="_blank">VITA 49.2 over UDP, 1G</a> (private) (vrt49, T2)</p></td>
+<td><p><a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9361z7035-tick.html" target="_blank">AD936x fastlock hop</a> (tick, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/adrv9361-tick-examples.md" target="_blank">AD936x fastlock hop</a> (private) (vrt49, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/adrv9361-tick-examples.md" target="_blank">timed GPIO</a> (private) (vrt49, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/adrv9361z7035_ccfmc.md" target="_blank">VITA 49.2 framing to host DMA</a> (private) (vrt49, T1)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9002 / ZCU102 (<code class="docutils literal notranslate"><span class="pre">mini2</span></code>)</p></td>
+<td><p>—</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/how-to/adrv9002-zcu102-4x10g.md" target="_blank">VITA 49.2 over UDP, 10G</a> (private) (vrt49, T2)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>AD-FMCOMMS2 / ZCU102</p></td>
+<td><p>—</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/fmcomms2_zcu102.md" target="_blank">VITA 49.2 framing to host DMA</a> (private) (vrt49, T1)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>VCU118 + FMCDAQ3 (<code class="docutils literal notranslate"><span class="pre">nuc</span></code>)</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/reports/2026-12-19-vcu118-daq3-ci/README.md" target="_blank">stream gate</a> (private) (vrt49, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/reports/2026-12-19-vcu118-daq3-ci/README.md" target="_blank">timed GPIO</a> (private) (vrt49, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/how-to/vcu118-rocev2.md" target="_blank">VITA 49.2 over RoCEv2, 100G</a> (private) (vrt49, T2)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/reports/2026-12-19-vcu118-daq3-ci/README.md" target="_blank">VITA 49.2 over UDP, 100G</a> (private) (vrt49, T2)</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADALM-Pluto</p></td>
+<td><p>—</p></td>
+<td><p><a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/pluto-fastlock-hop.html" target="_blank">AD936x fastlock hop</a> (tick, T1)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>host</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollins/libiio/blob/feature/daqiri-udp/doc/source/daqiri-backend.md" target="_blank">DAQIRI receive, socket engine</a> (libiio, T1) (software)<br><a class="icon git reference external" href="https://github.com/tfcollins/libiio/blob/feature/daqiri-udp/tests/daqiri/README.md" target="_blank">iiod UDP stream setup</a> (libiio, T1) (software)<br><a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax#readme" target="_blank">SDK context and device objects</a> (libdatax, T1) (software)</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollins/libiio/blob/feature/daqiri-udp/tests/daqiri/README.md" target="_blank">DAQIRI receive, raw DPDK/ibverbs</a> (libiio, T1)</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The same data as a flat list, one row per feature and project, is in
+<code class="docutils literal notranslate"><span class="pre">docs/_generated/support-by-platform.md</span></code>.</p>
+</section>
+<section id="what-validated-means-here">
+<h2>What “validated” means here<a class="headerlink" href="#what-validated-means-here" title="Link to this heading"></a></h2>
+<p><em>Validated</em> means tier 2 or tier 3 of <a class="reference internal" href="requirements-test.html"><span class="doc">Test Requirements</span></a> passed
+on the named hardware with evidence a reader can open; a row whose
+validation is software-only says so in its status cell. Tier names
+the highest test tier that ran for the row; status names what it
+proved. The capability-level view of the same data sits under the
+matrix in <a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a>.
+How each board compares with the reference board, and the command that
+re-runs every validated row, are on <a class="reference internal" href="platform-parity.html"><span class="doc">Platform Parity</span></a>.</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="platform-adrv9009-zc706.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Platform: ADRV9009 on ZC706</a>
+    <a href="platform-parity.html" title="Next document (Alt+Shift+RightArrow)" class="next">Platform Parity</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="This page is reference. It answers one question per board: does it do what the reference board does? The reference is the ADRV9009-ZU11EG (place tron), and the contract is roadmap P4’s: every SDK board exposes the same timed API, differing only in hop mechanism and coherence capabilities (Roadmap)." name="description" />
+
+    <title>Platform Parity &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Design Catalog" href="designs/index.html" />
+    <link rel="prev" title="Support Matrix" href="support-matrix.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Platform Parity</a><ul>
+<li><a class="reference internal" href="#parity-with-the-reference">Parity with the reference</a></li>
+<li><a class="reference internal" href="#reproduce-a-validated-row">Reproduce a validated row</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="platform-parity">
+<h1>Platform Parity<a class="headerlink" href="#platform-parity" title="Link to this heading"></a></h1>
+<p>This page is <em>reference</em>. It answers one question per board: does it do what the
+reference board does? The reference is the <strong>ADRV9009-ZU11EG</strong> (place <code class="docutils literal notranslate"><span class="pre">tron</span></code>), and
+the contract is roadmap P4’s: every SDK board exposes the same timed API, differing
+only in hop mechanism and coherence capabilities (<a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a>).</p>
+<p>Like the <a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a>, both tables below are <strong>rendered, not written</strong>. They
+come from the same pinned <code class="docutils literal notranslate"><span class="pre">support.json</span></code> manifests plus two data files in the
+<code class="docutils literal notranslate"><span class="pre">datax-support</span></code> package:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data/parity.json</span></code> names an exception, with its reason, for every reference
+capability a board does not claim as validated;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/reproduce.json</span></code> gives the command that re-runs the workflow behind every
+validated row.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">tools/tests/test_parity.py</span></code> fails while either table shows <code class="docutils literal notranslate"><span class="pre">UNEXPLAINED</span></code> (a
+reference capability a board neither claims nor explains), <code class="docutils literal notranslate"><span class="pre">STALE-EXCEPTION</span></code> (an
+exception a validated claim has overtaken), or <code class="docutils literal notranslate"><span class="pre">NO-REPRODUCE</span></code> (a validated row with
+no command). The CI job that checks the committed fragments are current re-renders
+them from the pinned manifests on every pull request, so a claim dropped upstream or a
+new reference capability fails CI here.</p>
+<section id="parity-with-the-reference">
+<h2>Parity with the reference<a class="headerlink" href="#parity-with-the-reference" title="Link to this heading"></a></h2>
+<p>Each row is a capability validated on the reference board (<a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a>
+lists what each capability means). Cells say <em>validated</em>, <em>validated as</em> another
+capability (a different mechanism for the same API), or the kind of exception with
+its numbered reason. The exception kinds are:</p>
+<ul class="simple">
+<li><p><strong>n/a</strong>: the board cannot have it (one transceiver has nothing to synchronize);</p></li>
+<li><p><strong>deferred</strong>: scheduled work, with a pointer to where it is planned;</p></li>
+<li><p><strong>in progress</strong>: open work that will claim it, with a pointer to it.</p></li>
+</ul>
+<p>The AD9081/ZCU102 (<code class="docutils literal notranslate"><span class="pre">mini2</span></code>) and the VCU118 + FMCDAQ3 (<code class="docutils literal notranslate"><span class="pre">nuc</span></code>) are parity targets since
+the ETH-8 programme (<a class="reference internal" href="designs/index.html"><span class="doc">Design Catalog</span></a>): their transport and Tick rows are the
+programme’s, and their SDK streaming rows read <em>deferred</em> because neither board has a
+libdatax device family.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Capability</p></th>
+<th class="head"><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></th>
+<th class="head"><p>AD9081-FMCA-EBZ / ZCU102</p></th>
+<th class="head"><p>ADRV9009 / ZC706</p></th>
+<th class="head"><p>ADRV9361-Z7035</p></th>
+<th class="head"><p>VCU118 + FMCDAQ3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Streaming</span> <span class="pre">(immediate)</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>deferred [1]</p></td>
+<td><p>validated</p></td>
+<td><p>validated</p></td>
+<td><p>deferred [2]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TIMED_COMMANDS</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>validated</p></td>
+<td><p>validated</p></td>
+<td><p>validated</p></td>
+<td><p>validated</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RX_ARM</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>validated</p></td>
+<td><p>deferred [3]</p></td>
+<td><p>in progress [4]</p></td>
+<td><p>deferred [5]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TX_ARM</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>deferred [6]</p></td>
+<td><p>deferred [7]</p></td>
+<td><p>in progress [8]</p></td>
+<td><p>deferred [9]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>deferred [10]</p></td>
+<td><p>deferred [11]</p></td>
+<td><p>validated</p></td>
+<td><p>validated</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>in progress [12]</p></td>
+<td><p>deferred [13]</p></td>
+<td><p>validated</p></td>
+<td><p>in progress [14]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FHM_HOP</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>n/a [15]</p></td>
+<td><p>deferred [16]</p></td>
+<td><p>validated as <code class="docutils literal notranslate"><span class="pre">FASTLOCK_HOP</span></code> [17]</p></td>
+<td><p>n/a [18]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MCS</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>n/a [19]</p></td>
+<td><p>n/a [20]</p></td>
+<td><p>n/a [21]</p></td>
+<td><p>n/a [22]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_NIC</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>in progress [23]</p></td>
+<td><p>deferred [24]</p></td>
+<td><p>deferred [25]</p></td>
+<td><p>in progress [26]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_SAMPLES</span></code></p></td>
+<td><p>reference</p></td>
+<td><p>in progress [27]</p></td>
+<td><p>deferred [28]</p></td>
+<td><p>validated</p></td>
+<td><p>validated</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>AD9081-FMCA-EBZ / ZCU102, <code class="docutils literal notranslate"><span class="pre">Streaming</span> <span class="pre">(immediate)</span></code>: no libdatax device family on the AD9081 MxFE; the SDK’s immediate streaming is not scheduled here, the board’s rows are the ETH-8 sample transports (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html</a>)</p></li>
+<li><p>VCU118 + FMCDAQ3, <code class="docutils literal notranslate"><span class="pre">Streaming</span> <span class="pre">(immediate)</span></code>: no libdatax device family on the FMCDAQ3 (AD9680/AD9152); the SDK’s immediate streaming is not scheduled here, the board’s rows are the ETH-8 sample transports (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html</a>)</p></li>
+<li><p>ADRV9009 / ZC706, <code class="docutils literal notranslate"><span class="pre">RX_ARM</span></code>: no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page) (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html</a>)</p></li>
+<li><p>ADRV9361-Z7035, <code class="docutils literal notranslate"><span class="pre">RX_ARM</span></code>: timed capture on this board is the VRT framer path (#13): Tick-gated, sample-exact VRT captures are validated by hopcap, and the libdatax leg on a Tick+VRT image that claims RX_ARM is open (<a class="icon git reference external" href="https://github.com/tfcollinsinc/datax_sdk_sdr/issues/13" target="_blank">https://github.com/tfcollinsinc/datax_sdk_sdr/issues/13</a>)</p></li>
+<li><p>VCU118 + FMCDAQ3, <code class="docutils literal notranslate"><span class="pre">RX_ARM</span></code>: the Tick-timed stream start at tick T is one of the ETH-8 image gates (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html</a>)</p></li>
+<li><p>AD9081-FMCA-EBZ / ZCU102, <code class="docutils literal notranslate"><span class="pre">TX_ARM</span></code>: the ETH-8 images are receive-only sample transports; a timed TX start waits on a TX path (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html</a>)</p></li>
+<li><p>ADRV9009 / ZC706, <code class="docutils literal notranslate"><span class="pre">TX_ARM</span></code>: no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page) (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html</a>)</p></li>
+<li><p>ADRV9361-Z7035, <code class="docutils literal notranslate"><span class="pre">TX_ARM</span></code>: timed streaming on this board is the VRT framer path (#13); the libdatax leg on a Tick+VRT image that claims TX_ARM is open (<a class="icon git reference external" href="https://github.com/tfcollinsinc/datax_sdk_sdr/issues/13" target="_blank">https://github.com/tfcollinsinc/datax_sdk_sdr/issues/13</a>)</p></li>
+<li><p>VCU118 + FMCDAQ3, <code class="docutils literal notranslate"><span class="pre">TX_ARM</span></code>: the ETH-8 images are receive-only sample transports; a timed TX start waits on a TX path (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html</a>)</p></li>
+<li><p>AD9081-FMCA-EBZ / ZCU102, <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code>: Tick-gated framer admission comes with the Tick integration of the ETH-8 images (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html</a>)</p></li>
+<li><p>ADRV9009 / ZC706, <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code>: no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page) (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html</a>)</p></li>
+<li><p>AD9081-FMCA-EBZ / ZCU102, <code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code>: the VRT49 image stamps from a shared time base with PPS, proven by hand on all four lanes; no CI run from main (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html</a>)</p></li>
+<li><p>ADRV9009 / ZC706, <code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code>: no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page) (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html</a>)</p></li>
+<li><p>VCU118 + FMCDAQ3, <code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code>: the VRT49 100G framer carries hardware timestamps, proven by hand; no CI workflow runs the image (G6) (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html</a>)</p></li>
+<li><p>AD9081-FMCA-EBZ / ZCU102, <code class="docutils literal notranslate"><span class="pre">FHM_HOP</span></code>: no Talise: the AD9081 MxFE has no FHM</p></li>
+<li><p>ADRV9009 / ZC706, <code class="docutils literal notranslate"><span class="pre">FHM_HOP</span></code>: the Talise FHM trigger still has to be routed from Tick to an ADRV9009 GPIO on FMC and RF-validated (Tick’s ZC706 page lists the steps) (<a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9009-zc706-hop.html" target="_blank">https://tfcollinsinc.github.io/tick-docs/adrv9009-zc706-hop.html</a>)</p></li>
+<li><p>ADRV9361-Z7035, <code class="docutils literal notranslate"><span class="pre">FHM_HOP</span></code>: the AD9361 hops through FastLock profile pin select, not Talise FHM; P4 allows a different hop mechanism</p></li>
+<li><p>VCU118 + FMCDAQ3, <code class="docutils literal notranslate"><span class="pre">FHM_HOP</span></code>: no Talise: the FMCDAQ3 (AD9680/AD9152) has no FHM</p></li>
+<li><p>AD9081-FMCA-EBZ / ZCU102, <code class="docutils literal notranslate"><span class="pre">MCS</span></code>: one AD9081 MxFE: there is no second device to synchronize</p></li>
+<li><p>ADRV9009 / ZC706, <code class="docutils literal notranslate"><span class="pre">MCS</span></code>: one ADRV9009: there is no second transceiver to synchronize</p></li>
+<li><p>ADRV9361-Z7035, <code class="docutils literal notranslate"><span class="pre">MCS</span></code>: one AD9361: there is no second transceiver to synchronize</p></li>
+<li><p>VCU118 + FMCDAQ3, <code class="docutils literal notranslate"><span class="pre">MCS</span></code>: one FMCDAQ3 (AD9680/AD9152): there is no second device to synchronize</p></li>
+<li><p>AD9081-FMCA-EBZ / ZCU102, <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_NIC</span></code>: Corundum 4x10G is in the ad9081_zcu102_vrt49_corundum image, proven lossless by hand; vrt49 keeps the row at integration artifacts until a CI run from main (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html</a>)</p></li>
+<li><p>ADRV9009 / ZC706, <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_NIC</span></code>: no Corundum or vrt49 network design targets this board; streaming stays on the DMA path (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html</a>)</p></li>
+<li><p>ADRV9361-Z7035, <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_NIC</span></code>: a 10G Corundum NIC on the Zynq-7035 GTX lanes is roadmap P5, allowed to slip without blocking P4; samples already leave over the 1G SFP framer (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/roadmap.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/roadmap.html</a>)</p></li>
+<li><p>VCU118 + FMCDAQ3, <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_NIC</span></code>: the Corundum 100G CMAC shell is in the daq3/vcu118_vrt49_100g image, proven by hand; no CI workflow runs the image (G6) (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/vcu118-daq3.html</a>)</p></li>
+<li><p>AD9081-FMCA-EBZ / ZCU102, <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_SAMPLES</span></code>: VRT49 4x10G at 250 MSPS per link is lossless on hardware; CI green only from a branch, and the IIOD-UDP image is on an unmerged branch (G5) (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/designs/ad9081-zcu102.html</a>)</p></li>
+<li><p>ADRV9009 / ZC706, <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_SAMPLES</span></code>: no Corundum or vrt49 network design targets this board; streaming stays on the DMA path (<a class="icon link reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html" target="_blank">https://tfcollinsinc.github.io/datax-sdr-docs/platform-adrv9009-zc706.html</a>)</p></li>
+</ol>
+<p>Not parity targets (their validated capabilities still appear in the matrix):</p>
+<ul class="simple">
+<li><p><strong>ADRV9002 / ZCU102</strong>: a vrt49 10G receive design only; not an SDK board.</p></li>
+<li><p><strong>AD-FMCOMMS2 / ZCU102</strong>: a vrt49 DMA framing design only; not an SDK board.</p></li>
+<li><p><strong>ADALM-Pluto</strong>: a Tick FastLock bring-up target for the AD936x; not an SDK board.</p></li>
+<li><p><strong>host</strong>: software only: the host receive backends and the SDK core, validated without a board.</p></li>
+</ul>
+</section>
+<section id="reproduce-a-validated-row">
+<h2>Reproduce a validated row<a class="headerlink" href="#reproduce-a-validated-row" title="Link to this heading"></a></h2>
+<p>Every <em>validated</em> row of the <a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a>, with the command that re-runs its
+workflow. <code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span></code> needs write access to the repository; <em>collaborators only</em>
+marks a private one. Hardware workflows run on the lab’s self-hosted runners and book
+their board through labgrid, so they queue behind other jobs on the same board. Rows
+that say <em>runs locally</em> need no lab at all.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Feature</p></th>
+<th class="head"><p>Project</p></th>
+<th class="head"><p>Workflow</p></th>
+<th class="head"><p>Reproduce</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AD9081-FMCA-EBZ / ZCU102</p></td>
+<td><p>timed capture</p></td>
+<td><p>tick</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hardware.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hardware.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/tick</span></code> (the lab’s self-hosted runner and the AD9081/ZCU102 place; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>AD9081-FMCA-EBZ / ZCU102</p></td>
+<td><p>timed GPIO</p></td>
+<td><p>tick</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hardware.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hardware.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/tick</span></code> (the lab’s self-hosted runner and the AD9081/ZCU102 place; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>Corundum NIC</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-corundum.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-corundum.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span></code> (the lab’s Vivado runner and place tron; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>libiio UDP sample mode sent from PL Ethernet (daqiri receive)</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-corundum-iiod-udp.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-corundum.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span> <span class="pre">-f</span> <span class="pre">iiod-udp-enable=true</span></code> (the lab’s Vivado runner and place tron; the caller runs on push only, so this dispatches the workflow it calls with the UDP image selected; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>Talise FHM hop</p></td>
+<td><p>hopcap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/hopcap</span> <span class="pre">-f</span> <span class="pre">xsa_url=URL</span> <span class="pre">-f</span> <span class="pre">xsa_sha256=SHA</span> <span class="pre">-f</span> <span class="pre">kernel_url=URL</span> <span class="pre">-f</span> <span class="pre">kernel_sha256=SHA</span> <span class="pre">-f</span> <span class="pre">dtb_url=URL</span> <span class="pre">-f</span> <span class="pre">dtb_sha256=SHA</span></code> (the lab’s self-hosted runner, place tron, and the boot-image URLs and hashes named in hopcap’s docs/how-to/tron-nemo-runbook.md; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>Talise FHM hop</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>Talise FHM hop</p></td>
+<td><p>tick</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tron-repeat-hil.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">tron-repeat-hil.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/tick</span></code> (the lab’s self-hosted runner and place tron; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>multi-chip sync</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>SDK timed control (scheduler, timed tunes, device time)</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>stream gate</p></td>
+<td><p>hopcap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/hopcap</span> <span class="pre">-f</span> <span class="pre">xsa_url=URL</span> <span class="pre">-f</span> <span class="pre">xsa_sha256=SHA</span> <span class="pre">-f</span> <span class="pre">kernel_url=URL</span> <span class="pre">-f</span> <span class="pre">kernel_sha256=SHA</span> <span class="pre">-f</span> <span class="pre">dtb_url=URL</span> <span class="pre">-f</span> <span class="pre">dtb_sha256=SHA</span></code> (the lab’s self-hosted runner, place tron, and the boot-image URLs and hashes named in hopcap’s docs/how-to/tron-nemo-runbook.md; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>stream gate</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>immediate RX streaming</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>immediate TX streaming</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>timed capture</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>timed GPIO</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>timed GPIO</p></td>
+<td><p>tick</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tron-repeat-hil.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">tron-repeat-hil.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/tick</span></code> (the lab’s self-hosted runner and place tron; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>timed TX start</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>timestamps</p></td>
+<td><p>hopcap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/hopcap</span> <span class="pre">-f</span> <span class="pre">xsa_url=URL</span> <span class="pre">-f</span> <span class="pre">xsa_sha256=SHA</span> <span class="pre">-f</span> <span class="pre">kernel_url=URL</span> <span class="pre">-f</span> <span class="pre">kernel_sha256=SHA</span> <span class="pre">-f</span> <span class="pre">dtb_url=URL</span> <span class="pre">-f</span> <span class="pre">dtb_sha256=SHA</span></code> (the lab’s self-hosted runner, place tron, and the boot-image URLs and hashes named in hopcap’s docs/how-to/tron-nemo-runbook.md; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>timestamps</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=tron</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>timestamps</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span></code> (the lab’s self-hosted runner and a matching labgrid place; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>VITA 49.2 transmit, host DMA into the FPGA deframer</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-corundum.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-corundum.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span></code> (the lab’s Vivado runner and place tron; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>VITA 49.2 over UDP, 10G</p></td>
+<td><p>hopcap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/hopcap</span> <span class="pre">-f</span> <span class="pre">xsa_url=URL</span> <span class="pre">-f</span> <span class="pre">xsa_sha256=SHA</span> <span class="pre">-f</span> <span class="pre">kernel_url=URL</span> <span class="pre">-f</span> <span class="pre">kernel_sha256=SHA</span> <span class="pre">-f</span> <span class="pre">dtb_url=URL</span> <span class="pre">-f</span> <span class="pre">dtb_sha256=SHA</span></code> (the lab’s self-hosted runner, place tron, and the boot-image URLs and hashes named in hopcap’s docs/how-to/tron-nemo-runbook.md; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG / ADRV2CRR-FMC</p></td>
+<td><p>VITA 49.2 over UDP, 10G</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-corundum.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-corundum.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span></code> (the lab’s Vivado runner and place tron; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009 / ZC706</p></td>
+<td><p>immediate RX streaming</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=zc706</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009 / ZC706</p></td>
+<td><p>immediate TX streaming</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=zc706</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009 / ZC706</p></td>
+<td><p>timed GPIO</p></td>
+<td><p>tick</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zc706-repeat-hil.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">zc706-repeat-hil.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/tick</span></code> (the lab’s self-hosted runner and place nemo; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9361-Z7035</p></td>
+<td><p>libiio UDP sample mode sent from PL Ethernet (daqiri receive)</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-adrv9361-sfp-iiod-udp.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-adrv9361-sfp.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span> <span class="pre">-f</span> <span class="pre">iiod-udp-enable=true</span></code> (the lab’s Vivado runner and place lablp; the caller runs on push only, so this dispatches the workflow it calls with the UDP image selected; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9361-Z7035</p></td>
+<td><p>AD936x fastlock hop</p></td>
+<td><p>hopcap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test-adrv9361.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test-adrv9361.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/hopcap</span></code> (the lab’s self-hosted runner and place lablp; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9361-Z7035</p></td>
+<td><p>AD936x fastlock hop</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=lablp-adrv9361</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9361-Z7035</p></td>
+<td><p>SDK timed control (scheduler, timed tunes, device time)</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=lablp-adrv9361</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9361-Z7035</p></td>
+<td><p>stream gate</p></td>
+<td><p>hopcap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test-adrv9361.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test-adrv9361.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/hopcap</span></code> (the lab’s self-hosted runner and place lablp; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9361-Z7035</p></td>
+<td><p>immediate RX streaming</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=lablp</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9361-Z7035</p></td>
+<td><p>immediate TX streaming</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/libdatax</span> <span class="pre">-f</span> <span class="pre">place=lablp</span></code> (an owner dispatch on main: the public repository’s lab runner refuses anything else)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9361-Z7035</p></td>
+<td><p>timed GPIO</p></td>
+<td><p>tick</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lablp-repeat-hil.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">lablp-repeat-hil.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/tick</span></code> (the lab’s self-hosted runner and place lablp; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9361-Z7035</p></td>
+<td><p>timestamps</p></td>
+<td><p>hopcap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test-adrv9361.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test-adrv9361.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/hopcap</span></code> (the lab’s self-hosted runner and place lablp; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9361-Z7035</p></td>
+<td><p>VITA 49.2 over UDP, 1G</p></td>
+<td><p>hopcap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hw-test-adrv9361.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hw-test-adrv9361.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/hopcap</span></code> (the lab’s self-hosted runner and place lablp; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9361-Z7035</p></td>
+<td><p>VITA 49.2 over UDP, 1G</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-adrv9361-sfp.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-adrv9361-sfp.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span></code> (the lab’s Vivado runner and place lablp; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>VCU118 + FMCDAQ3</p></td>
+<td><p>stream gate</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-vcu118-daq3.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-vcu118-daq3.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span></code> (the lab’s VU9P Vivado pool, the hw-picard runner and the nuc place; a dispatch streams the default 60 s zero-loss bracket, and -f stream-seconds=600 runs the nightly soak length instead; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>VCU118 + FMCDAQ3</p></td>
+<td><p>timed GPIO</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-vcu118-daq3.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-vcu118-daq3.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span></code> (the lab’s VU9P Vivado pool, the hw-picard runner and the nuc place; a dispatch streams the default 60 s zero-loss bracket, and -f stream-seconds=600 runs the nightly soak length instead; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>VCU118 + FMCDAQ3</p></td>
+<td><p>VITA 49.2 over RoCEv2, 100G</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-vivado.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-vivado.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span> <span class="pre">-f</span> <span class="pre">scope=ooc+vcu118-roce</span></code> (the lab’s Vivado runner; this rebuilds the design, and the 600 s RoCEv2 soak is the manual procedure in the evidence page; collaborators only)</p></td>
+</tr>
+<tr class="row-even"><td><p>VCU118 + FMCDAQ3</p></td>
+<td><p>VITA 49.2 over UDP, 100G</p></td>
+<td><p>vrt49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-vcu118-daq3.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">workflow</span> <span class="pre">run</span> <span class="pre">hdl-vcu118-daq3.yml</span> <span class="pre">-R</span> <span class="pre">tfcollinsinc/vrt49</span></code> (the lab’s VU9P Vivado pool, the hw-picard runner and the nuc place; a dispatch streams the default 60 s zero-loss bracket, and -f stream-seconds=600 runs the nightly soak length instead; collaborators only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>host</p></td>
+<td><p>DAQIRI receive, socket engine</p></td>
+<td><p>libiio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">daqiri.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-B</span> <span class="pre">build</span> <span class="pre">-DWITH_TESTS=ON</span> <span class="pre">-DWITH_EMU_BACKEND=ON</span> <span class="pre">-DWITH_IIOD_EMU=ON</span> <span class="pre">&amp;&amp;</span> <span class="pre">cmake</span> <span class="pre">--build</span> <span class="pre">build</span> <span class="pre">-j</span> <span class="pre">&amp;&amp;</span> <span class="pre">ctest</span> <span class="pre">--test-dir</span> <span class="pre">build</span> <span class="pre">-L</span> <span class="pre">daqiri</span> <span class="pre">-j1</span> <span class="pre">--output-on-failure</span></code> (runs locally on the feature/daqiri-udp branch; no DAQIRI, CUDA or network needed)</p></td>
+</tr>
+<tr class="row-even"><td><p>host</p></td>
+<td><p>iiod UDP stream setup</p></td>
+<td><p>libiio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">daqiri.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-B</span> <span class="pre">build</span> <span class="pre">-DWITH_TESTS=ON</span> <span class="pre">-DWITH_EMU_BACKEND=ON</span> <span class="pre">-DWITH_IIOD_EMU=ON</span> <span class="pre">&amp;&amp;</span> <span class="pre">cmake</span> <span class="pre">--build</span> <span class="pre">build</span> <span class="pre">-j</span> <span class="pre">&amp;&amp;</span> <span class="pre">ctest</span> <span class="pre">--test-dir</span> <span class="pre">build</span> <span class="pre">-L</span> <span class="pre">daqiri</span> <span class="pre">-j1</span> <span class="pre">--output-on-failure</span></code> (runs locally on the feature/daqiri-udp branch; no DAQIRI, CUDA or network needed)</p></td>
+</tr>
+<tr class="row-odd"><td><p>host</p></td>
+<td><p>SDK context and device objects</p></td>
+<td><p>libdatax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ci.yml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-B</span> <span class="pre">build</span> <span class="pre">-DDATAX_LIBIIO_SOURCE=../libiio</span> <span class="pre">-DDATAX_LIBIIO_BUILD=../libiio/build-emu</span> <span class="pre">&amp;&amp;</span> <span class="pre">cmake</span> <span class="pre">--build</span> <span class="pre">build</span> <span class="pre">-j</span> <span class="pre">&amp;&amp;</span> <span class="pre">ctest</span> <span class="pre">--test-dir</span> <span class="pre">build</span> <span class="pre">--output-on-failure</span></code> (runs locally; the libiio fork built with -DWITH_EMU_BACKEND=ON -DWITH_IIOD_EMU=ON in ../libiio/build-emu)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="support-matrix.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Support Matrix</a>
+    <a href="designs/index.html" title="Next document (Alt+Shift+RightArrow)" class="next">Design Catalog</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

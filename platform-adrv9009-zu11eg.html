@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="ZU11EG SOM + dual ADRV9009 on the ADRV2CRR-FMC carrier. The full-featured reference target: JESD204B, HMC7044 clocking, dedicated SFP+, and the board on which the whole stack is proven: Tick, vrt49’s Corundum 10G VITA 49.2 path, and the hopcap application." name="description" />
+
+    <title>Platform: ADRV9009-ZU11EG &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Platform: ADRV9009 on ZC706" href="platform-adrv9009-zc706.html" />
+    <link rel="prev" title="Platform: ADRV9361-Z7035" href="platform-adrv9361-z7035.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Platform: ADRV9009-ZU11EG</a><ul>
+<li><a class="reference internal" href="#board-summary">Board summary</a></li>
+<li><a class="reference internal" href="#what-exists-today">What exists today</a></li>
+<li><a class="reference internal" href="#runbook">Runbook</a></li>
+<li><a class="reference internal" href="#rx-mid-stream-gating-39">RX mid-stream gating (#39)</a></li>
+<li><a class="reference internal" href="#the-release-fork-resolved">The release fork (resolved)</a></li>
+<li><a class="reference internal" href="#tick-hardware-validation-done">Tick hardware validation (done)</a></li>
+<li><a class="reference internal" href="#network-and-sample-plane-delivered-by-vrt49-exercised-by-hopcap">Network and sample plane (delivered by vrt49, exercised by hopcap)</a></li>
+<li><a class="reference internal" href="#mcs">MCS</a></li>
+<li><a class="reference internal" href="#capability-profile">Capability profile</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="platform-adrv9009-zu11eg">
+<h1>Platform: ADRV9009-ZU11EG<a class="headerlink" href="#platform-adrv9009-zu11eg" title="Link to this heading"></a></h1>
+<p>ZU11EG SOM + dual ADRV9009 on the ADRV2CRR-FMC carrier. The full-featured
+reference target: JESD204B, HMC7044 clocking, dedicated SFP+, and the board on
+which the whole stack is proven: Tick, vrt49’s Corundum 10G VITA 49.2
+path, and the hopcap application.</p>
+<section id="board-summary">
+<h2>Board summary<a class="headerlink" href="#board-summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>SoC</strong>: Xilinx Zynq UltraScale+ XCZU11EG.</p></li>
+<li><p><strong>RF</strong>: 2× ADRV9009 — 4R4T total, up to 245.76 MSPS, JESD204B, behind
+an HMC7044 for MCS-capable clock/SYSREF distribution.</p></li>
+<li><p><strong>Carrier</strong>: ADRV2CRR-FMC — dedicated SFP+ interface, the substrate for the
+Corundum NIC variant.</p></li>
+<li><p><strong>Timed-tune mechanism</strong>: Talise FHM, hop-triggered by an ARM GPIO
+(<a class="reference internal" href="timing-synchronization.html"><span class="doc">Timing and Synchronization</span></a>).</p></li>
+</ul>
+<svg xmlns="http://www.w3.org/2000/svg" class="adi-figure no-background"
+     viewBox="0 0 1100 440" width="100%"
+     style="max-width: 1080px; height: auto;">
+  <style>
+    svg.adi-figure {
+      --adi-fill-drv:    #cbd9e8;
+      --adi-fill-mcu:    #f4dca0;
+      --adi-fill-hw:     #f7c8a4;
+      --adi-fill-blank:  #ffffff;
+      --adi-box-stroke:  #c9bfa9;
+      --adi-new-stroke:  #c07b3a;
+      --adi-panel-bg:    #f7f1e6;
+      --adi-panel-stroke:#e3dcc9;
+      --adi-datax-bg:    #e4ecf6;
+      --adi-datax-stroke:#b6c4dc;
+      --adi-text-strong: #2b2a26;
+      --adi-text-muted:  #6b6660;
+      --adi-arrow:       #b3aa97;
+      --adi-accent:      #6b8aaa;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg.adi-figure {
+        --adi-fill-drv: #243246; --adi-fill-mcu: #4d402a; --adi-fill-hw: #4d3525;
+        --adi-fill-blank: #14181e; --adi-box-stroke: #4a5260; --adi-new-stroke: #d99a5b;
+        --adi-panel-bg: #1a2028;  --adi-panel-stroke: #3a424b;
+        --adi-datax-bg: #1f2a3d;  --adi-datax-stroke: #3a4960;
+        --adi-text-strong: #e5e5e5; --adi-text-muted: #aaaaaa;
+        --adi-arrow: #6a7484;      --adi-accent: #7da3c4;
+      }
+    }
+    body.dark svg.adi-figure {
+      --adi-fill-drv: #243246; --adi-fill-mcu: #4d402a; --adi-fill-hw: #4d3525;
+      --adi-fill-blank: #14181e; --adi-box-stroke: #4a5260; --adi-new-stroke: #d99a5b;
+      --adi-panel-bg: #1a2028;  --adi-panel-stroke: #3a424b;
+      --adi-datax-bg: #1f2a3d;  --adi-datax-stroke: #3a4960;
+      --adi-text-strong: #e5e5e5; --adi-text-muted: #aaaaaa;
+      --adi-arrow: #6a7484;      --adi-accent: #7da3c4;
+    }
+    svg.adi-figure .adi-panel { fill: var(--adi-panel-bg); stroke: var(--adi-panel-stroke); stroke-width: 1.25; }
+    svg.adi-figure .adi-datax-band { fill: var(--adi-datax-bg); stroke: var(--adi-datax-stroke); stroke-width: 1.25; }
+    svg.adi-figure .adi-title { font: 600 18px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-strong); }
+    svg.adi-figure .adi-section-label { font: 600 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); letter-spacing: 0.04em; }
+    svg.adi-figure .box { stroke: var(--adi-box-stroke); stroke-width: 1.25; }
+    svg.adi-figure .box-new { stroke: var(--adi-new-stroke); stroke-width: 2; }
+    svg.adi-figure .box-roadmap { fill: var(--adi-fill-blank); stroke: var(--adi-accent); stroke-width: 1.25; stroke-dasharray: 6 4; }
+    svg.adi-figure .box-text { font: 600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-strong); }
+    svg.adi-figure .box-desc { font: 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .arrow { stroke: var(--adi-arrow); stroke-width: 1.5; fill: none; }
+    svg.adi-figure .arrow-new { stroke: var(--adi-new-stroke); stroke-width: 1.5; fill: none; }
+    svg.adi-figure .arrowhead-fill { fill: var(--adi-arrow); }
+    svg.adi-figure .arrow-label { font: italic 10px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .note-text { font: italic 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+  </style>
+
+  <defs>
+    <marker id="zu-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" class="arrowhead-fill"/>
+    </marker>
+  </defs>
+
+  <rect x="10" y="10" width="1080" height="420" rx="14" class="adi-panel"/>
+  <text x="550" y="38" class="adi-title" text-anchor="middle">ADRV9009-ZU11EG — what exists vs what is new</text>
+
+  <!-- legend -->
+  <rect x="700" y="52" width="14" height="14" rx="3" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="720" y="63" class="note-text">exists</text>
+  <rect x="775" y="52" width="14" height="14" rx="3" class="box-new" fill="var(--adi-fill-mcu)"/>
+  <text x="795" y="63" class="note-text">new work</text>
+  <rect x="870" y="52" width="14" height="14" rx="3" class="box-roadmap"/>
+  <text x="890" y="63" class="note-text">roadmap</text>
+
+  <!-- PS -->
+  <text x="150" y="92" class="adi-section-label" text-anchor="middle">ZYNQMP PS</text>
+  <rect x="40" y="105" width="220" height="110" rx="8" class="box" fill="var(--adi-fill-drv)"/>
+  <text x="150" y="130" class="box-text" text-anchor="middle">Linux (JESD204-FSM)</text>
+  <text x="150" y="150" class="box-desc" text-anchor="middle">libiio · iiod · adrv9009 driver</text>
+  <text x="150" y="166" class="box-desc" text-anchor="middle">Tick IIO driver (validate P3)</text>
+  <text x="150" y="182" class="box-desc" text-anchor="middle">mqnic netdev (mainline-track)</text>
+
+  <!-- fabric band -->
+  <text x="595" y="92" class="adi-section-label" text-anchor="middle">FPGA FABRIC (XCZU11EG)</text>
+  <rect x="300" y="105" width="590" height="280" rx="8" class="adi-datax-band"/>
+
+  <rect x="320" y="125" width="260" height="90" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="450" y="150" class="box-text" text-anchor="middle">JESD204B stream datapath</text>
+  <text x="450" y="168" class="box-desc" text-anchor="middle">rx/tx link layer · cpack / upack</text>
+  <text x="450" y="184" class="box-desc" text-anchor="middle">data_offload · axi_dmac</text>
+  <text x="450" y="200" class="box-desc" text-anchor="middle">stock reference design</text>
+
+  <rect x="610" y="125" width="260" height="90" rx="8" class="box-new" fill="var(--adi-fill-mcu)"/>
+  <text x="740" y="150" class="box-text" text-anchor="middle">Tick scheduler + tagger</text>
+  <text x="740" y="168" class="box-desc" text-anchor="middle">artifacts exist — validate (P3)</text>
+  <text x="740" y="184" class="box-desc" text-anchor="middle">BD 0x4600_0000 → PS 0x8600_0000</text>
+  <text x="740" y="200" class="box-desc" text-anchor="middle">FHM GPIO trigger · not on silicon yet</text>
+
+  <rect x="320" y="250" width="260" height="90" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="450" y="275" class="box-text" text-anchor="middle">Corundum NIC</text>
+  <text x="450" y="293" class="box-desc" text-anchor="middle">upstream — make CORUNDUM=1</text>
+  <text x="450" y="309" class="box-desc" text-anchor="middle">SFP+ 10G · CSR 0xA000_0000</text>
+  <text x="450" y="325" class="box-desc" text-anchor="middle">hdl_2026_r1 (see release fork)</text>
+
+  <rect x="610" y="250" width="260" height="90" rx="8" class="box-roadmap"/>
+  <text x="740" y="275" class="box-text" text-anchor="middle">VITA-49 packetizer</text>
+  <text x="740" y="293" class="box-desc" text-anchor="middle">roadmap (P6) — lead platform</text>
+  <text x="740" y="309" class="box-desc" text-anchor="middle">app section → NIC TX queues</text>
+  <text x="740" y="325" class="box-desc" text-anchor="middle">Separate interface required above 10 G</text>
+
+  <!-- RF -->
+  <text x="1000" y="92" class="adi-section-label" text-anchor="middle">RF / CLOCKING</text>
+  <rect x="920" y="105" width="160" height="130" rx="8" class="box" fill="var(--adi-fill-hw)"/>
+  <text x="1000" y="130" class="box-text" text-anchor="middle">2× ADRV9009</text>
+  <text x="1000" y="150" class="box-desc" text-anchor="middle">4R4T · JESD204B</text>
+  <text x="1000" y="166" class="box-desc" text-anchor="middle">Talise FHM hop</text>
+  <text x="1000" y="188" class="box-text" text-anchor="middle">HMC7044</text>
+  <text x="1000" y="206" class="box-desc" text-anchor="middle">SYSREF · MCS</text>
+
+  <!-- arrows -->
+  <line x1="260" y1="160" x2="318" y2="160" class="arrow" marker-end="url(#zu-arrow)"/>
+  <text x="289" y="148" class="arrow-label" text-anchor="middle">AXI</text>
+  <line x1="580" y1="170" x2="608" y2="170" class="arrow-new" marker-end="url(#zu-arrow)"/>
+  <text x="594" y="158" class="arrow-label" text-anchor="middle">sync_ext</text>
+  <line x1="870" y1="150" x2="918" y2="150" class="arrow-new" marker-end="url(#zu-arrow)"/>
+  <text x="894" y="138" class="arrow-label" text-anchor="middle">FHM GPIO</text>
+  <line x1="918" y1="185" x2="582" y2="185" class="arrow" marker-end="url(#zu-arrow)"/>
+  <text x="894" y="200" class="arrow-label" text-anchor="middle">JESD204B</text>
+  <line x1="320" y1="295" x2="262" y2="205" class="arrow" marker-end="url(#zu-arrow)"/>
+  <text x="270" y="248" class="arrow-label" text-anchor="middle">SFP+ 10G</text>
+
+  <text x="550" y="412" class="note-text" text-anchor="middle">Release fork: Tick validated on hdl_2023_r2; Corundum needs hdl_2026_r1 (open cache-coherency regression). Roadmap P3/P5 carry the decision gate.</text>
+</svg>
+</section>
+<section id="what-exists-today">
+<h2>What exists today<a class="headerlink" href="#what-exists-today" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Stock ADI HDL reference design + Linux (JESD204-FSM) support — P2
+streaming needs nothing new. <strong>P2 streaming proven on hardware
+2026-11-05</strong> on <code class="docutils literal notranslate"><span class="pre">tron</span></code> (12/12); matrix <em>validated</em> by libdatax <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> on the nemo lab runner, 2026-11-11 (stock image). The PL was <strong>not</strong> stock 2023_R2: it was
+the recovery bitstream (sha256 <code class="docutils literal notranslate"><span class="pre">a22f4cf6…</span></code>, <code class="docutils literal notranslate"><span class="pre">hdl_system_id</span></code> HDL <code class="docutils literal notranslate"><span class="pre">main</span></code>
+<code class="docutils literal notranslate"><span class="pre">085a6ed7</span></code>, 2026-06-09), with the stock 2023_R2 Kuiper kernel and DTB
+and stock <code class="docutils literal notranslate"><span class="pre">iiod</span></code> 0.26. On this image <code class="docutils literal notranslate"><span class="pre">axi-adrv9009-tx-hpc</span></code> names its
+scan channels <code class="docutils literal notranslate"><span class="pre">voltage0..7</span></code> (interleaved I/Q), while RX uses
+<code class="docutils literal notranslate"><span class="pre">voltage{n}_i/_q</span></code>. Digital loopback needs <code class="docutils literal notranslate"><span class="pre">bist_framer_a_loopback</span></code>=1 on
+both phys (register 0x1532 bit 7). It is bit-exact on all four channels
+with I and Q exchanged and unit gain; an RF loopback would confirm the
+TX I/Q orientation independently (REQ-TEST-030 RF part). RX streams at
+about 53 MB/s for one channel (recorded). Evidence:
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/tree/main/docs/evidence/p2" target="_blank">libdatax docs/evidence/p2</a>.</p></li>
+<li><p><strong>P3a timed control proven on hardware 2026-11-06</strong> (matrix <em>validated</em> by
+libdatax <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> on the nemo lab runner, 2026-11-11, hopcap-sfp image) on <code class="docutils literal notranslate"><span class="pre">tron</span></code>, on hopcap’s SFP image with
+the Tick PPS selector. Through <code class="docutils literal notranslate"><span class="pre">libdatax</span></code>: a GPIO staircase on exact ticks,
+a late command dropped without executing, FHM timed tunes on chip A (hop
+schedule with the priming edge onto <code class="docutils literal notranslate"><span class="pre">fhmInitFrequency</span></code>, dense hops, exact
+PLL readback across 2.4-2.5 GHz), PPS-aligned device time with nothing on
+the external PPS input (Corundum’s PTP PPS is the fallback), and MCS
+verification. The first timed tune must be at least now + 20 ms ahead on
+this board. On this image TX DMA feeds vrt49’s deframer, so the P2 TX tests
+skip and P2 RX runs as the regression. Evidence:
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/tree/main/docs/evidence/p3a" target="_blank">libdatax docs/evidence/p3a</a>.</p></li>
+<li><p><strong>Tick, validated on <code class="docutils literal notranslate"><span class="pre">tron</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">hdl_2026_r1</span></code>, Vivado 2025.1):
+scheduler at PS-physical <code class="docutils literal notranslate"><span class="pre">0x8600_0000</span></code>, measured 99.9989 MHz tick
+rate, JTAG production boot with the Tick PL in place before Linux
+and the dual-Talise JESD stack healthy alongside it; timed Talise FHM
+hop validated closed-loop — 5/5 edges, 0-tick skew, exact PLL
+readback — via the internal <code class="docutils literal notranslate"><span class="pre">TAL_GPIO_0</span></code> route. Evidence:
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9009-zu11eg-bringup.html" target="_blank">ZU11EG bring-up</a>,
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9009-fhm-hop.html" target="_blank">FHM hop</a>.</p></li>
+<li><p><strong>vrt49 Corundum 10G path</strong>: the <code class="docutils literal notranslate"><span class="pre">adrv9009zu11eg_vrt49_corundum</span></code>
+reference design places the VITA 49.2 framer between <code class="docutils literal notranslate"><span class="pre">util_cpack2</span></code>
+and <code class="docutils literal notranslate"><span class="pre">axi_dmac</span></code>, streams IF Data over UDP on the dedicated 10G SFP+ port,
+and pairs with <code class="docutils literal notranslate"><span class="pre">iiod-vrt49</span></code> on the
+target and the <code class="docutils literal notranslate"><span class="pre">vrt49://</span></code> libiio backend on the host. The software
+path runs nightly over labgrid; the Corundum image passed its 9/9
+qualification on <code class="docutils literal notranslate"><span class="pre">tron</span></code>. Evidence:
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/hw-results-zu11eg.md" target="_blank">hardware results</a>,
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/adrv9009zu11eg.md" target="_blank">project page</a>
+(private repository).</p></li>
+<li><p><strong>libiio UDP sample mode sent from PL Ethernet</strong>
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/iiod-udp/platforms/zu11eg.md#hardware-runs" target="_blank">hardware runs</a>,
+private repository): validated in vrt49 CI on an opt-in <code class="docutils literal notranslate"><span class="pre">IIOD_UDP_ENABLE=1</span></code>
+image over the 10G SFP+, RX0 I/Q at 245.76 MSPS (7.86 Gb/s), DAQIRI socket
+engine, MTU 1500 (runs 47319545720 and 47409843118). Raw DPDK/ibverbs
+engines and MTU 9000 are not qualified. Known intermittent: the push run of
+the UDP image’s workflow, <code class="docutils literal notranslate"><span class="pre">hdl-corundum-iiod-udp.yml</span></code>, on vrt49 main
+<code class="docutils literal notranslate"><span class="pre">b3dff12</span></code> (<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/48746339908" target="_blank">48746339908</a>)
+failed <code class="docutils literal notranslate"><span class="pre">ramp_60s</span></code> because the host ran out of free receive blocks; the
+framer dropped nothing. The failing ramp overlapped other Vivado work on the
+receiving host, which is the suspected cause
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/issues/127" target="_blank">vrt49#127</a>, open). The
+next main push run, at <code class="docutils literal notranslate"><span class="pre">7daa32a</span></code>
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/49028052823" target="_blank">49028052823</a>),
+passed.</p></li>
+<li><p><strong>hopcap, end to end</strong>: Tick fires the FHM GPIO; <code class="docutils literal notranslate"><span class="pre">vrt49_fhm_hop_ctrl</span></code>
+closes sample admission, waits a settle delay, emits a hardware
+Context packet carrying the hop frequency and epoch, then opens a
+capture window; data leaves over the dedicated SFP+ link and the host writes
+SigMF with sample-exact VRT timestamps. Runs nightly. Evidence:
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-10-23-tron-first-run.html" target="_blank">first tron run</a>,
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-10-25-tron-vrt-timestamps.html" target="_blank">VRT timestamps</a>.</p></li>
+<li><p><strong>P3b timed streams on the <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> image (validated, P3b phase exit
+2026-12-01).</strong> libdatax <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> on main (<code class="docutils literal notranslate"><span class="pre">59922ea</span></code>) passed 33 of 33 on
+three consecutive JTAG boots of <code class="docutils literal notranslate"><span class="pre">tron</span></code> (runs
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/actions/runs/46724171079" target="_blank">46724171079</a>,
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/actions/runs/46727307456" target="_blank">46727307456</a>,
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/actions/runs/46729631226" target="_blank">46729631226</a>).</p>
+<ul>
+<li><p><strong>Timed capture:</strong> block 0’s hardware timestamp is exactly T + (1 + 8
+stripped frames), and Tick’s edge capture equals T. Tick runs on
+<code class="docutils literal notranslate"><span class="pre">core_clk_a</span></code> (122.88 MHz), so one tick is two RX samples at 245.76 MSPS.</p></li>
+<li><p><strong>TX and RX <code class="docutils literal notranslate"><span class="pre">start_at</span></code> from the same Tick edge:</strong> the first-sample offset
+is identical over 10 runs within a boot. Across boots it moves by whole
+32-frame JESD multiframes, so it is 13 + n·32 (#41, ruling (a)); these
+boots measured 109.</p></li>
+<li><p><strong>TX gated burst:</strong> both edges land on a constant 7 frames early
+(<code class="docutils literal notranslate"><span class="pre">tx_gate_edge_offset_frames</span></code> in <code class="docutils literal notranslate"><span class="pre">images.json</span></code>), with spread 0.</p></li>
+<li><p><strong>Chip B:</strong> timed tunes pass.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">RX_ARM</span></code>, <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> and <code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code> rows are validated by libdatax
+on this image. Mid-stream RX gating is follow-up work (#39). The evidence
+is in
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-01-tron-timed-dma/README.md" target="_blank">docs/evidence/ci/2026-12-01-tron-timed-dma</a>,
+and the image is now in the scheduled run.</p></li>
+</ul>
+</li>
+<li><p>Related, in progress elsewhere: mainlining-quality <code class="docutils literal notranslate"><span class="pre">mqnic</span></code> driver work
+(netdev/NAPI/devlink/PTP) in the corundum-zcu102-fmcomms2 effort. The
+SDK plans against that driver for the NIC-as-control-plane use; the
+sample path above does not depend on it.</p></li>
+</ul>
+</section>
+<section id="runbook">
+<h2>Runbook<a class="headerlink" href="#runbook" title="Link to this heading"></a></h2>
+<p>The step-by-step version, with the exact commands and the known-good versions
+table, is in libdatax
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/hardware.md" target="_blank">docs/hardware.md</a>
+(“ADRV9009-ZU11EG”).</p>
+<ol class="arabic simple">
+<li><p><strong>Images.</strong> This board does not run a stock Kuiper image for SDK work. It
+runs one of three boot sets (bitstream, <code class="docutils literal notranslate"><span class="pre">psu_init.tcl</span></code>, kernel <code class="docutils literal notranslate"><span class="pre">Image</span></code>,
+<code class="docutils literal notranslate"><span class="pre">system.dtb</span></code>) pinned by SHA-256 in libdatax <code class="docutils literal notranslate"><span class="pre">tests/hardware/images.json</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">stock</span></code> (HDL <code class="docutils literal notranslate"><span class="pre">main</span></code> <code class="docutils literal notranslate"><span class="pre">085a6ed7</span></code> PL with the Kuiper 2023_R2 kernel and
+device tree) for streaming;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hopcap-sfp</span></code> (hopcap <code class="docutils literal notranslate"><span class="pre">ac07d56</span></code>, XSA <code class="docutils literal notranslate"><span class="pre">6292e762</span></code>: Tick, the FHM trigger
+and the Tick PPS selector) for timed control;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> (hopcap <code class="docutils literal notranslate"><span class="pre">daebc81</span></code>, XSA <code class="docutils literal notranslate"><span class="pre">fca16ba7</span></code>: <code class="docutils literal notranslate"><span class="pre">hopcap-sfp</span></code> plus Tick’s
+DMA gates, the RX capture tagger, chip B’s FHM pin and the stock TX DMA)
+for timed streams.
+The files are kept on the lab runner and JTAG-booted through
+labgrid. <strong>There is no public download for them yet</strong>, so outside the lab
+this board cannot be reproduced from these docs alone.</p></li>
+</ul>
+</li>
+<li><p><strong>Known-good versions.</strong> iiod is stock <code class="docutils literal notranslate"><span class="pre">0.26-5e1e9cb</span></code>. The kernel is
+<code class="docutils literal notranslate"><span class="pre">6.1.70-284114-g2e8908932dfd</span></code> (<code class="docutils literal notranslate"><span class="pre">stock</span></code>) or hopcap’s build
+<code class="docutils literal notranslate"><span class="pre">6.1.70-g2e8908932dfd-dirty</span></code> (<code class="docutils literal notranslate"><span class="pre">hopcap-sfp</span></code> and <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code>). Host libiio is the pinned v1
+fork (libdatax <code class="docutils literal notranslate"><span class="pre">pins.json</span></code>).</p></li>
+<li><p><strong>Run in the lab.</strong> Dispatch libdatax <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> with <code class="docutils literal notranslate"><span class="pre">place=tron</span></code>. The
+job boots each image in turn, verifies its hashes, runs the suite and powers
+the board off.</p></li>
+<li><p><strong>Run by hand.</strong> Boot an image, set <code class="docutils literal notranslate"><span class="pre">DATAX_HW_URI=ip:&lt;board&gt;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DATAX_HW_IMAGE=stock</span></code>, <code class="docutils literal notranslate"><span class="pre">hopcap-sfp</span></code> or <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code>, then run
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">tests/hardware</span></code>.</p></li>
+<li><p><strong>Expected result.</strong> On <code class="docutils literal notranslate"><span class="pre">stock</span></code>, streaming passes and timed control skips.
+On <code class="docutils literal notranslate"><span class="pre">hopcap-sfp</span></code>, timed control and RX pass, and TX skips, because TX DMA
+feeds vrt49’s deframer on that image. <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> runs the P2, P3a and P3b
+suites with nothing skipped. The default <code class="docutils literal notranslate"><span class="pre">image=all</span></code>, which the schedule
+also runs, boots all three images. <code class="docutils literal notranslate"><span class="pre">image=timed-dma</span></code> boots only that one.</p></li>
+<li><p><strong>Never reprogram the PL at runtime.</strong> It kills the JESD links; reboot with
+the other image instead.</p></li>
+</ol>
+</section>
+<section id="rx-mid-stream-gating-39">
+<h2>RX mid-stream gating (#39)<a class="headerlink" href="#rx-mid-stream-gating-39" title="Link to this heading"></a></h2>
+<p><strong>Not supported yet.</strong> On this board <code class="docutils literal notranslate"><span class="pre">datax_sched_queue_stream_gate()</span></code> on an RX
+stream returns <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code> (“RX gating needs a DMA with end-of-burst (tlast) on
+this image”). RX <code class="docutils literal notranslate"><span class="pre">start_at</span></code> and TX gating are validated (above). The design
+record is libdatax <code class="docutils literal notranslate"><span class="pre">docs/superpowers/specs/2026-11-23-libdatax-p3b-timed-streams-design.md</span></code>,
+decision 5 and spike G6.</p>
+<p><strong>Reproduce today’s behaviour (no board).</strong> In a libdatax checkout built as its
+README describes, against the pinned libiio fork built with
+<code class="docutils literal notranslate"><span class="pre">-DWITH_EMU_BACKEND=ON</span> <span class="pre">-DWITH_IIOD_EMU=ON</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-R<span class="w"> </span><span class="s1">'^stream_timed_test_gate_rx_enotsup$'</span><span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>The test passes while RX gating is unsupported. When support lands, this is the
+test whose expectation changes.</p>
+<p><strong>Short-block transport status.</strong> The transport prerequisite is merged as
+<a class="icon git reference external" href="https://github.com/tfcollins/libiio/pull/8" target="_blank">libiio#8</a>, commit
+<a class="icon git reference external" href="https://github.com/tfcollins/libiio/commit/5f71e5351be729df7d2371868b4fd73390132f8b" target="_blank"><code class="docutils literal notranslate"><span class="pre">5f71e535</span></code></a>
+on <code class="docutils literal notranslate"><span class="pre">feature/daqiri-udp</span></code>, and libdatax pins that revision in
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/pull/38" target="_blank">libdatax#38</a>. Its exact-head
+and post-merge CI found <code class="docutils literal notranslate"><span class="pre">iio_block_get_bytes_used()</span></code> and passed the four
+short-block stream tests. This board’s current image remains unsupported because
+its RX DMA is still FIFO-source and cannot end a transfer on gate close.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Location</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HDL, AXIS-source <code class="docutils literal notranslate"><span class="pre">axi_dmac</span></code></p></td>
+<td><p>Still required: an early-<code class="docutils literal notranslate"><span class="pre">tlast</span></code> length (<code class="docutils literal notranslate"><span class="pre">PARTIAL_XFER_LEN</span></code>) needs an AXIS-source RX DMA. This board’s current DMA has a FIFO source (<code class="docutils literal notranslate"><span class="pre">DMA_TYPE_SRC</span> <span class="pre">2</span></code>).</p></td>
+<td><p>hopcap <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> profile</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADI Linux 6.1 IIO dmaengine buffer</p></td>
+<td><p>Passes: <code class="docutils literal notranslate"><span class="pre">bytes_used</span> <span class="pre">-=</span> <span class="pre">residue</span></code> on the dequeued block.</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>libiio v1 local backend</p></td>
+<td><p>Implemented and pinned: preserves mmap dequeue length and accepts short RX blocks.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">local-mmap.c</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>iiod block protocol</p></td>
+<td><p>Implemented and pinned: propagates the dequeued payload length.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iiod/responder.c</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>libiio v1 API</p></td>
+<td><p>Implemented and pinned: <code class="docutils literal notranslate"><span class="pre">iio_block_get_bytes_used()</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">include/iio/iio.h</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Remaining prerequisite.</strong> Rebuild hopcap <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> with an AXIS-source RX
+DMA that ends a transfer on gate close.</p>
+<p><strong>Acceptance.</strong> Run <code class="docutils literal notranslate"><span class="pre">tron</span></code> with the rebuilt image, then verify that
+<code class="docutils literal notranslate"><span class="pre">queue_stream_gate</span></code> on RX closes the stream mid-stream and the block arrives
+with its true <code class="docutils literal notranslate"><span class="pre">bytes_used</span></code>.</p>
+<p><strong>Pass:</strong> <code class="docutils literal notranslate"><span class="pre">queue_stream_gate</span></code> on RX closes the stream mid-stream, and the block
+arrives with its true <code class="docutils literal notranslate"><span class="pre">bytes_used</span></code>.</p>
+</section>
+<section id="the-release-fork-resolved">
+<h2>The release fork (resolved)<a class="headerlink" href="#the-release-fork-resolved" title="Link to this heading"></a></h2>
+<p>Tick’s validated base on this board is <code class="docutils literal notranslate"><span class="pre">hdl_2026_r1</span></code> / Vivado 2025.1,
+built stock. The one deliberate cache-coherency deviation Tick carries
+is in its ZCU102 flow (<code class="docutils literal notranslate"><span class="pre">prepare_adi_hdl.py</span></code> pins <code class="docutils literal notranslate"><span class="pre">CACHE_COHERENCY</span></code>
+off there), documented in Tick’s README release note; the ZU11EG
+project has no such pin. The regression gate that the <a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a>
+once carried is closed: Tick, the vrt49 Corundum design and hopcap’s
+combined bitstream all build from the same release.</p>
+</section>
+<section id="tick-hardware-validation-done">
+<h2>Tick hardware validation (done)<a class="headerlink" href="#tick-hardware-validation-done" title="Link to this heading"></a></h2>
+<p>Of the acceptance ladder the SDK asked for, driver probe, timed GPIO
+and the scheduler-triggered Talise FHM hop are passed; the evidence is
+linked above and summarised in <a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a>. Timed capture
+with tick-exact timestamps exists only on the VRT path (hopcap’s
+timestamps come from the vrt49 framer; the Tick tagger on the DMA path
+is the <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> image’s). The P3b DMA gate (Tick <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> driving a
+fabric gate in front of <code class="docutils literal notranslate"><span class="pre">util_cpack</span></code> and after <code class="docutils literal notranslate"><span class="pre">axi_tx_fifo</span></code>) and the
+oneshot tagger on RX block 0 are built into that image and pass libdatax’s
+suite on <code class="docutils literal notranslate"><span class="pre">tron</span></code> (see above; validated at P3b phase exit). What remains is
+the scope-evidence staircase against PPS (REQ-TEST-023)
+that Tick’s <code class="docutils literal notranslate"><span class="pre">tron</span></code> suite does not yet produce. Exposing the scheduler, FHM
+hops, PPS time and MCS through <code class="docutils literal notranslate"><span class="pre">libdatax</span></code> is done (P3a)
+(<a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a>).</p>
+</section>
+<section id="network-and-sample-plane-delivered-by-vrt49-exercised-by-hopcap">
+<h2>Network and sample plane (delivered by vrt49, exercised by hopcap)<a class="headerlink" href="#network-and-sample-plane-delivered-by-vrt49-exercised-by-hopcap" title="Link to this heading"></a></h2>
+<p>Coexistence of Tick, the vrt49 framer and Corundum in one design is a
+built, timing-clean bitstream in hopcap (<code class="docutils literal notranslate"><span class="pre">system_bd_fabric_hop.tcl</span></code>).
+The packetizer this page once described as future work is vrt49’s
+<code class="docutils literal notranslate"><span class="pre">axi_vrt49_framer</span></code>; the block-level walk in <a class="reference internal" href="hdl-datapath-corundum.html"><span class="doc">HDL Datapath: JESD → Corundum → Network</span></a>
+still describes the datapath. What remains for P5 and P6 on this board
+is the <code class="docutils literal notranslate"><span class="pre">libdatax</span></code> surface and the TX direction: the vrt49 deframer
+exists in HDL but hopcap does not exercise it. The hopcap
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/example.html" target="_blank">example page</a> shows
+the dataflow and the first captures.</p>
+</section>
+<section id="mcs">
+<h2>MCS<a class="headerlink" href="#mcs" title="Link to this heading"></a></h2>
+<p>Dual-chip phase coherence is this platform’s defining capability; the
+procedure and the SDK contract (<code class="docutils literal notranslate"><span class="pre">run_mcs()</span></code>, live <code class="docutils literal notranslate"><span class="pre">PHASE_COHERENT</span></code> state,
+coherence-gated streams) are specified in <a class="reference internal" href="timing-synchronization.html"><span class="doc">Timing and Synchronization</span></a>.
+In P3a <code class="docutils literal notranslate"><span class="pre">run_mcs()</span></code> verifies the JESD and MCS state that the kernel’s
+JESD204 FSM already ran at boot; it does not re-run the sequence.
+<code class="docutils literal notranslate"><span class="pre">PHASE_COHERENT</span></code> stays false because the device tree enables no RF PLL
+phase sync, and the cross-chip phase measurement (REQ-TEST-032) needs RF
+cabling <code class="docutils literal notranslate"><span class="pre">tron</span></code> does not have yet.</p>
+</section>
+<section id="capability-profile">
+<h2>Capability profile<a class="headerlink" href="#capability-profile" title="Link to this heading"></a></h2>
+<p>See the canonical matrix in <a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a>. Summary: streaming
+at P2; <code class="docutils literal notranslate"><span class="pre">TIMED_COMMANDS</span></code>/<code class="docutils literal notranslate"><span class="pre">RX_ARM</span></code>/<code class="docutils literal notranslate"><span class="pre">TX_ARM</span></code>/<code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code>/<code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code>/
+<code class="docutils literal notranslate"><span class="pre">FHM_HOP</span></code>/<code class="docutils literal notranslate"><span class="pre">MCS</span></code>/<code class="docutils literal notranslate"><span class="pre">PHASE_COHERENT</span></code> at P3; <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_NIC</span></code> at P5 (upstream
+variant + coexistence); <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_SAMPLES</span></code> at P6. <code class="docutils literal notranslate"><span class="pre">FASTLOCK_HOP</span></code> is
+n/a (no AD936x). Infrastructure status per row is in
+<a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a>: <code class="docutils literal notranslate"><span class="pre">TIMED_COMMANDS</span></code> and <code class="docutils literal notranslate"><span class="pre">FHM_HOP</span></code> are validated;
+<code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> and <code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code> are validated on the VRT path through
+hopcap; <code class="docutils literal notranslate"><span class="pre">RX_ARM</span></code>/<code class="docutils literal notranslate"><span class="pre">TX_ARM</span></code> on the DMA path are P3b (the DMA gate; no <code class="docutils literal notranslate"><span class="pre">data_offload</span></code>),
+validated by libdatax <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> on <code class="docutils literal notranslate"><span class="pre">tron</span></code> at the P3b exit (2026-12-01), with
+RX mid-stream gating still unsupported (see “RX mid-stream gating” above);
+<code class="docutils literal notranslate"><span class="pre">PHASE_COHERENT</span></code> has no infrastructure row yet. libdatax P3a adds <code class="docutils literal notranslate"><span class="pre">timed-gpio</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fhm-hop</span></code>, <code class="docutils literal notranslate"><span class="pre">sdk-timed</span></code> and <code class="docutils literal notranslate"><span class="pre">mcs</span></code> rows for this board (validated by
+<code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code>); <code class="docutils literal notranslate"><span class="pre">MCS</span></code> is verification only and <code class="docutils literal notranslate"><span class="pre">PHASE_COHERENT</span></code> is
+unreachable on the current device tree.</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="platform-adrv9361-z7035.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Platform: ADRV9361-Z7035</a>
+    <a href="platform-adrv9009-zc706.html" title="Next document (Alt+Shift+RightArrow)" class="next">Platform: ADRV9009 on ZC706</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

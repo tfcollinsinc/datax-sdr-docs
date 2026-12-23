@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Build an SDR SDK that turns any supported ADI platform into a streaming radiohead: a stream endpoint with a small set of well-defined, software-controlled functions — tune, gain, stream on/off, and timed variants of each — behind one libiio-idiomatic C API with Python bindings. The SDK layers on the stock ADI HDL and Linux IIO stack, adds hard-timed control through the Tick scheduler IP, and uses Corundum for the high-speed network plane." name="description" />
+
+    <title>Architecture Proposal &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "deterministicIds": true},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "deterministicIds": true},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Streaming Model" href="streaming-model.html" />
+    <link rel="prev" title="Application Domains: What Missions Demand" href="application-domains.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Architecture Proposal</a><ul>
+<li><a class="reference internal" href="#goal">Goal</a></li>
+<li><a class="reference internal" href="#baseline-facts">Baseline Facts</a></li>
+<li><a class="reference internal" href="#the-radiohead-model">The Radiohead Model</a></li>
+<li><a class="reference internal" href="#layered-architecture">Layered Architecture</a></li>
+<li><a class="reference internal" href="#control-plane">Control Plane</a></li>
+<li><a class="reference internal" href="#data-plane-mvp">Data Plane (MVP)</a></li>
+<li><a class="reference internal" href="#data-plane-delivered-infrastructure-sdk-surface-on-the-roadmap">Data Plane (delivered infrastructure, SDK surface on the roadmap)</a></li>
+<li><a class="reference internal" href="#software-client-model">Software Client Model</a></li>
+<li><a class="reference internal" href="#phases">Phases</a></li>
+<li><a class="reference internal" href="#non-goals">Non-Goals</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="architecture-proposal">
+<h1>Architecture Proposal<a class="headerlink" href="#architecture-proposal" title="Link to this heading"></a></h1>
+<section id="goal">
+<h2>Goal<a class="headerlink" href="#goal" title="Link to this heading"></a></h2>
+<p>Build an SDR SDK that turns any supported ADI platform into a <strong>streaming
+radiohead</strong>: a stream endpoint with a small set of well-defined,
+software-controlled functions — tune, gain, stream on/off, and <em>timed</em>
+variants of each — behind one libiio-idiomatic C API with Python bindings.
+The SDK layers on the stock ADI HDL and Linux IIO stack, adds hard-timed
+control through the Tick scheduler IP, and uses Corundum for the
+high-speed network plane.</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="adi-figure no-background"
+     viewBox="0 0 1100 650" width="100%"
+     style="max-width: 1080px; height: auto;">
+  <style>
+    svg.adi-figure {
+      --adi-fill-info:   #d4e1ec;
+      --adi-fill-drv:    #cbd9e8;
+      --adi-fill-mcu:    #f4dca0;
+      --adi-fill-hw:     #f7c8a4;
+      --adi-fill-app:    #e0d0e8;
+      --adi-fill-blank:  #ffffff;
+      --adi-box-stroke:  #c9bfa9;
+      --adi-panel-bg:    #f7f1e6;
+      --adi-panel-stroke:#e3dcc9;
+      --adi-datax-bg:    #e4ecf6;
+      --adi-datax-stroke:#b6c4dc;
+      --adi-text-strong: #2b2a26;
+      --adi-text-muted:  #6b6660;
+      --adi-arrow:       #b3aa97;
+      --adi-accent:      #6b8aaa;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg.adi-figure {
+        --adi-fill-info: #2a3a52; --adi-fill-drv: #243246;
+        --adi-fill-mcu: #4d402a;  --adi-fill-hw: #4d3525;
+        --adi-fill-app: #3d2e48;  --adi-fill-blank: #14181e;
+        --adi-box-stroke: #4a5260;
+        --adi-panel-bg: #1a2028;  --adi-panel-stroke: #3a424b;
+        --adi-datax-bg: #1f2a3d;  --adi-datax-stroke: #3a4960;
+        --adi-text-strong: #e5e5e5; --adi-text-muted: #aaaaaa;
+        --adi-arrow: #6a7484;      --adi-accent: #7da3c4;
+      }
+    }
+    body.dark svg.adi-figure {
+      --adi-fill-info: #2a3a52; --adi-fill-drv: #243246;
+      --adi-fill-mcu: #4d402a;  --adi-fill-hw: #4d3525;
+      --adi-fill-app: #3d2e48;  --adi-fill-blank: #14181e;
+      --adi-box-stroke: #4a5260;
+      --adi-panel-bg: #1a2028;  --adi-panel-stroke: #3a424b;
+      --adi-datax-bg: #1f2a3d;  --adi-datax-stroke: #3a4960;
+      --adi-text-strong: #e5e5e5; --adi-text-muted: #aaaaaa;
+      --adi-arrow: #6a7484;      --adi-accent: #7da3c4;
+    }
+    svg.adi-figure .adi-panel { fill: var(--adi-panel-bg); stroke: var(--adi-panel-stroke); stroke-width: 1.25; }
+    svg.adi-figure .adi-datax-band { fill: var(--adi-datax-bg); stroke: var(--adi-datax-stroke); stroke-width: 1.25; }
+    svg.adi-figure .adi-title { font: 600 18px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-strong); }
+    svg.adi-figure .adi-subtitle { font: 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .adi-section-label { font: 600 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); letter-spacing: 0.04em; }
+    svg.adi-figure .box { stroke: var(--adi-box-stroke); stroke-width: 1.25; }
+    svg.adi-figure .box-roadmap { fill: var(--adi-fill-blank); stroke: var(--adi-accent); stroke-width: 1.25; stroke-dasharray: 6 4; }
+    svg.adi-figure .box-text { font: 600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-strong); }
+    svg.adi-figure .box-desc { font: 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .arrow { stroke: var(--adi-arrow); stroke-width: 1.5; fill: none; }
+    svg.adi-figure .arrow-roadmap { stroke: var(--adi-accent); stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    svg.adi-figure .arrowhead-fill { fill: var(--adi-arrow); }
+    svg.adi-figure .arrow-label { font: italic 10px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .note-text { font: italic 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .accent-text { fill: var(--adi-accent); }
+  </style>
+
+  <defs>
+    <marker id="dx-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" class="arrowhead-fill"/>
+    </marker>
+  </defs>
+
+  <rect x="10" y="10" width="1080" height="620" rx="14" class="adi-panel"/>
+
+  <text x="550" y="38" class="adi-title" text-anchor="middle">DataX SDR SDK — layered architecture</text>
+  <text x="550" y="58" class="adi-subtitle" text-anchor="middle">One SDR API over the stock ADI stack — Tick hard-timed control · Corundum network plane · libiio underneath</text>
+
+  <!-- ============== Host column ============== -->
+  <text x="155" y="92" class="adi-section-label" text-anchor="middle">HOST</text>
+
+  <rect x="40" y="110" width="230" height="64" rx="8" class="box" fill="var(--adi-fill-app)"/>
+  <text x="155" y="135" class="box-text" text-anchor="middle">User application</text>
+  <text x="155" y="153" class="box-desc" text-anchor="middle">C · Python · (GNU Radio later)</text>
+
+  <rect x="40" y="200" width="230" height="56" rx="8" class="box" fill="var(--adi-fill-info)"/>
+  <text x="155" y="222" class="box-text" text-anchor="middle">Python package "datax"</text>
+  <text x="155" y="240" class="box-desc" text-anchor="middle">pyadi-iio idioms · numpy buffers</text>
+
+  <rect x="40" y="280" width="230" height="88" rx="8" class="box" fill="var(--adi-fill-info)"/>
+  <text x="155" y="305" class="box-text" text-anchor="middle">libdatax — C core</text>
+  <text x="155" y="323" class="box-desc" text-anchor="middle">context · device · stream · sched · caps</text>
+  <text x="155" y="339" class="box-desc" text-anchor="middle">capability discovery</text>
+  <text x="155" y="355" class="box-desc" text-anchor="middle">descriptor batching · completion ring</text>
+
+  <rect x="40" y="460" width="230" height="64" rx="8" class="box" fill="var(--adi-fill-app)"/>
+  <text x="155" y="484" class="box-text" text-anchor="middle">Host 10G NIC</text>
+  <text x="155" y="502" class="box-desc" text-anchor="middle">mqnic peer · control + telemetry</text>
+
+  <text x="155" y="560" class="note-text" text-anchor="middle">iio_attr · IIO Oscilloscope</text>
+  <text x="155" y="576" class="note-text" text-anchor="middle">keep working beside the SDK</text>
+
+  <!-- ============== SoC column ============== -->
+  <text x="540" y="92" class="adi-section-label" text-anchor="middle">ZYNQ / ZYNQMP SOC</text>
+  <rect x="320" y="105" width="440" height="480" rx="10" class="box" fill="var(--adi-fill-blank)"/>
+
+  <!-- Linux sub-box -->
+  <rect x="340" y="130" width="400" height="110" rx="8" class="box" fill="var(--adi-fill-drv)"/>
+  <text x="540" y="152" class="box-text" text-anchor="middle">Linux</text>
+  <text x="540" y="172" class="box-desc" text-anchor="middle">libiio · iiod — remote / local contexts</text>
+  <text x="540" y="188" class="box-desc" text-anchor="middle">ad9361 / adrv9009 drivers · axi-dmac</text>
+  <text x="540" y="204" class="box-desc" text-anchor="middle">Tick IIO scheduler driver · mqnic netdev</text>
+  <text x="540" y="220" class="box-desc" text-anchor="middle">sysfs attributes · /dev/iio buffers</text>
+
+  <!-- FPGA fabric band -->
+  <rect x="340" y="260" width="400" height="310" rx="8" class="adi-datax-band"/>
+  <text x="540" y="278" class="adi-section-label" text-anchor="middle">FPGA FABRIC</text>
+
+  <rect x="355" y="290" width="180" height="96" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="445" y="312" class="box-text" text-anchor="middle">Tick scheduler</text>
+  <text x="445" y="330" class="box-desc" text-anchor="middle">axi_timed_command_scheduler</text>
+  <text x="445" y="346" class="box-desc" text-anchor="middle">64-bit device time · cmd FIFO</text>
+  <text x="445" y="362" class="box-desc" text-anchor="middle">gpio · marker · gate · sync</text>
+
+  <rect x="555" y="290" width="180" height="96" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="645" y="312" class="box-text" text-anchor="middle">Stream datapath</text>
+  <text x="645" y="330" class="box-desc" text-anchor="middle">JESD204B / LVDS link</text>
+  <text x="645" y="346" class="box-desc" text-anchor="middle">cpack · timestamp tag</text>
+  <text x="645" y="362" class="box-desc" text-anchor="middle">data_offload · axi_dmac</text>
+
+  <rect x="355" y="400" width="180" height="80" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="445" y="424" class="box-text" text-anchor="middle">Corundum NIC</text>
+  <text x="445" y="442" class="box-desc" text-anchor="middle">mqnic_core_axi</text>
+  <text x="445" y="458" class="box-desc" text-anchor="middle">SFP+ 10G · PTP-capable</text>
+
+  <rect x="555" y="400" width="180" height="80" rx="8" class="box-roadmap"/>
+  <text x="645" y="424" class="box-text accent-text" text-anchor="middle">VITA-49 packetizer</text>
+  <text x="645" y="442" class="box-desc" text-anchor="middle">Corundum app section</text>
+  <text x="645" y="458" class="box-desc" text-anchor="middle">RF samples → Ethernet</text>
+
+  <text x="540" y="530" class="note-text" text-anchor="middle">device-time discipline from external PPS + 10 MHz</text>
+
+  <!-- ============== RF column ============== -->
+  <text x="930" y="92" class="adi-section-label" text-anchor="middle">RF / TIMING</text>
+
+  <rect x="800" y="160" width="260" height="80" rx="8" class="box" fill="var(--adi-fill-hw)"/>
+  <text x="930" y="185" class="box-text" text-anchor="middle">AD9361 — ADRV9361-Z7035</text>
+  <text x="930" y="203" class="box-desc" text-anchor="middle">2R2T · LVDS CMOS interface</text>
+  <text x="930" y="219" class="box-desc" text-anchor="middle">fastlock profiles on CTRL_IN</text>
+
+  <rect x="800" y="270" width="260" height="90" rx="8" class="box" fill="var(--adi-fill-hw)"/>
+  <text x="930" y="295" class="box-text" text-anchor="middle">2× ADRV9009 — ZU11EG</text>
+  <text x="930" y="313" class="box-desc" text-anchor="middle">JESD204B · HMC7044 clocking</text>
+  <text x="930" y="329" class="box-desc" text-anchor="middle">MCS → phase-coherent 4R4T</text>
+  <text x="930" y="345" class="box-desc" text-anchor="middle">Talise FHM hop on ARM GPIO</text>
+
+  <rect x="800" y="470" width="260" height="64" rx="8" class="box" fill="var(--adi-fill-hw)"/>
+  <text x="930" y="494" class="box-text" text-anchor="middle">Timing reference</text>
+  <text x="930" y="512" class="box-desc" text-anchor="middle">PPS + 10 MHz · shared across boards</text>
+
+  <!-- ============== Arrows ============== -->
+  <!-- app → python → libdatax -->
+  <line x1="155" y1="174" x2="155" y2="198" class="arrow" marker-end="url(#dx-arrow)"/>
+  <line x1="155" y1="256" x2="155" y2="278" class="arrow" marker-end="url(#dx-arrow)"/>
+
+  <!-- libdatax ↔ Linux -->
+  <line x1="270" y1="300" x2="338" y2="190" class="arrow" marker-end="url(#dx-arrow)"/>
+  <line x1="338" y1="210" x2="270" y2="320" class="arrow" marker-end="url(#dx-arrow)" stroke-dasharray="6,4"/>
+  <text x="296" y="160" class="arrow-label accent-text" text-anchor="middle">libiio — Ethernet · USB · local</text>
+
+  <!-- Linux → fabric -->
+  <line x1="445" y1="240" x2="445" y2="288" class="arrow" marker-end="url(#dx-arrow)"/>
+  <text x="445" y="256" class="arrow-label accent-text" text-anchor="middle">AXI-Lite</text>
+  <line x1="645" y1="240" x2="645" y2="288" class="arrow" marker-end="url(#dx-arrow)"/>
+  <text x="648" y="256" class="arrow-label accent-text" text-anchor="middle">DMA · AXI</text>
+
+  <!-- Tick → datapath (sync_ext / gates) -->
+  <line x1="535" y1="338" x2="553" y2="338" class="arrow" marker-end="url(#dx-arrow)"/>
+  <text x="544" y="326" class="arrow-label" text-anchor="middle">sync_ext</text>
+
+  <!-- datapath → packetizer (roadmap) -->
+  <line x1="645" y1="386" x2="645" y2="398" class="arrow-roadmap" marker-end="url(#dx-arrow)"/>
+
+  <!-- packetizer → Corundum (roadmap) -->
+  <line x1="555" y1="440" x2="537" y2="440" class="arrow-roadmap" marker-end="url(#dx-arrow)"/>
+
+  <!-- Corundum → host NIC -->
+  <line x1="355" y1="440" x2="272" y2="488" class="arrow" marker-end="url(#dx-arrow)"/>
+  <text x="308" y="472" class="arrow-label accent-text" text-anchor="middle">SFP+ 10G</text>
+
+  <!-- datapath ↔ RF -->
+  <line x1="735" y1="315" x2="798" y2="200" class="arrow" marker-end="url(#dx-arrow)"/>
+  <text x="775" y="248" class="arrow-label" text-anchor="middle">LVDS</text>
+  <line x1="735" y1="340" x2="798" y2="310" class="arrow" marker-end="url(#dx-arrow)"/>
+  <text x="772" y="336" class="arrow-label" text-anchor="middle">JESD204B</text>
+
+  <!-- timing reference → fabric -->
+  <line x1="798" y1="502" x2="742" y2="502" class="arrow" marker-end="url(#dx-arrow)"/>
+  <text x="770" y="490" class="arrow-label" text-anchor="middle">PPS · 10 MHz</text>
+
+  <!-- footer -->
+  <text x="550" y="612" class="note-text" text-anchor="middle">Solid = MVP scope · dashed = roadmap (RF-sample offload). Corundum: upstream on ZU11EG today; the Z7035 wrapper is new work — see the platform pages.</text>
+</svg>
+<p>The SDK owns exactly two things: the <strong>mapping</strong> from API calls to the
+underlying libiio attributes, Tick descriptors, and DMA buffer operations;
+and the <strong>capability model</strong> that tells an application what each platform
+can actually do. Everything below the API line is existing, separately
+maintained infrastructure.</p>
+</section>
+<section id="baseline-facts">
+<h2>Baseline Facts<a class="headerlink" href="#baseline-facts" title="Link to this heading"></a></h2>
+<p>Upstream projects this proposal builds on:</p>
+<ul class="simple">
+<li><p>Tick scheduler and its architecture proposal:
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/architecture-proposal.html" target="_blank">https://tfcollinsinc.github.io/tick-docs/architecture-proposal.html</a></p></li>
+<li><p>ADI HDL reference designs:
+<a class="icon link reference external" href="https://analogdevicesinc.github.io/hdl/" target="_blank">https://analogdevicesinc.github.io/hdl/</a></p></li>
+<li><p>libiio API: <a class="icon link reference external" href="https://analogdevicesinc.github.io/libiio/" target="_blank">https://analogdevicesinc.github.io/libiio/</a></p></li>
+<li><p>Corundum NIC: <a class="icon git reference external" href="https://github.com/corundum/corundum" target="_blank">https://github.com/corundum/corundum</a></p></li>
+</ul>
+<p>Baseline constraints the design preserves and states honestly:</p>
+<ul class="simple">
+<li><p>The stock ADI JESD204 / LVDS, AXI-DMAC, <code class="docutils literal notranslate"><span class="pre">data_offload</span></code>, IIO, libiio,
+and pyadi-iio paths remain intact. The SDK adds; it does not fork.</p></li>
+<li><p>Tick is validated end-to-end on AD9081-FMCA-EBZ / ZCU102 and on the
+ADRV9009-ZU11EG (scheduler and timed FHM hop); on the ADRV9361-Z7035
+it ships inside vrt49’s 1G SFP design at integration-artifacts
+maturity (<a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a>).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">hdl_2026_r1</span></code> / Vivado 2025.1 cache-coherency issue is resolved;
+Tick and the ZU11EG Corundum variant share that release.</p></li>
+<li><p>Corundum in the upstream ZU11EG design is an SFP+ 10 Gb/s <strong>NIC</strong>
+parallel to the JESD datapath. vrt49 adds the VITA 49.2 framer in
+front of it, so on the ZU11EG the NIC <em>is</em> a sample transport today.</p></li>
+<li><p>The Tick Linux driver submits one descriptor per sysfs attribute write
+and polls a one-entry completion window. The API is shaped so this
+bottleneck is hidden today and replaceable tomorrow
+(see <a class="reference internal" href="api-c-core.html"><span class="doc">C Core API Reference</span></a>).</p></li>
+</ul>
+</section>
+<section id="the-radiohead-model">
+<h2>The Radiohead Model<a class="headerlink" href="#the-radiohead-model" title="Link to this heading"></a></h2>
+<p>The central abstraction: the radio is a <strong>streaming endpoint plus a
+scheduler</strong>, and the application never touches the machinery in between.</p>
+<p>What the application sees:</p>
+<ul class="simple">
+<li><p>streams (<code class="docutils literal notranslate"><span class="pre">rx</span></code>, <code class="docutils literal notranslate"><span class="pre">tx</span></code>) that produce/consume timestamped sample blocks and
+can start <em>now</em> or <em>at a device time</em>;</p></li>
+<li><p>radio functions (frequency, gain, sample rate, bandwidth, port) that
+apply <em>now</em> or <em>at a device time</em>;</p></li>
+<li><p>a device-time clock it can read and align to PPS;</p></li>
+<li><p>capability flags that say which of the above are hard-timed on this
+platform.</p></li>
+</ul>
+<p>What the SDK deliberately hides:</p>
+<ul class="simple">
+<li><p>AD936x fastlock profile table programming and CTRL_IN bit wiggling;</p></li>
+<li><p>ADRV9009 Talise FHM setup and ARM GPIO trigger configuration;</p></li>
+<li><p>IIO sysfs attribute paths, device/channel name lookup, and the Tick
+descriptor CSV submission format;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data_offload</span></code> arming, <code class="docutils literal notranslate"><span class="pre">sync_ext</span></code> release, and DMA buffer lifecycle
+mechanics.</p></li>
+</ul>
+<p>Every hidden mechanism keeps its raw libiio escape hatch — hiding is a
+default, not a wall.</p>
+</section>
+<section id="layered-architecture">
+<h2>Layered Architecture<a class="headerlink" href="#layered-architecture" title="Link to this heading"></a></h2>
+<p>Walking the figure above, top to bottom:</p>
+<p><strong>Host applications</strong> — user code in C or Python, plus stock tooling
+(<code class="docutils literal notranslate"><span class="pre">iio_attr</span></code>, IIO Oscilloscope) which continues to work unchanged beside
+the SDK.</p>
+<p><strong>libdatax + bindings</strong> — the C core (<code class="docutils literal notranslate"><span class="pre">datax_context</span></code>, <code class="docutils literal notranslate"><span class="pre">datax_device</span></code>,
+<code class="docutils literal notranslate"><span class="pre">datax_stream</span></code>, <code class="docutils literal notranslate"><span class="pre">datax_sched</span></code>, <code class="docutils literal notranslate"><span class="pre">datax_caps</span></code> — see
+<a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a>) and its Python package. Runs on a remote host
+(libiio network backend) or directly on the SoC (local backend); the only
+difference is the context URI.</p>
+<p><strong>Linux middleware</strong> — unmodified existing drivers: libiio/iiod, the
+converter drivers (ad9361, adrv9009), the Tick IIO scheduler driver, the
+AXI-DMAC framework, and (where fitted) the Corundum <code class="docutils literal notranslate"><span class="pre">mqnic</span></code> netdev.</p>
+<p><strong>FPGA fabric</strong> — the stock reference design (JESD204 or LVDS link layer,
+<code class="docutils literal notranslate"><span class="pre">util_cpack</span></code>/<code class="docutils literal notranslate"><span class="pre">upack</span></code>, <code class="docutils literal notranslate"><span class="pre">data_offload</span></code>, <code class="docutils literal notranslate"><span class="pre">axi_dmac</span></code>) plus the Tick
+<code class="docutils literal notranslate"><span class="pre">axi_timed_command_scheduler</span></code> and <code class="docutils literal notranslate"><span class="pre">tick_stream_timestamp_tag</span></code> IPs, and on
+network-fitted builds the Corundum NIC core. The VITA 49.2 packetizer
+is vrt49’s <code class="docutils literal notranslate"><span class="pre">axi_vrt49_framer</span></code> (and deframer for TX); it is dashed in
+the figure because the SDK does not expose it yet.</p>
+<p><strong>RF</strong> — AD9361 (2R2T, LVDS) on the Z7035; dual ADRV9009 (JESD204B) with
+HMC7044 clocking on the ZU11EG.</p>
+</section>
+<section id="control-plane">
+<h2>Control Plane<a class="headerlink" href="#control-plane" title="Link to this heading"></a></h2>
+<p>Everything is libiio underneath. The SDK’s control plane is a mapping
+layer with three tiers:</p>
+<ol class="arabic simple">
+<li><p><strong>Immediate controls</strong> — <code class="docutils literal notranslate"><span class="pre">datax_device_set_frequency()</span></code> et al. resolve
+to attribute writes on the right IIO device/channel, using compiled-in
+per-platform attribute maps.</p></li>
+<li><p><strong>Timed controls</strong> — the same calls with a time argument become Tick
+descriptors: hard-timed where fabric targets exist (stream gates,
+GPIO-selected fastlock/FHM hops), pre-staged where the converter needs
+state loaded ahead of the trigger. The scheduler object batches
+descriptors and manages completions (<a class="reference internal" href="api-c-core.html"><span class="doc">C Core API Reference</span></a>).</p></li>
+<li><p><strong>Capability discovery</strong> — a compiled per-platform capability table,
+refined at <code class="docutils literal notranslate"><span class="pre">datax_context</span></code> creation by probing the live IIO context
+(is a Tick device present? a Tick <code class="docutils literal notranslate"><span class="pre">stream_gate_map</span></code> or a
+<code class="docutils literal notranslate"><span class="pre">data_offload</span></code> with <code class="docutils literal notranslate"><span class="pre">sync_ext</span></code>? an <code class="docutils literal notranslate"><span class="pre">mqnic</span></code>?). Applications branch on flags, never on board names.</p></li>
+</ol>
+</section>
+<section id="data-plane-mvp">
+<h2>Data Plane (MVP)<a class="headerlink" href="#data-plane-mvp" title="Link to this heading"></a></h2>
+<p>Samples move exactly as they do in the stock designs: converter ↔ link
+layer ↔ pack/unpack ↔ <code class="docutils literal notranslate"><span class="pre">data_offload</span></code> ↔ <code class="docutils literal notranslate"><span class="pre">axi_dmac</span></code> ↔ IIO buffer. The SDK
+adds two things on top (detailed in <a class="reference internal" href="streaming-model.html"><span class="doc">Streaming Model</span></a>):</p>
+<ul class="simple">
+<li><p><strong>Timed start</strong> — <code class="docutils literal notranslate"><span class="pre">datax_stream_start_at(t)</span></code> pre-arms the buffer and
+opens a closed fabric gate at tick T: on the ZU11EG a Tick
+<code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> level drives a gate beside the DMA; on the AD9081 a Tick
+<code class="docutils literal notranslate"><span class="pre">CAPTURE_ARM</span></code>/<code class="docutils literal notranslate"><span class="pre">TRANSMIT_ARM</span></code> releases an armed <code class="docutils literal notranslate"><span class="pre">data_offload</span></code> via its
+<code class="docutils literal notranslate"><span class="pre">sync_ext</span></code> input. (The <code class="docutils literal notranslate"><span class="pre">axi_dmac</span></code> itself has no trigger input — arming
+semantics are the contract, and they are stated explicitly in the API.)</p></li>
+<li><p><strong>In-band timestamps</strong> — the Tick stream tagger prepends a device-time
+header to capture buffers, so received blocks carry their capture time.</p></li>
+</ul>
+<p>RX and TX MVP datapaths:</p>
+<pre  class="mermaid">
+        graph LR
+    ADC[Converter RX] --&gt; LINK[Link layer&lt;br/&gt;JESD204B / LVDS]
+    LINK --&gt; CPACK[util_cpack] --&gt; TAG[tick_stream&lt;br/&gt;timestamp_tag] --&gt; OFFL[data_offload&lt;br/&gt;arm / sync_ext] --&gt; DMAC[axi_dmac] --&gt; BUF[IIO buffer] --&gt; STR[datax_stream recv]
+    SCHED[Tick scheduler] -. &quot;CAPTURE_ARM &#64; T&quot; .-&gt; OFFL
+    </pre><pre  class="mermaid">
+        graph RL
+    STR[datax_stream send] --&gt; BUF[IIO buffer&lt;br/&gt;cyclic or one-shot] --&gt; DMAC[axi_dmac] --&gt; OFFL[data_offload&lt;br/&gt;arm / sync_ext] --&gt; UPACK[util_upack] --&gt; LINK[Link layer&lt;br/&gt;JESD204B / LVDS] --&gt; DAC[Converter TX]
+    SCHED[Tick scheduler] -. &quot;TRANSMIT_ARM &#64; T&quot; .-&gt; OFFL
+    </pre></section>
+<section id="data-plane-delivered-infrastructure-sdk-surface-on-the-roadmap">
+<h2>Data Plane (delivered infrastructure, SDK surface on the roadmap)<a class="headerlink" href="#data-plane-delivered-infrastructure-sdk-surface-on-the-roadmap" title="Link to this heading"></a></h2>
+<p>The “radiohead over the network” end state: a packetizer in Corundum’s
+application section takes tagged samples straight from fabric, wraps them
+in VITA-49-style frames carrying device timestamps, and sources them into
+the NIC datapath — the host receives line-rate sample streams on a
+standard (or DPDK-accelerated) network stack, with the PS DDR bounce
+removed.</p>
+<p>The packetizer, the 10G path and a host receiver exist: vrt49’s framer
+on the ZU11EG, exercised end to end by hopcap, and libiio’s <code class="docutils literal notranslate"><span class="pre">daqiri:</span></code>
+backend on the host (DAQIRI socket engine today, raw engines for 100G
+in progress). The SDK’s data-plane work is the API surface over them.
+The arithmetic still bounds the design: 2 channels of 16-bit I/Q at
+61.44 MSPS, RX+TX, is ≈ 7.86 Gb/s before framing overhead — marginal on
+one 10 G link, and that is the <em>smaller</em> platform’s native rate. The
+phase gates, header budget, and per-platform channel limits are worked
+in <a class="reference internal" href="streaming-model.html"><span class="doc">Streaming Model</span></a>; the per-board scope is in the platform pages.</p>
+<p>In the MVP, Corundum-fitted builds still earn their place: the NIC is the
+control and telemetry plane (remote iiod sessions, event/telemetry
+streams, PTP-capable hardware for a later timing phase) running parallel
+to DMA streaming.</p>
+</section>
+<section id="software-client-model">
+<h2>Software Client Model<a class="headerlink" href="#software-client-model" title="Link to this heading"></a></h2>
+<p>Restating the load-bearing API decision: <strong>C core + Python bindings</strong>,
+libiio-idiomatic throughout — opaque handles, create/destroy pairs,
+integer error returns, <code class="docutils literal notranslate"><span class="pre">_get_</span></code>/<code class="docutils literal notranslate"><span class="pre">_set_</span></code> accessors. The Python layer mirrors
+pyadi-iio idioms (<code class="docutils literal notranslate"><span class="pre">dev.rx_lo</span> <span class="pre">=</span> <span class="pre">2.4e9</span></code>) and adds a fluent timed-command
+builder (<code class="docutils literal notranslate"><span class="pre">sched.at(t).tune(...)</span></code>). The full object model is specified in
+<a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a>, the C surface in <a class="reference internal" href="api-c-core.html"><span class="doc">C Core API Reference</span></a>, and the
+Python surface in <a class="reference internal" href="api-python.html"><span class="doc">Python Bindings</span></a>.</p>
+</section>
+<section id="phases">
+<h2>Phases<a class="headerlink" href="#phases" title="Link to this heading"></a></h2>
+<p>Authoring and delivery run P0 (this site) through P6 (RF-sample offload),
+with explicit gates on Tick hardware-validation milestones and the
+<code class="docutils literal notranslate"><span class="pre">hdl_2023_r2</span></code> / <code class="docutils literal notranslate"><span class="pre">hdl_2026_r1</span></code> decision. See <a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a>.</p>
+</section>
+<section id="non-goals">
+<h2>Non-Goals<a class="headerlink" href="#non-goals" title="Link to this heading"></a></h2>
+<p>No UHD compatibility shim, no PTP in v1, no per-sample command
+granularity, Linux hosts only, two platforms only. See <a class="reference internal" href="non-goals.html"><span class="doc">Non-Goals</span></a>.</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="application-domains.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Application Domains: What Missions Demand</a>
+    <a href="streaming-model.html" title="Next document (Alt+Shift+RightArrow)" class="next">Streaming Model</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

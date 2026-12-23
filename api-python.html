@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The Python package datax wraps libdatax the way pylibiio wraps libiio, then adds pyadi-iio-style ergonomics on top. Python is the primary integration surface for v1 (Non-Goals — no GNU Radio blocks yet)." name="description" />
+
+    <title>Python Bindings &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "deterministicIds": true},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "deterministicIds": true},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Application Archetypes → API Mapping" href="api-application-mapping.html" />
+    <link rel="prev" title="C Core API Reference" href="api-c-core.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Python Bindings</a><ul>
+<li><a class="reference internal" href="#binding-strategy">Binding strategy</a></li>
+<li><a class="reference internal" href="#c-python-mapping">C → Python mapping</a></li>
+<li><a class="reference internal" href="#timed-command-builder">Timed-command builder</a></li>
+<li><a class="reference internal" href="#worked-examples-spec-level">Worked examples (spec-level)</a><ul>
+<li><a class="reference internal" href="#timed-capture-at-the-next-pps">Timed capture at the next PPS</a></li>
+<li><a class="reference internal" href="#phase-coherent-dual-chip-capture-adrv9009-zu11eg">Phase-coherent dual-chip capture (ADRV9009-ZU11EG)</a></li>
+<li><a class="reference internal" href="#frequency-hop-scan-adrv9361-z7035-fastlock">Frequency-hop scan (ADRV9361-Z7035, fastlock)</a></li>
+<li><a class="reference internal" href="#timed-start-timestamps-and-gating-p3b">Timed start, timestamps and gating (P3b)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#error-handling-idioms">Error handling idioms</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="python-bindings">
+<h1>Python Bindings<a class="headerlink" href="#python-bindings" title="Link to this heading"></a></h1>
+<p>The Python package <code class="docutils literal notranslate"><span class="pre">datax</span></code> wraps <code class="docutils literal notranslate"><span class="pre">libdatax</span></code> the way pylibiio wraps
+libiio, then adds pyadi-iio-style ergonomics on top. Python is the
+primary integration surface for v1 (<a class="reference internal" href="non-goals.html"><span class="doc">Non-Goals</span></a> — no GNU Radio
+blocks yet).</p>
+<section id="binding-strategy">
+<h2>Binding strategy<a class="headerlink" href="#binding-strategy" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>ctypes (or cffi) over the C ABI</strong> — no compiled extension module;
+the wheel is pure Python and tracks <code class="docutils literal notranslate"><span class="pre">libdatax.so</span></code> versioning, exactly
+the pylibiio model.</p></li>
+<li><p><strong>numpy at the edges</strong> — sample blocks cross the boundary as
+<code class="docutils literal notranslate"><span class="pre">numpy.complex64</span></code> arrays (int16 I/Q converted at the edge; a raw int16
+path exists for throughput-critical code).</p></li>
+<li><p><strong>properties over methods</strong> — pyadi-iio muscle memory:
+<code class="docutils literal notranslate"><span class="pre">dev.rx_lo</span> <span class="pre">=</span> <span class="pre">2.4e9</span></code>, not <code class="docutils literal notranslate"><span class="pre">dev.set_frequency(...)</span></code>.</p></li>
+<li><p><strong>context managers</strong> — every object is a <code class="docutils literal notranslate"><span class="pre">with</span></code>-able; teardown order
+follows the C ownership rules.</p></li>
+</ul>
+<pre  class="mermaid">
+        graph LR
+    APP[application] --&gt; DX[datax package —&lt;br/&gt;properties, builders,&lt;br/&gt;with-contexts]
+    DX --&gt; CA[ctypes bindings —&lt;br/&gt;pure-Python wheel]
+    CA --&gt; LD[libdatax.so]
+    LD --&gt;|int16 I/Q blocks| CA
+    CA --&gt;|numpy complex64;&lt;br/&gt;raw int16 path for&lt;br/&gt;throughput| APP
+    </pre></section>
+<section id="c-python-mapping">
+<h2>C → Python mapping<a class="headerlink" href="#c-python-mapping" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>C</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">datax_context</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datax.Context(uri)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Context()</span></code> = local</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datax_device</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datax.Device</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ctx.devices[i]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">datax_stream</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datax.RxStream</span></code> / <code class="docutils literal notranslate"><span class="pre">datax.TxStream</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dev.rx_stream(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">dev.tx_stream(...)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datax_sched</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datax.Scheduler</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dev.scheduler</span></code> (lazy, caps-gated)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">datax_caps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datax.Capabilities</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dev.caps</span></code>, supports <code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datax_time</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code> ticks + <code class="docutils literal notranslate"><span class="pre">dev.time</span></code> helpers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dev.time.now</span></code>, <code class="docutils literal notranslate"><span class="pre">dev.time.seconds(x)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>negative errno</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datax.Error</span></code> subclasses</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LateError</span></code> (<code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code>), <code class="docutils literal notranslate"><span class="pre">BusyError</span></code> (<code class="docutils literal notranslate"><span class="pre">-EBUSY</span></code>), <code class="docutils literal notranslate"><span class="pre">DeadlockError</span></code> (<code class="docutils literal notranslate"><span class="pre">-EDEADLK</span></code>), <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code> (<code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code>), <code class="docutils literal notranslate"><span class="pre">OverflowError</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datax_completion</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datax.Completion</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.seq</span></code>, <code class="docutils literal notranslate"><span class="pre">.status</span></code> (<code class="docutils literal notranslate"><span class="pre">datax.CompletionStatus</span></code>), <code class="docutils literal notranslate"><span class="pre">.requested_ticks</span></code>, <code class="docutils literal notranslate"><span class="pre">.executed_ticks</span></code>, <code class="docutils literal notranslate"><span class="pre">.detail</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">datax_time_source</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datax.TimeSource</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dev.time.source</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>event callback</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ctx.on_event(fn)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fn(type,</span> <span class="pre">ticks,</span> <span class="pre">seq,</span> <span class="pre">detail)</span></code> with <code class="docutils literal notranslate"><span class="pre">type</span></code> a <code class="docutils literal notranslate"><span class="pre">datax.EventType</span></code>; runs on the scheduler’s poller thread, never after <code class="docutils literal notranslate"><span class="pre">ctx.close()</span></code>; must not block (<code class="docutils literal notranslate"><span class="pre">sched.wait</span></code> there raises <code class="docutils literal notranslate"><span class="pre">DeadlockError</span></code>); exceptions are logged and swallowed</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Convenience layer (matching pyadi-iio):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dev.rx()</span></code> — one-shot capture returning <code class="docutils literal notranslate"><span class="pre">(samples,</span> <span class="pre">timestamp)</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dev.tx(data)</span></code> — one-shot or cyclic transmit;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dev.rx_lo</span></code>, <code class="docutils literal notranslate"><span class="pre">dev.tx_lo</span></code>, <code class="docutils literal notranslate"><span class="pre">dev.rx_gain</span></code>, <code class="docutils literal notranslate"><span class="pre">dev.sample_rate</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dev.rx_bandwidth</span></code> properties.</p></li>
+</ul>
+</section>
+<section id="timed-command-builder">
+<h2>Timed-command builder<a class="headerlink" href="#timed-command-builder" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">sched.at(t)</span></code> returns a builder whose calls queue descriptors; <code class="docutils literal notranslate"><span class="pre">commit()</span></code>
+submits the batch (<a class="reference internal" href="api-c-core.html"><span class="doc">C Core API Reference</span></a>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sched</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">scheduler</span>
+<span class="n">t0</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">now</span> <span class="o">+</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">sched</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">t0</span><span class="p">)</span><span class="o">.</span><span class="n">marker</span><span class="p">(</span><span class="n">line</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>          <span class="c1"># scope-visible start edge (unreported)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">hop_plan</span><span class="p">):</span>
+    <span class="n">sched</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">t0</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">dwell</span><span class="p">)</span><span class="o">.</span><span class="n">tune</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="n">sched</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="n">sched</span><span class="o">.</span><span class="n">wait_all</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>          <span class="c1"># raises LateError on any late hop</span>
+</pre></div>
+</div>
+<p>Only reported commands have completions: <code class="docutils literal notranslate"><span class="pre">tune</span></code> reports its hop edge (only
+every Nth one when hops are dense), <code class="docutils literal notranslate"><span class="pre">gpio</span></code> and <code class="docutils literal notranslate"><span class="pre">marker</span></code> report with
+<code class="docutils literal notranslate"><span class="pre">report=True</span></code>. <code class="docutils literal notranslate"><span class="pre">wait(seq)</span></code> on an unreported command raises <code class="docutils literal notranslate"><span class="pre">datax.Error</span></code>
+(<code class="docutils literal notranslate"><span class="pre">EINVAL</span></code>); <code class="docutils literal notranslate"><span class="pre">wait_all</span></code> skips unreported tunes. A rejected <code class="docutils literal notranslate"><span class="pre">commit()</span></code>
+(<code class="docutils literal notranslate"><span class="pre">LateError</span></code>, or <code class="docutils literal notranslate"><span class="pre">Error</span></code> <code class="docutils literal notranslate"><span class="pre">EINVAL</span></code> for report spacing) discards the batch.
+<code class="docutils literal notranslate"><span class="pre">dev.stage_hop_table(freqs)</span></code> must precede <code class="docutils literal notranslate"><span class="pre">tune</span></code>, and the first tune needs
+the guard margin plus a priming lead. Queue dense hops in one commit.
+<code class="docutils literal notranslate"><span class="pre">sched.flush()</span></code> cancels everything outstanding and returns the
+<code class="docutils literal notranslate"><span class="pre">Completion</span></code> list of the reported commands it ended (<code class="docutils literal notranslate"><span class="pre">FLUSHED</span></code>, plus any
+already finished but not yet waited for); those seqs are consumed, so a
+later <code class="docutils literal notranslate"><span class="pre">wait</span></code> on them raises <code class="docutils literal notranslate"><span class="pre">datax.Error</span></code> (<code class="docutils literal notranslate"><span class="pre">EINVAL</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">align_next_pps</span><span class="p">(</span><span class="n">epoch</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>     <span class="c1"># hard on a PPS edge, else soft (host clock)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>               <span class="c1"># datax.TimeSource.PPS_ALIGNED / SOFT_ALIGNED / FREE_RUN</span>
+</pre></div>
+</div>
+<p>VITA 49 RX (boards with the <code class="docutils literal notranslate"><span class="pre">vrt49_framer</span></code> and Tick). <code class="docutils literal notranslate"><span class="pre">bind_vrt</span></code> programs
+the framer, arms its time base, aligns device time on a PPS edge and makes
+VRT the RX source, so <code class="docutils literal notranslate"><span class="pre">timestamp_ticks</span></code> on each block comes from the
+packet stamps. It raises <code class="docutils literal notranslate"><span class="pre">datax.CapabilityError</span></code> without Tick or framer,
+<code class="docutils literal notranslate"><span class="pre">datax.Error</span></code> (<code class="docutils literal notranslate"><span class="pre">EBUSY</span></code>) when an RX stream already exists, and <code class="docutils literal notranslate"><span class="pre">ETIMEDOUT</span></code>
+when the time base never locks.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dev</span><span class="o">.</span><span class="n">bind_vrt</span><span class="p">(</span><span class="s2">"192.168.2.1"</span><span class="p">,</span> <span class="s2">"192.168.2.10"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span> <span class="n">timeout_ms</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
+<span class="n">rx</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">rx_stream</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>              <span class="c1"># blocks now carry framer time</span>
+<span class="n">dev</span><span class="o">.</span><span class="n">unbind_vrt</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="worked-examples-spec-level">
+<h2>Worked examples (spec-level)<a class="headerlink" href="#worked-examples-spec-level" title="Link to this heading"></a></h2>
+<p>These are the acceptance examples for the API design — they must read
+this cleanly, or the API is wrong. They become runnable in roadmap P3/P4.</p>
+<section id="timed-capture-at-the-next-pps">
+<h3>Timed capture at the next PPS<a class="headerlink" href="#timed-capture-at-the-next-pps" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">datax</span>
+
+<span class="k">with</span> <span class="n">datax</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog.local"</span><span class="p">)</span> <span class="k">as</span> <span class="n">ctx</span><span class="p">:</span>
+    <span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">devices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">dev</span><span class="o">.</span><span class="n">rx_lo</span> <span class="o">=</span> <span class="mf">2.4e9</span>
+    <span class="n">dev</span><span class="o">.</span><span class="n">sample_rate</span> <span class="o">=</span> <span class="mf">30.72e6</span>
+
+    <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">align_next_pps</span><span class="p">(</span><span class="n">epoch</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>          <span class="c1"># device time = 0 at PPS edge</span>
+    <span class="k">with</span> <span class="n">dev</span><span class="o">.</span><span class="n">rx_stream</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">block_samples</span><span class="o">=</span><span class="mi">65536</span><span class="p">)</span> <span class="k">as</span> <span class="n">rx</span><span class="p">:</span>
+        <span class="n">rx</span><span class="o">.</span><span class="n">start_at</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>    <span class="c1"># exactly 1 s after the edge</span>
+        <span class="n">samples</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">rx</span><span class="o">.</span><span class="n">recv</span><span class="p">()</span>             <span class="c1"># (samples, BlockInfo)</span>
+        <span class="c1"># block 0 of a start_at release is hardware-stamped</span>
+        <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">timestamp_ticks</span> <span class="o">==</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="phase-coherent-dual-chip-capture-adrv9009-zu11eg">
+<h3>Phase-coherent dual-chip capture (ADRV9009-ZU11EG)<a class="headerlink" href="#phase-coherent-dual-chip-capture-adrv9009-zu11eg" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">datax</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:zu11eg.local"</span><span class="p">)</span> <span class="k">as</span> <span class="n">ctx</span><span class="p">:</span>
+    <span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">devices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                      <span class="c1"># dual ADRV9009 = one device</span>
+    <span class="k">if</span> <span class="s2">"mcs"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dev</span><span class="o">.</span><span class="n">caps</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">"needs DATAX_CAP_MCS"</span><span class="p">)</span>
+
+    <span class="n">dev</span><span class="o">.</span><span class="n">run_mcs</span><span class="p">()</span>                             <span class="c1"># coherence gate — see timing docs</span>
+    <span class="k">assert</span> <span class="s2">"phase_coherent"</span> <span class="ow">in</span> <span class="n">dev</span><span class="o">.</span><span class="n">caps</span>       <span class="c1"># live state, true only post-MCS</span>
+
+    <span class="k">with</span> <span class="n">dev</span><span class="o">.</span><span class="n">rx_stream</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span> <span class="k">as</span> <span class="n">rx</span><span class="p">:</span>   <span class="c1"># spans both chips</span>
+        <span class="n">rx</span><span class="o">.</span><span class="n">start_at</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">now</span> <span class="o">+</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">0.1</span><span class="p">))</span>
+        <span class="n">samples</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">rx</span><span class="o">.</span><span class="n">recv</span><span class="p">()</span>             <span class="c1"># (4, N) complex64, one BlockInfo</span>
+</pre></div>
+</div>
+</section>
+<section id="frequency-hop-scan-adrv9361-z7035-fastlock">
+<h3>Frequency-hop scan (ADRV9361-Z7035, fastlock)<a class="headerlink" href="#frequency-hop-scan-adrv9361-z7035-fastlock" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">datax</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:z7035.local"</span><span class="p">)</span> <span class="k">as</span> <span class="n">ctx</span><span class="p">:</span>
+    <span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">devices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">plan</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.40e9</span><span class="p">,</span> <span class="mf">2.42e9</span><span class="p">,</span> <span class="mf">2.44e9</span><span class="p">,</span> <span class="mf">2.46e9</span><span class="p">]</span>  <span class="c1"># ≤ 8: fastlock profile limit</span>
+    <span class="n">dev</span><span class="o">.</span><span class="n">stage_hop_table</span><span class="p">(</span><span class="n">plan</span><span class="p">)</span>                 <span class="c1"># untimed, milliseconds — do it early</span>
+
+    <span class="n">sched</span><span class="p">,</span> <span class="n">dwell</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">scheduler</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">0.005</span><span class="p">)</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">now</span> <span class="o">+</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">dev</span><span class="o">.</span><span class="n">rx_stream</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">block_samples</span><span class="o">=</span><span class="mi">16384</span><span class="p">)</span> <span class="k">as</span> <span class="n">rx</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">plan</span><span class="p">):</span>
+            <span class="n">sched</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">t0</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">dwell</span><span class="p">)</span><span class="o">.</span><span class="n">tune</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="n">sched</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+        <span class="n">rx</span><span class="o">.</span><span class="n">start_at</span><span class="p">(</span><span class="n">t0</span><span class="p">)</span>                       <span class="c1"># capture spans the whole scan</span>
+        <span class="n">blocks</span> <span class="o">=</span> <span class="p">[</span><span class="n">rx</span><span class="o">.</span><span class="n">recv</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">]</span>
+    <span class="n">sched</span><span class="o">.</span><span class="n">wait_all</span><span class="p">()</span>                          <span class="c1"># every hop confirmed on time</span>
+</pre></div>
+</div>
+</section>
+<section id="timed-start-timestamps-and-gating-p3b">
+<h3>Timed start, timestamps and gating (P3b)<a class="headerlink" href="#timed-start-timestamps-and-gating-p3b" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rx.start_at(t)</span></code> / <code class="docutils literal notranslate"><span class="pre">tx.start_at(t)</span></code> take device time. <code class="docutils literal notranslate"><span class="pre">recv()</span></code> keeps
+returning <code class="docutils literal notranslate"><span class="pre">(samples,</span> <span class="pre">BlockInfo)</span></code>; <code class="docutils literal notranslate"><span class="pre">BlockInfo</span></code> carries <code class="docutils literal notranslate"><span class="pre">timestamp_ticks</span></code>,
+<code class="docutils literal notranslate"><span class="pre">discontinuous</span></code> and <code class="docutils literal notranslate"><span class="pre">valid_samples</span></code>, mirroring <code class="docutils literal notranslate"><span class="pre">datax_block_info</span></code>.
+<code class="docutils literal notranslate"><span class="pre">timestamp_ticks</span></code> is 0 when the time is unknown: an untimed stream, or any
+block after an overflow until the next <code class="docutils literal notranslate"><span class="pre">start_at</span></code>. Block 0 of each
+<code class="docutils literal notranslate"><span class="pre">start_at</span></code> release is hardware-stamped; later blocks are derived
+(<a class="reference internal" href="api-c-core.html"><span class="doc">C Core API Reference</span></a>). On a block-0 read, <code class="docutils literal notranslate"><span class="pre">valid_samples</span></code> is short by the
+stripped 32-byte tag.</p>
+<p>A running, <code class="docutils literal notranslate"><span class="pre">start_at</span></code>-started stream is gated on the scheduler, TX only on
+the ZU11EG; RX gating raises <code class="docutils literal notranslate"><span class="pre">CapabilityError</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sched</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">scheduler</span>
+<span class="n">t1</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">now</span> <span class="o">+</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">tx</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">tx_stream</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cyclic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># not `with`: entering starts the stream</span>
+<span class="n">tx</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">tone</span><span class="p">)</span>                  <span class="c1"># unstarted TX stream: preloads, transmits nothing</span>
+<span class="k">with</span> <span class="n">tx</span><span class="o">.</span><span class="n">start_at</span><span class="p">(</span><span class="n">t1</span><span class="p">):</span>          <span class="c1"># start_at returns the stream; `with` then only closes it</span>
+    <span class="n">sched</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">t1</span> <span class="o">+</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">0.02</span><span class="p">))</span><span class="o">.</span><span class="n">gate_off</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span>   <span class="c1"># burst of 20 ms ...</span>
+    <span class="n">sched</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">t1</span> <span class="o">+</span> <span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">0.04</span><span class="p">))</span><span class="o">.</span><span class="n">gate_on</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span>    <span class="c1"># ... then resume</span>
+    <span class="n">sched</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+    <span class="n">sched</span><span class="o">.</span><span class="n">wait_all</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">gate_on</span></code>/<code class="docutils literal notranslate"><span class="pre">gate_off</span></code> on a stream not started with <code class="docutils literal notranslate"><span class="pre">start_at</span></code> raise
+<code class="docutils literal notranslate"><span class="pre">datax.Error</span></code> (<code class="docutils literal notranslate"><span class="pre">EINVAL</span></code>). <code class="docutils literal notranslate"><span class="pre">start_at()</span></code> returns the stream. Entering a
+<code class="docutils literal notranslate"><span class="pre">with</span></code> block on a stream that is already started does not call <code class="docutils literal notranslate"><span class="pre">start()</span></code>
+again; leaving it still stops and closes the stream. On TX, a closed gate
+mutes: the cyclic buffer keeps playing, time-aligned.</p>
+</section>
+</section>
+<section id="error-handling-idioms">
+<h2>Error handling idioms<a class="headerlink" href="#error-handling-idioms" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">rx</span><span class="o">.</span><span class="n">start_at</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">now</span><span class="p">)</span>                 <span class="c1"># inside the guard margin</span>
+<span class="k">except</span> <span class="n">datax</span><span class="o">.</span><span class="n">LateError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">errno</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>                 <span class="c1"># ETIME; the message names the guard margin. Never a shifted capture</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LateError</span></code> is also raised by a later <code class="docutils literal notranslate"><span class="pre">recv()</span></code>/<code class="docutils literal notranslate"><span class="pre">send()</span></code> when the opening
+command of a <code class="docutils literal notranslate"><span class="pre">start_at</span></code> was late at dispatch: the stream has failed and
+the capture never started shifted.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Capabilities</span></code> supports feature-gating without board names:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="s2">"timed_commands"</span> <span class="ow">in</span> <span class="n">dev</span><span class="o">.</span><span class="n">caps</span><span class="p">:</span>
+    <span class="n">schedule_hops</span><span class="p">(</span><span class="n">dev</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">fallback_immediate</span><span class="p">(</span><span class="n">dev</span><span class="p">)</span>                   <span class="c1"># same code path, degraded timing</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="api-c-core.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">C Core API Reference</a>
+    <a href="api-application-mapping.html" title="Next document (Alt+Shift+RightArrow)" class="next">Application Archetypes → API Mapping</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>
