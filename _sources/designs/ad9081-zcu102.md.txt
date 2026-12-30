@@ -1,0 +1,31 @@
+# AD9081 + ZCU102 images
+
+Board: AD9081-FMCA-EBZ on a ZCU102, labgrid place `mini2` (USB SD mux, Kuiper
+boot). The four SFP+ cages reach nemo's Intel XL710 in 4x10G mode through a
+4xSFP+-to-QSFP breakout; the lane map is measured, not identity. The VRT49 image
+is `hdl/projects/ad9081_zcu102_vrt49_corundum` with `VRT_PATTERN_ONLY=0`: four
+complex channels at 250 MSPS, one per link, 32 Gb/s of samples in all, received
+by `vrt49-dpdk-rx --lanes independent`. The IIOD-UDP image exists only on the
+vrt49 branch `feat/iiod-udp-ad9081-zcu102` (`hdl/projects/ad9081_zcu102_iiod_udp`):
+one 10G lane carrying RX0 I/Q at 250 MSPS with 8944-byte payloads at MTU 9000.
+
+Neither image is *validated*. The VRT49 image streamed four real ADC channels
+lossless on the rig and its whole workflow, `hdl-ad9081-zcu102.yml`, was green
+once, but in a dispatch from a branch, not from `main`, and that workflow has no
+`workflow_call` trigger at the pin. The IIOD-UDP image passed 60 s and 300 s
+ramps by hand on the unmerged branch, with no workflow at all. Both are
+*integration artifacts* until a CI run through `mini2` proves them. Tick is
+*planned* on both.
+
+Two gates stand between this board and its first catalog-driven run, and neither
+is this repository's to open:
+
+- **mini2 recable is a human gate.** The ZCU102 on `mini2` carries the ADRV9002
+  again since 2026-12-15 (the 4x10G cabling is shared with vrt49's ADRV9002
+  design). Swapping the AD9081 back onto the carrier is a bench action.
+- **A callable workflow.** G5 is making `hdl-ad9081-zcu102.yml` callable and
+  adding the IIOD-UDP leg; the catalog holds both legs with that reason until the
+  vrt49 pin moves to a revision that has them.
+
+```{include} ../_generated/designs-ad9081-zcu102.md
+```

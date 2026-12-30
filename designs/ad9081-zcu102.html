@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Board: AD9081-FMCA-EBZ on a ZCU102, labgrid place mini2 (USB SD mux, Kuiper boot). The four SFP+ cages reach nemo’s Intel XL710 in 4x10G mode through a 4xSFP+-to-QSFP breakout; the lane map is measured, not identity. The VRT49 image is hdl/projects/ad9081_zcu102_vrt49_corundum with VRT_PATTERN_ONLY=0: four complex channels at 250 MSPS, one per link, 32 Gb/s of samples in all, received by vrt49-dpdk-rx --lanes independent. The IIOD-UDP image exists only on the vrt49 branch feat/iiod-udp-ad9081-zcu102 (hdl/projects/ad9081_zcu102_iiod_udp): one 10G lane carrying RX0 I/Q at 250 MSPS with 8944-byte payloads at MTU 9000." name="description" />
+
+    <title>AD9081 + ZCU102 images &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="../_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="VCU118 + FMCDAQ3 images" href="vcu118-daq3.html" />
+    <link rel="prev" title="ADRV9361-Z7035 images" href="adrv9361-z7035.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">AD9081 + ZCU102 images</a><ul>
+<li><a class="reference internal" href="#iiod-udp-sample-mode">IIOD-UDP sample mode</a></li>
+<li><a class="reference internal" href="#vrt49">VRT49</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="../index.html">
+      <img class="only-light" src="../_static/logo.svg"/>
+      <img class="only-dark" src="../_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Design Catalog</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="ad9081-zcu102-images">
+<h1>AD9081 + ZCU102 images<a class="headerlink" href="#ad9081-zcu102-images" title="Link to this heading"></a></h1>
+<p>Board: AD9081-FMCA-EBZ on a ZCU102, labgrid place <code class="docutils literal notranslate"><span class="pre">mini2</span></code> (USB SD mux, Kuiper
+boot). The four SFP+ cages reach nemo’s Intel XL710 in 4x10G mode through a
+4xSFP+-to-QSFP breakout; the lane map is measured, not identity. The VRT49 image
+is <code class="docutils literal notranslate"><span class="pre">hdl/projects/ad9081_zcu102_vrt49_corundum</span></code> with <code class="docutils literal notranslate"><span class="pre">VRT_PATTERN_ONLY=0</span></code>: four
+complex channels at 250 MSPS, one per link, 32 Gb/s of samples in all, received
+by <code class="docutils literal notranslate"><span class="pre">vrt49-dpdk-rx</span> <span class="pre">--lanes</span> <span class="pre">independent</span></code>. The IIOD-UDP image exists only on the
+vrt49 branch <code class="docutils literal notranslate"><span class="pre">feat/iiod-udp-ad9081-zcu102</span></code> (<code class="docutils literal notranslate"><span class="pre">hdl/projects/ad9081_zcu102_iiod_udp</span></code>):
+one 10G lane carrying RX0 I/Q at 250 MSPS with 8944-byte payloads at MTU 9000.</p>
+<p>Neither image is <em>validated</em>. The VRT49 image streamed four real ADC channels
+lossless on the rig and its whole workflow, <code class="docutils literal notranslate"><span class="pre">hdl-ad9081-zcu102.yml</span></code>, was green
+once, but in a dispatch from a branch, not from <code class="docutils literal notranslate"><span class="pre">main</span></code>, and that workflow has no
+<code class="docutils literal notranslate"><span class="pre">workflow_call</span></code> trigger at the pin. The IIOD-UDP image passed 60 s and 300 s
+ramps by hand on the unmerged branch, with no workflow at all. Both are
+<em>integration artifacts</em> until a CI run through <code class="docutils literal notranslate"><span class="pre">mini2</span></code> proves them. Tick is
+<em>planned</em> on both.</p>
+<p>Two gates stand between this board and its first catalog-driven run, and neither
+is this repository’s to open:</p>
+<ul class="simple">
+<li><p><strong>mini2 recable is a human gate.</strong> The ZCU102 on <code class="docutils literal notranslate"><span class="pre">mini2</span></code> carries the ADRV9002
+again since 2026-12-15 (the 4x10G cabling is shared with vrt49’s ADRV9002
+design). Swapping the AD9081 back onto the carrier is a bench action.</p></li>
+<li><p><strong>A callable workflow.</strong> G5 is making <code class="docutils literal notranslate"><span class="pre">hdl-ad9081-zcu102.yml</span></code> callable and
+adding the IIOD-UDP leg; the catalog holds both legs with that reason until the
+vrt49 pin moves to a revision that has them.</p></li>
+</ul>
+<section id="iiod-udp-sample-mode">
+<h2>IIOD-UDP sample mode<a class="headerlink" href="#iiod-udp-sample-mode" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Image</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/ad9081_zcu102_iiod_udp</span></code> (default build)</p></td>
+</tr>
+<tr class="row-odd"><td><p>vrt49 revision</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">852f28d31cca</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Labgrid place</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mini2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Receive host</p></td>
+<td><p>nemo, Intel XL710 in 4x10G mode (i40e), lane enp4s0f3np3 behind the 4xSFP+-to-QSFP breakout</p></td>
+</tr>
+<tr class="row-even"><td><p>Receive engine</p></td>
+<td><p>DAQIRI socket engine in the iiodudp network namespace, MTU 9000 (hand run)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Workflow</p></td>
+<td><p>none: no workflow builds or gates this image at the pin; G5 (vrt49 feat/iiod-udp-ad9081-zcu102) owns it. The mini2 rig carries the ADRV9002 since 2026-12-15: recabling to the AD9081 is a human gate</p></td>
+</tr>
+<tr class="row-even"><td><p>Tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/reports/2026-11-12-ad9081-udp-iq/qualify-accelerated.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CRO pool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cro-ram-4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Tick</p></td>
+<td><p>planned (no Tick in the G5 block design yet)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status</p></td>
+<td><p>integration artifacts: hand-run pass on the unmerged branch (60 s and 300 s ramps, 0 bad samples, 0 lost); no CI workflow, no labgrid-driven run</p></td>
+</tr>
+<tr class="row-even"><td><p>Evidence</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/feat/iiod-udp-ad9081-zcu102/docs/reports/2026-11-12-ad9081-udp-iq-qualification.md" target="_blank">evidence</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rate arithmetic, per stream:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sample rate</p></td>
+<td><p>250,000,000 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p>Channels x bytes per sample</p></td>
+<td><p>2 x 2 = 4 bytes per sample set</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample sets per packet</p></td>
+<td><p>2236 (8944 payload bytes)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transport header</p></td>
+<td><p>16 bytes (8960-byte UDP payload)</p></td>
+</tr>
+<tr class="row-even"><td><p>Wire overhead</p></td>
+<td><p>66 bytes (UDP, IPv4, Ethernet, FCS, preamble/SFD, IFG): 9026 bytes per packet</p></td>
+</tr>
+<tr class="row-odd"><td><p>Frame throttle</p></td>
+<td><p>1 in 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Streams</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Note</p></td>
+<td><p>axi-ad9081-rx-hpc voltage0_i/voltage0_q, signed 16-bit at 250 MSPS, 8944-byte sample payload at MTU 9000, one 10G lane (vrt49 docs/reports/2026-11-12-ad9081-udp-iq-qualification.md on the G5 branch)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Expected</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Packets per second</p></td>
+<td><p>111,806.798</p></td>
+</tr>
+<tr class="row-odd"><td><p>Payload</p></td>
+<td><p>8,000,000,000 b/s (8.000 Gb/s)</p></td>
+</tr>
+<tr class="row-even"><td><p>Wire</p></td>
+<td><p>8,073,345,259 b/s (8.073 Gb/s)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vrt49">
+<h2>VRT49<a class="headerlink" href="#vrt49" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Image</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/ad9081_zcu102_vrt49_corundum</span></code> (VRT_PATTERN_ONLY=0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>vrt49 revision</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">852f28d31cca</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Labgrid place</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mini2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Receive host</p></td>
+<td><p>nemo, Intel XL710 in 4x10G mode (i40e), enp4s0f0np0..f3np3 behind the 4xSFP+-to-QSFP breakout; lane map is not identity</p></td>
+</tr>
+<tr class="row-even"><td><p>Receive engine</p></td>
+<td><p>vrt49-dpdk-rx –lanes independent (af_xdp, MTU 3046)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Workflow</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-ad9081-zcu102.yml</span></code> with <code class="docutils literal notranslate"><span class="pre">skip-hardware=false</span></code>. Not wired: workflow_dispatch only at the pin (G5 is adding workflow_call); the last all-green run was from a branch, not main. The mini2 rig carries the ADRV9002 since 2026-12-15: recabling to the AD9081 is a human gate</p></td>
+</tr>
+<tr class="row-even"><td><p>Tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/integration/test_hw_ad9081_4x10g.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/integration/test_hw_ad9081_4x10g_adc.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CRO pool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cro-ram-4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Tick</p></td>
+<td><p>planned (no tick_vendor instance in this project at the pin)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status</p></td>
+<td><p>integration artifacts: 4x10G lossless on hardware, 60 s host == FPGA per lane; the whole workflow was green only in a dispatch from a branch (run 42898198841), and vrt49 support.json keeps the row at integration-artifacts</p></td>
+</tr>
+<tr class="row-even"><td><p>Evidence</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/ad9081_zcu102.md" target="_blank">evidence</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rate arithmetic, per stream:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sample rate</p></td>
+<td><p>250,000,000 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p>Channels x bytes per sample</p></td>
+<td><p>2 x 2 = 4 bytes per sample set</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample sets per packet</p></td>
+<td><p>744 (2976 payload bytes)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transport header</p></td>
+<td><p>28 bytes (3004-byte UDP payload)</p></td>
+</tr>
+<tr class="row-even"><td><p>Wire overhead</p></td>
+<td><p>66 bytes (UDP, IPv4, Ethernet, FCS, preamble/SFD, IFG): 3070 bytes per packet</p></td>
+</tr>
+<tr class="row-odd"><td><p>Frame throttle</p></td>
+<td><p>1 in 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Streams</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Note</p></td>
+<td><p>four complex channels, one per SFP+ link, 16-bit I and Q at 250 MSPS; default 751-word packets = 7-word prologue + 744 samples, 3004-byte UDP payload (vrt49 doc/source/how-to/ad9081-zcu102-4x10g.md)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Expected</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Packets per second</p></td>
+<td><p>336,021.505</p></td>
+</tr>
+<tr class="row-odd"><td><p>Payload</p></td>
+<td><p>8,000,000,000 b/s (8.000 Gb/s)</p></td>
+</tr>
+<tr class="row-even"><td><p>Wire</p></td>
+<td><p>8,252,688,172 b/s (8.253 Gb/s)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aggregate over 4 streams</p></td>
+<td><p>32.000 Gb/s payload, 33.011 Gb/s wire</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="adrv9361-z7035.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">ADRV9361-Z7035 images</a>
+    <a href="vcu118-daq3.html" title="Next document (Alt+Shift+RightArrow)" class="next">VCU118 + FMCDAQ3 images</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The front door to this documentation, written for engineers new to SDR application development. It explains, before any architecture, what makes real SDR applications hard and what this SDK promises to make easy. This page is explanation. One honest note up front: the project is documentation-first today (Roadmap) — this page describes the experience being designed, not software you can install yet." name="description" />
+
+    <title>Start Here: Why SDR Applications Are Hard &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "deterministicIds": true},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "deterministicIds": true},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="The Out-of-Box Experience: From Unboxing to First Capture" href="out-of-box-experience.html" />
+    <link rel="prev" title="DataX SDR SDK" href="index.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Start Here: Why SDR Applications Are Hard</a><ul>
+<li><a class="reference internal" href="#the-five-minute-success">The five-minute success</a></li>
+<li><a class="reference internal" href="#the-cliff">The cliff</a><ul>
+<li><a class="reference internal" href="#why-at-exactly-this-time-is-a-wall">Why “at exactly this time” is a wall</a></li>
+<li><a class="reference internal" href="#why-on-all-channels-together-is-a-wall">Why “on all channels together” is a wall</a></li>
+<li><a class="reference internal" href="#why-without-ever-dropping-a-sample-is-a-wall">Why “without ever dropping a sample” is a wall</a></li>
+<li><a class="reference internal" href="#the-reframe">The reframe</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-easy-would-look-like">What easy would look like</a></li>
+<li><a class="reference internal" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="start-here-why-sdr-applications-are-hard">
+<h1>Start Here: Why SDR Applications Are Hard<a class="headerlink" href="#start-here-why-sdr-applications-are-hard" title="Link to this heading"></a></h1>
+<p>The front door to this documentation, written for engineers new to
+SDR application development. It explains, before any architecture,
+what makes real SDR applications hard and what this SDK promises to
+make easy. This page is <em>explanation</em>. One honest note up front:
+the project is documentation-first today (<a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a>) — this
+page describes the experience being designed, not software you can
+install yet.</p>
+<section id="the-five-minute-success">
+<h2>The five-minute success<a class="headerlink" href="#the-five-minute-success" title="Link to this heading"></a></h2>
+<p>Modern SDR hardware ships with genuinely good tooling. With an ADI
+radio and pyadi-iio, a newcomer goes from unboxing to spectrum plot
+in minutes: connect to the board, set a center frequency, call
+<code class="docutils literal notranslate"><span class="pre">rx()</span></code>, FFT the samples, plot. It works on the first try more often
+than not, and it is honestly one of the best onramps in embedded
+engineering.</p>
+<p>That success is real — and it is exactly where the easy part ends.</p>
+</section>
+<section id="the-cliff">
+<h2>The cliff<a class="headerlink" href="#the-cliff" title="Link to this heading"></a></h2>
+<p>Every real project eventually needs to say one of three sentences
+that the five-minute toolchain cannot say:</p>
+<ul class="simple">
+<li><p><strong>“At exactly this time.”</strong> Start the capture on a GPS pulse
+edge. Transmit only inside your assigned time slot. Fire the next
+hop of a frequency scan at a precise boundary.</p></li>
+<li><p><strong>“On all channels together.”</strong> Capture an antenna array where
+the phase relationship <em>between</em> channels is the measurement
+itself.</p></li>
+<li><p><strong>“Without ever dropping a sample.”</strong> Record for hours, where one
+silent gap quietly invalidates the whole run.</p></li>
+</ul>
+<p>Each sounds like a small step from the working demo. Each is a
+wall, and they are walls for different reasons.</p>
+<section id="why-at-exactly-this-time-is-a-wall">
+<h3>Why “at exactly this time” is a wall<a class="headerlink" href="#why-at-exactly-this-time-is-a-wall" title="Link to this heading"></a></h3>
+<p>Your program runs on Linux, and a general-purpose OS makes no
+promise about <em>when</em> anything happens. Between <code class="docutils literal notranslate"><span class="pre">sleep()</span></code> returning
+and your capture call reaching the hardware lie scheduler wakeups,
+USB or network round-trips, and driver queues — milliseconds of
+jitter on a good day. Radio timelines care about microseconds and
+nanoseconds. No amount of careful Python closes that gap: the only
+fix is to move the <em>when</em> into hardware that counts sample clocks,
+and let software decide the <em>what</em> ahead of time
+(<a class="reference internal" href="timing-synchronization.html"><span class="doc">Timing and Synchronization</span></a>).</p>
+</section>
+<section id="why-on-all-channels-together-is-a-wall">
+<h3>Why “on all channels together” is a wall<a class="headerlink" href="#why-on-all-channels-together-is-a-wall" title="Link to this heading"></a></h3>
+<p>Two radios — even two channels of one radio — do not naturally
+share a clock, a sampling instant, or a phase reference. Making
+inter-channel phase <em>mean something</em> is a hardware ceremony:
+distribute one reference, align sampling edges, synchronize the
+converters, and verify the result. Skip a step and the data looks
+plausible while the phase is garbage. No software flag fixes an
+array that was never aligned.</p>
+</section>
+<section id="why-without-ever-dropping-a-sample-is-a-wall">
+<h3>Why “without ever dropping a sample” is a wall<a class="headerlink" href="#why-without-ever-dropping-a-sample-is-a-wall" title="Link to this heading"></a></h3>
+<p>A modest 61.44 MSPS complex stream is about 2 Gb/s. Sustaining that
+through buffers, buses, and disks is a systems problem — and worse,
+the failure mode is silence: a buffer overflows, samples vanish,
+and the math downstream just gets quietly wrong. At these rates,
+“the app will keep up” is not a plan (<a class="reference internal" href="streaming-model.html"><span class="doc">Streaming Model</span></a>).</p>
+</section>
+<section id="the-reframe">
+<h3>The reframe<a class="headerlink" href="#the-reframe" title="Link to this heading"></a></h3>
+<p>Notice what none of these walls are: your algorithm. They are
+infrastructure — timing, synchronization, data movement — and
+today every serious SDR project re-solves them from scratch,
+badly, on a deadline, before writing the first line of the code it
+actually set out to write.</p>
+<pre  class="mermaid">
+        graph LR
+    DEMO[the five-minute demo —&lt;br/&gt;connect · tune · rx · plot]
+    subgraph WALLS [&quot;the three walls&quot;]
+        W1[&quot;at exactly this time&quot;]
+        W2[&quot;all channels together&quot;]
+        W3[&quot;never drop a sample&quot;]
+    end
+    SDK[this SDK —&lt;br/&gt;the walls become verbs]
+    APP[a deployable system —&lt;br/&gt;your algorithm, not plumbing]
+    DEMO --&gt; W1 --&gt; SDK
+    DEMO --&gt; W2 --&gt; SDK
+    DEMO --&gt; W3 --&gt; SDK
+    SDK --&gt; APP
+    </pre></section>
+</section>
+<section id="what-easy-would-look-like">
+<h2>What easy would look like<a class="headerlink" href="#what-easy-would-look-like" title="Link to this heading"></a></h2>
+<p>The SDK’s goal, stated as the experience it owes you: each wall
+becomes roughly one line of code. Timed capture is <code class="docutils literal notranslate"><span class="pre">start_at(T)</span></code>.
+Coherence is <code class="docutils literal notranslate"><span class="pre">run_mcs()</span></code> and a capability flag you can check.
+Sustained capture is a stream object whose overflow is a loud
+event, never a silent gap. The same code runs on every supported
+radio — applications branch on capability flags, never board names
+— and when the hardware cannot deliver a guarantee, the call fails
+loudly at submit instead of pretending.</p>
+<p>The contrast, concretely. What you would naively write today:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">target</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1.0</span>
+<span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">target</span> <span class="o">-</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span>   <span class="c1"># lands... eventually</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="n">sdr</span><span class="o">.</span><span class="n">rx</span><span class="p">()</span>                 <span class="c1"># late by an unknowable amount —</span>
+                                   <span class="c1"># and when was sample 0, exactly?</span>
+</pre></div>
+</div>
+<p>What this SDK is being designed to let you write:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">align_next_pps</span><span class="p">(</span><span class="n">epoch</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>            <span class="c1"># device time = 0 at PPS</span>
+<span class="k">with</span> <span class="n">dev</span><span class="o">.</span><span class="n">rx_stream</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">as</span> <span class="n">rx</span><span class="p">:</span>
+    <span class="n">rx</span><span class="o">.</span><span class="n">start_at</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">seconds</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>      <span class="c1"># hardware-exact start</span>
+    <span class="n">samples</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">rx</span><span class="o">.</span><span class="n">recv</span><span class="p">()</span>               <span class="c1"># info.timestamp_ticks = first-sample time</span>
+</pre></div>
+</div>
+<p>Abridged from the worked examples in <a class="reference internal" href="api-python.html"><span class="doc">Python Bindings</span></a> — the design
+target this documentation exists to pin down, with measurable
+ceilings on how short these programs must stay
+(<a class="reference internal" href="api-design-goals.html"><span class="doc">Focused API: Goals and Requirements</span></a>, REQ-API-001).</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Why don’t existing tools already do this?</strong> The ecosystem gap —
+what UHD, libiio, and Tick each solve — is <a class="reference internal" href="background-prior-art.html"><span class="doc">Background and Prior Art</span></a>.</p></li>
+<li><p><strong>What should arriving feel like?</strong> The out-of-box target and the
+processes that guard it, in <a class="reference internal" href="out-of-box-experience.html"><span class="doc">The Out-of-Box Experience: From Unboxing to First Capture</span></a>.</p></li>
+<li><p><strong>What do real missions demand?</strong> Radar, EW, direction finding,
+and communications, worked from mission to requirement, in
+<a class="reference internal" href="application-domains.html"><span class="doc">Application Domains: What Missions Demand</span></a>.</p></li>
+<li><p><strong>What is the API being designed?</strong> The focused verb set and its
+acceptance bar in <a class="reference internal" href="api-design-goals.html"><span class="doc">Focused API: Goals and Requirements</span></a>, then the Python
+experience in <a class="reference internal" href="api-python.html"><span class="doc">Python Bindings</span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="index.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">DataX SDR SDK</a>
+    <a href="out-of-box-experience.html" title="Next document (Alt+Shift+RightArrow)" class="next">The Out-of-Box Experience: From Unboxing to First Capture</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

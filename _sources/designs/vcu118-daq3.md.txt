@@ -1,0 +1,28 @@
+# VCU118 + FMCDAQ3 images
+
+Board: Xilinx VCU118 with the EVAL-FMCDAQ3-EBZ, labgrid place `nuc` (fabric boot
+over JTAG: bitstream, then a MicroBlaze `simpleImage`; the board has no SD or
+flash boot). QSFP1 runs direct-attach copper to picard's Mellanox ConnectX-5; the
+link is up only while the FPGA drives its CMAC. The VRT49 image is
+`hdl/projects/daq3/vcu118_vrt49_100g` in its default UDP mode: both AD9680
+channels at 1233.33 MSPS, 16-bit, 39.47 Gb/s of samples in 8198-byte frames at
+about 607 kpps, received by `vrt49-daqiri-rx` through DAQIRI's raw `ibverbs`
+engine. A kernel socket cannot keep up at this rate, so no socket-engine receive
+is planned for this board.
+
+The SDK's pinned VRT49 manifest marks the VRT49 UDP transport *validated*. Upstream CI
+builds and boots it through `hdl-vcu118-daq3.yml`, including zero-loss streaming,
+bit-exact sample checks, and Tick timed GPIO and stream-gate tests. The gate
+executes at tick T, but the first packet is stamped 5.19 ticks later; this does
+not meet the catalog's exact-timestamp ETH-8 criterion. See the
+{doc}`../roadmap` for the later 600 s soak and reproduction command. Neither
+upstream result proves the SDK's scheduled cross-repository caller. The RoCEv2
+variant (`ROCE_ENABLE=1`) is separately validated and is not one of the eight
+catalog images.
+The IIOD-UDP image does not exist: its catalog entry is *planned*, with proposed
+inputs (both channels, 8944-byte payloads at MTU 9000, the DAQIRI `ibverbs`
+engine) so the first measurement has a computed rate to be held against. Tick
+is planned for this variant and already integrated in the VRT49 UDP image.
+
+```{include} ../_generated/designs-vcu118-daq3.md
+```

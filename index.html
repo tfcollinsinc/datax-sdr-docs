@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="A streaming-radiohead SDK for ADI SDR platforms." name="description" />
+
+    <title>DataX SDR SDK &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Start Here: Why SDR Applications Are Hard" href="start-here.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="#">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">DataX SDR SDK</a><ul>
+<li><a class="reference internal" href="#the-gap-this-fills">The gap this fills</a></li>
+<li><a class="reference internal" href="#supported-targets">Supported targets</a><ul>
+</ul>
+</li>
+<li><a class="reference internal" href="#where-to-start">Where to start</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="#">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="datax-sdr-sdk">
+<h1>DataX SDR SDK<a class="headerlink" href="#datax-sdr-sdk" title="Link to this heading"></a></h1>
+<p><strong>A streaming-radiohead SDK for ADI SDR platforms.</strong></p>
+<p>DataX SDR SDK is an SDR-optimized API layered over the existing ADI
+IIO drivers and HDL reference designs. A small C core library
+(<code class="docutils literal notranslate"><span class="pre">libdatax</span></code>) with Python bindings wraps four building blocks —
+<strong>libiio</strong> for transport and control, with the DAQIRI high-rate receive
+backend on its <code class="docutils literal notranslate"><span class="pre">feature/daqiri-udp</span></code> branch; <strong>Tick</strong> for FPGA-resident
+timed commands; <strong>vrt49</strong> for VITA 49.2 framing, IP, daemon and host
+backend over Corundum or direct Ethernet; and <strong>hopcap</strong>, the first
+composite application that proves the stack on the ADRV9009-ZU11EG —
+into one coherent SDR API. The radio becomes a <em>streaming radiohead</em>: a
+stream endpoint with a small set of well-defined, software-controlled
+functions, not a register playground.</p>
+<div class="admonition-status admonition">
+<p class="admonition-title">Status</p>
+<p><strong>Specification first, code following.</strong> This site is the architecture
+proposal, API specification, and requirements definition for the SDK;
+every public API appears here before it is implemented (see
+<a class="reference internal" href="requirements-documentation.html"><span class="doc">Documentation Requirements</span></a>). The SDK core, <code class="docutils literal notranslate"><span class="pre">libdatax</span></code>, exists:
+immediate streaming (P2) is validated on three boards, and timed control
+(P3a) and timed streams (P3b, exited 2026-12-01) on the ADRV9009-ZU11EG.
+Timed control on the ADRV9361-Z7035 (P4) passes its FastLock hardware
+tests on the bench and is waiting on its CI leg; later phases are planned
+(<a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a>).</p>
+</div>
+<section id="the-gap-this-fills">
+<h2>The gap this fills<a class="headerlink" href="#the-gap-this-fills" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>UHD</strong> gives SDR developers per-command time tags,
+<code class="docutils literal notranslate"><span class="pre">set_time_next_pps</span></code>, and VITA-49 sample transport — but only on USRP
+hardware.</p></li>
+<li><p><strong>libiio / pyadi-iio</strong> run on every ADI platform, but are buffer-based
+with immediate control writes: there is no scheduled-start primitive and
+no per-command time tag.</p></li>
+<li><p><strong>Tick</strong> supplies exactly that missing primitive — an FPGA-resident
+timed-command scheduler with a libiio-visible control surface.</p></li>
+</ul>
+<p>DataX SDR SDK wraps libiio + Tick + vrt49 behind a single
+libiio-idiomatic C API with Python bindings, so “tune at time T”, “capture
+N samples starting at the next PPS”, and “hop this sequence” are one-line
+calls on any supported platform.</p>
+</section>
+<section id="supported-targets">
+<h2>Supported targets<a class="headerlink" href="#supported-targets" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 20.0%" />
+<col style="width: 18.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Target</p></th>
+<th class="head"><p>Infrastructure</p></th>
+<th class="head"><p>SDK API (libdatax)</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG on ADRV2CRR-FMC (<code class="docutils literal notranslate"><span class="pre">tron</span></code>)</p></td>
+<td><p><strong>Validated</strong></p></td>
+<td><p><strong>Validated</strong>: streaming, timed control, timed streams</p></td>
+<td><p>Tick scheduler and timed Talise FHM hop validated on silicon;
+vrt49 Corundum 10G VITA 49.2 path; hopcap runs the timed hop
+with hardware-gated capture end to end; libiio UDP sample mode sent
+from PL Ethernet over 10G (vrt49 CI). libdatax streams and runs
+timed GPIO, FHM timed tunes, device time and MCS verification, plus
+<code class="docutils literal notranslate"><span class="pre">start_at</span></code>, TX stream gating and RX block timestamps on the
+<code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> image.
+See <a class="reference internal" href="platform-adrv9009-zu11eg.html"><span class="doc">Platform: ADRV9009-ZU11EG</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9361-Z7035 on ADRV1CRR-FMC (<code class="docutils literal notranslate"><span class="pre">lablp</span></code>)</p></td>
+<td><p><strong>Validated</strong></p></td>
+<td><p><strong>Validated</strong>: streaming</p></td>
+<td><p>Tick timed GPIO, the Tick-timed AD936x FastLock hop, hop-gated
+VITA 49.2 capture over 1G and sample-exact VRT timestamps are
+validated on silicon (Tick and hopcap CI), and libiio UDP sample
+mode sent from PL Ethernet over 1G is validated in vrt49 CI;
+RF-measured hop settling is still open. libdatax streams on the stock
+Kuiper image. Its FastLock timed tunes passed their hardware tests on
+the bench (2026-12-07); the CI leg that makes them <em>validated</em> is in
+progress. See <a class="reference internal" href="platform-adrv9361-z7035.html"><span class="doc">Platform: ADRV9361-Z7035</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>ADRV9009 on ZC706 (<code class="docutils literal notranslate"><span class="pre">nemo</span></code>)</p></td>
+<td><p><strong>Validated</strong> (timed GPIO)</p></td>
+<td><p><strong>Validated</strong>: streaming</p></td>
+<td><p>libdatax streams on the stock Kuiper image. Tick’s scheduler timed
+GPIO is validated in CI at a 50 MHz timebase (<code class="docutils literal notranslate"><span class="pre">zc706-repeat-hil.yml</span></code>);
+the Talise FHM hop is planned. libdatax timed control has not run
+here. See <a class="reference internal" href="platform-adrv9009-zc706.html"><span class="doc">Platform: ADRV9009 on ZC706</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>AD9081-FMCA-EBZ on ZCU102 (<code class="docutils literal notranslate"><span class="pre">mini2</span></code>)</p></td>
+<td><p>Validated (Tick)</p></td>
+<td><p>Not an SDK target (no libdatax device family)</p></td>
+<td><p>Tick’s primary validated base (58/58 hardware suite, see Tick’s
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/mini2-hardware-runbook.html" target="_blank">mini2 runbook</a>);
+vrt49 reference design. Opening it through libdatax fails with
+<code class="docutils literal notranslate"><span class="pre">ENOTSUP</span></code>. Listed because the SDK’s Tier 1 contract tests inherit
+from it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>None of the lab’s other boards has a libdatax device family. FMCDAQ3 on
+VCU118 (<code class="docutils literal notranslate"><span class="pre">nuc</span></code>) and ADRV9002 on ZCU102 are vrt49 targets, with rows in
+<a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a>. ADRV9371 on ZC706 (<code class="docutils literal notranslate"><span class="pre">bq</span></code>) has no row in any
+repository: only labgrid’s own boot check exercises it.</p>
+<p>Status vocabulary follows the Tick project: <em>validated</em> (end-to-end on
+hardware with evidence artifacts), <em>integration artifacts</em> (HDL/DT
+collateral exists, not proven on silicon), <em>planned</em> (documented intent).
+<em>Infrastructure</em> is what the tick, vrt49, libiio and hopcap repositories
+prove on hardware; <em>SDK API</em> is what <code class="docutils literal notranslate"><span class="pre">libdatax</span></code> itself proves on the board
+in its <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code>. Each platform page has a runbook (image, known-good
+versions, how to run the suite, evidence). The per-repository view is <a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a>.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="start-here.html#the-five-minute-success">The five-minute success</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start-here.html#the-cliff">The cliff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start-here.html#what-easy-would-look-like">What easy would look like</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start-here.html#where-to-go-next">Where to go next</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="out-of-box-experience.html#stage-1-unbox">Stage 1 — Unbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="out-of-box-experience.html#stage-2-provision-the-board">Stage 2 — Provision the board</a></li>
+<li class="toctree-l2"><a class="reference internal" href="out-of-box-experience.html#stage-3-install-the-host-sdk">Stage 3 — Install the host SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="out-of-box-experience.html#stage-4-first-capture">Stage 4 — First capture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="out-of-box-experience.html#stage-5-first-real-application">Stage 5 — First real application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="out-of-box-experience.html#requirements-req-oobe">Requirements (REQ-OOBE)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="out-of-box-experience.html#what-guards-what">What guards what</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="background-prior-art.html#the-uhd-timing-model">The UHD timing model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="background-prior-art.html#the-libiio-model-and-its-limits">The libiio model and its limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="background-prior-art.html#tick-the-missing-primitive">Tick: the missing primitive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="background-prior-art.html#corundum-the-network-plane">Corundum: the network plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="background-prior-art.html#positioning">Positioning</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="application-domains.html#how-domains-decompose-onto-archetypes">How domains decompose onto archetypes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-domains.html#radar">Radar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-domains.html#electronic-warfare-esm-ecm">Electronic warfare (ESM / ECM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-domains.html#direction-finding">Direction finding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-domains.html#communications">Communications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-domains.html#requirements-req-app">Requirements (REQ-APP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-domains.html#what-this-page-holds-to-account">What this page holds to account</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#goal">Goal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#baseline-facts">Baseline Facts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#the-radiohead-model">The Radiohead Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#layered-architecture">Layered Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#control-plane">Control Plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#data-plane-mvp">Data Plane (MVP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#data-plane-delivered-infrastructure-sdk-surface-on-the-roadmap">Data Plane (delivered infrastructure, SDK surface on the roadmap)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#software-client-model">Software Client Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#phases">Phases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture-proposal.html#non-goals">Non-Goals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="streaming-model.html#the-streaming-radiohead">The streaming radiohead</a></li>
+<li class="toctree-l2"><a class="reference internal" href="streaming-model.html#mvp-datapath-axi-dmac-libiio">MVP datapath: AXI-DMAC + libiio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="streaming-model.html#timed-start-per-board-mechanism">Timed start: per-board mechanism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="streaming-model.html#gated-streaming">Gated streaming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="streaming-model.html#rf-sample-offload-vrt49-today-sdk-surface-on-the-roadmap">RF-sample offload (vrt49 today, SDK surface on the roadmap)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum.html#data-flow-fabric-only">Data flow (fabric only)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum.html#control-flow-arm-only-no-data">Control flow (ARM only, no data)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum.html#clock-domains">Clock domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum.html#exists-vs-new">Exists vs new</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum-tx.html#data-flow-fabric-only">Data flow (fabric only)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum-tx.html#tx-fill-modes-and-underflow">TX fill modes and underflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum-tx.html#control-flow-arm-only-no-data">Control flow (ARM only, no data)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum-tx.html#clock-domains">Clock domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hdl-datapath-corundum-tx.html#exists-vs-new">Exists vs new</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="vrt-frame-format.html#design-goals">Design goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vrt-frame-format.html#encapsulation-stack">Encapsulation stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vrt-frame-format.html#prologue-layout">Prologue layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vrt-frame-format.html#payload">Payload</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vrt-frame-format.html#overhead-and-rate-math">Overhead and rate math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vrt-frame-format.html#depacketizer-validation-tx-ingress">Depacketizer validation (TX ingress)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vrt-frame-format.html#csr-map-per-stream-sketch">CSR map (per stream, sketch)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vrt-frame-format.html#deviations-from-vita-49-2-difi-v1">Deviations from VITA-49.2 / DIFI (v1)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timing-synchronization.html#device-time">Device time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timing-synchronization.html#time-discipline">Time discipline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timing-synchronization.html#command-classes">Command classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timing-synchronization.html#timed-tuning-per-platform">Timed tuning per platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timing-synchronization.html#multi-chip-sync-adrv9009-zu11eg">Multi-chip sync (ADRV9009-ZU11EG)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timing-synchronization.html#cross-board-synchronization">Cross-board synchronization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="non-goals.html#no-uhd-api-compatibility-shim">No UHD API compatibility shim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-goals.html#not-a-libiio-replacement">Not a libiio replacement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-goals.html#no-ptp-time-discipline-in-v1">No PTP time discipline in v1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-goals.html#no-per-sample-command-granularity">No per-sample command granularity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-goals.html#no-gnu-radio-blocks-in-v1">No GNU Radio blocks in v1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-goals.html#linux-hosts-only-in-v1">Linux hosts only in v1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-goals.html#two-target-platforms-only">Two target platforms only</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-goals.html#no-rf-sample-over-ethernet-in-the-mvp">No RF-sample-over-Ethernet in the MVP</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">API Specification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api-design-goals.html#the-problem-with-big-surfaces">The problem with big surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-design-goals.html#the-radiohead-answer">The radiohead answer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-design-goals.html#the-entire-surface">The entire surface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-design-goals.html#requirements-req-api">Requirements (REQ-API)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-design-goals.html#what-this-buys-the-application-author">What this buys the application author</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api-object-model.html#design-principles">Design principles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-object-model.html#object-hierarchy">Object hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-object-model.html#threading-model">Threading model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-object-model.html#the-time-model">The time model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-object-model.html#the-error-model">The error model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-object-model.html#capability-discovery">Capability discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-object-model.html#capability-matrix-canonical">Capability matrix (canonical)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api-c-core.html#types">Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-c-core.html#context">Context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-c-core.html#device">Device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-c-core.html#stream">Stream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-c-core.html#scheduler">Scheduler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-c-core.html#events">Events</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api-python.html#binding-strategy">Binding strategy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-python.html#c-python-mapping">C → Python mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-python.html#timed-command-builder">Timed-command builder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-python.html#worked-examples-spec-level">Worked examples (spec-level)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-python.html#error-handling-idioms">Error handling idioms</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api-application-mapping.html#the-matrix">The matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-application-mapping.html#spectrum-scanner">Spectrum scanner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-application-mapping.html#phase-coherent-array-capture-df-beamforming">Phase-coherent array capture (DF / beamforming)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-application-mapping.html#tdd-burst-modem">TDD burst modem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-application-mapping.html#record-and-playback">Record and playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-application-mapping.html#distributed-multi-node-receiver">Distributed multi-node receiver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-application-mapping.html#characterization-production-test">Characterization / production test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-application-mapping.html#coverage-argument">Coverage argument</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9361-z7035.html#board-summary">Board summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9361-z7035.html#what-exists-today">What exists today</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9361-z7035.html#z7035-runbook">Runbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9361-z7035.html#reproduce">Reproduce</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9361-z7035.html#remaining-work-roadmap-p4">Remaining work (roadmap P4)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9361-z7035.html#g-offload-path-roadmap-p5-still-highest-risk">10G offload path (roadmap P5, still highest-risk)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9361-z7035.html#capability-profile">Capability profile</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#board-summary">Board summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#what-exists-today">What exists today</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#runbook">Runbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#rx-mid-stream-gating-39">RX mid-stream gating (#39)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#the-release-fork-resolved">The release fork (resolved)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#tick-hardware-validation-done">Tick hardware validation (done)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#network-and-sample-plane-delivered-by-vrt49-exercised-by-hopcap">Network and sample plane (delivered by vrt49, exercised by hopcap)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#mcs">MCS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zu11eg.html#capability-profile">Capability profile</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zc706.html#board-summary">Board summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zc706.html#what-exists-today">What exists today</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zc706.html#runbook">Runbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zc706.html#reproduce-tick-s-timed-gpio">Reproduce Tick’s timed GPIO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-adrv9009-zc706.html#capability-profile">Capability profile</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="support-matrix.html#projects">Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="support-matrix.html#by-platform">By platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="support-matrix.html#what-validated-means-here">What “validated” means here</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="platform-parity.html#parity-with-the-reference">Parity with the reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-parity.html#reproduce-a-validated-row">Reproduce a validated row</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="designs/index.html">Design Catalog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/index.html#the-eight-images">The eight images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/index.html#what-validated-means-for-an-eth-8-image">What “validated” means for an ETH-8 image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/index.html#how-the-images-run-from-here">How the images run from here</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Requirements &amp; Plan</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="requirements-hardware.html#lab-inventory-per-platform">Lab inventory — per platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-hardware.html#build-machines">Build machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-hardware.html#rack-expectations">Rack expectations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="requirements-test.html#tier-1-simulation-and-unit-no-hardware">Tier 1 — Simulation and unit (no hardware)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-test.html#tier-2-hardware-in-the-loop-labgrid">Tier 2 — Hardware-in-the-loop (labgrid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-test.html#tier-3-rf-level">Tier 3 — RF-level</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-test.html#tier-4-ci">Tier 4 — CI</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="requirements-support.html#support-tiers">Support tiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-support.html#toolchain-support-window">Toolchain support window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-support.html#explicitly-unsupported-v1">Explicitly unsupported (v1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-support.html#triage-expectations">Triage expectations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="requirements-process.html#every-change">Every change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-process.html#every-night">Every night</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-process.html#every-phase">Every phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-process.html#every-release">Every release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-process.html#evidence-discipline">Evidence discipline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-process.html#drift-prevention">Drift prevention</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-process.html#requirements-req-proc">Requirements (REQ-PROC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements-process.html#what-runs-when">What runs when</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="checklists.html#phase-gate-checklist">Phase-gate checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="checklists.html#release-checklist">Release checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="checklists.html#using-these-tables">Using these tables</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#p0-documentation-site">P0 — Documentation site</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#p1-sdk-skeleton">P1 — SDK skeleton</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#p2-streaming-mvp">P2 — Streaming MVP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#p3-timed-control-adrv9009-zu11eg">P3 — Timed control, ADRV9009-ZU11EG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#p4-tick-on-adrv9361-z7035-full-parity-milestone">P4 — Tick on ADRV9361-Z7035 · full parity milestone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#p5-network-plane-through-vrt49">P5 — Network plane through vrt49</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#p6-rf-sample-offload">P6 — RF-sample offload</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#external-dependencies-named">External dependencies, named</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-v0-1.html#what-v0-1-is">What v0.1 is</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-v0-1.html#rows-per-board">Rows per board</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-v0-1.html#not-in-v0-1">Not in v0.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-v0-1.html#release-criteria">Release criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-v0-1.html#dates-proposed">Dates (proposed)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Download</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+</div>
+</section>
+<section id="where-to-start">
+<h2>Where to start<a class="headerlink" href="#where-to-start" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>New to SDR development?</strong> Start with <a class="reference internal" href="start-here.html"><span class="doc">Start Here: Why SDR Applications Are Hard</span></a>.</p></li>
+<li><p><strong>Why another SDK?</strong> Read <a class="reference internal" href="background-prior-art.html"><span class="doc">Background and Prior Art</span></a>.</p></li>
+<li><p><strong>What missions demand of it:</strong> <a class="reference internal" href="application-domains.html"><span class="doc">Application Domains: What Missions Demand</span></a>.</p></li>
+<li><p><strong>How it all fits together:</strong> <a class="reference internal" href="architecture-proposal.html"><span class="doc">Architecture Proposal</span></a>.</p></li>
+<li><p><strong>What the API will look like:</strong> <a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a> then
+<a class="reference internal" href="api-python.html"><span class="doc">Python Bindings</span></a>.</p></li>
+<li><p><strong>What it takes to ship:</strong> <a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a> and the requirements pages.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <div></div>
+    <a href="start-here.html" title="Next document (Alt+Shift+RightArrow)" class="next">Start Here: Why SDR Applications Are Hard</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

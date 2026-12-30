@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The data plane, from the radiohead abstraction down to DMA mechanics — and the honest arithmetic behind phasing the Corundum RF-sample offload." name="description" />
+
+    <title>Streaming Model &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "deterministicIds": true},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "deterministicIds": true},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="HDL Datapath: JESD → Corundum → Network" href="hdl-datapath-corundum.html" />
+    <link rel="prev" title="Architecture Proposal" href="architecture-proposal.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Streaming Model</a><ul>
+<li><a class="reference internal" href="#the-streaming-radiohead">The streaming radiohead</a></li>
+<li><a class="reference internal" href="#mvp-datapath-axi-dmac-libiio">MVP datapath: AXI-DMAC + libiio</a></li>
+<li><a class="reference internal" href="#timed-start-per-board-mechanism">Timed start: per-board mechanism</a><ul>
+<li><a class="reference internal" href="#zu11eg-stream-gate-and-the-dma-gate">ZU11EG: STREAM_GATE and the DMA gate</a></li>
+<li><a class="reference internal" href="#start-sequence">Start sequence</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#gated-streaming">Gated streaming</a></li>
+<li><a class="reference internal" href="#rf-sample-offload-vrt49-today-sdk-surface-on-the-roadmap">RF-sample offload (vrt49 today, SDK surface on the roadmap)</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="streaming-model">
+<h1>Streaming Model<a class="headerlink" href="#streaming-model" title="Link to this heading"></a></h1>
+<p>The data plane, from the radiohead abstraction down to DMA mechanics —
+and the honest arithmetic behind phasing the Corundum RF-sample offload.</p>
+<section id="the-streaming-radiohead">
+<h2>The streaming radiohead<a class="headerlink" href="#the-streaming-radiohead" title="Link to this heading"></a></h2>
+<p>An application sees a radio as:</p>
+<ul class="simple">
+<li><p>one or more <strong>streams</strong> — RX streams produce timestamped sample blocks,
+TX streams consume them;</p></li>
+<li><p><strong>stream lifecycle</strong> — create (direction, channel mask, buffer
+geometry) → start <em>now</em> or <em>at device time T</em> → recv/send → stop →
+destroy;</p></li>
+<li><p><strong>gating</strong> — a running stream can be gated on and off at exact device
+times for burst and TDD patterns;</p></li>
+<li><p><strong>no DMA vocabulary</strong> — buffers, offload engines, and arming mechanics
+are the SDK’s problem.</p></li>
+</ul>
+<p>Control is <em>asynchronous but schedulable</em>: the control plane
+(<a class="reference internal" href="architecture-proposal.html"><span class="doc">Architecture Proposal</span></a>) can change radio state while streams run,
+immediately or at a scheduled time.</p>
+</section>
+<section id="mvp-datapath-axi-dmac-libiio">
+<h2>MVP datapath: AXI-DMAC + libiio<a class="headerlink" href="#mvp-datapath-axi-dmac-libiio" title="Link to this heading"></a></h2>
+<p>Samples move through the stock reference-design path — converter ↔ link
+layer ↔ <code class="docutils literal notranslate"><span class="pre">util_cpack</span></code>/<code class="docutils literal notranslate"><span class="pre">upack</span></code> ↔ <code class="docutils literal notranslate"><span class="pre">data_offload</span></code> ↔ <code class="docutils literal notranslate"><span class="pre">axi_dmac</span></code> ↔ IIO buffer
+(the diagrams are in <a class="reference internal" href="architecture-proposal.html"><span class="doc">Architecture Proposal</span></a>). The SDK’s stream
+object wraps the libiio buffer API:</p>
+<ul class="simple">
+<li><p><strong>Buffer geometry</strong> — block size and count chosen at stream creation;
+defaults sized per platform (the capability table carries DMA and DDR
+bandwidth notes).</p></li>
+<li><p><strong>RX</strong> — <code class="docutils literal notranslate"><span class="pre">datax_stream_recv()</span></code> blocks (with timeout) for the next
+filled block; zero-copy get/put variants expose the mapped buffer.</p></li>
+<li><p><strong>TX</strong> — one-shot blocks or cyclic mode (waveform repeats from fabric
+memory without host involvement — the stock ADI cyclic-buffer path).</p></li>
+<li><p><strong>In-band timestamps</strong> — when the design includes
+<code class="docutils literal notranslate"><span class="pre">tick_stream_timestamp_tag</span></code>, block 0 of each timed release carries a
+device-time header; the SDK strips it, reduces <code class="docutils literal notranslate"><span class="pre">valid_samples</span></code> by the
+overwritten samples and delivers <code class="docutils literal notranslate"><span class="pre">{samples,</span> <span class="pre">timestamp}</span></code>. Later blocks
+are derived from block 0 (see <a class="reference internal" href="api-c-core.html"><span class="doc">C Core API Reference</span></a>).</p></li>
+</ul>
+<p>Expected sustained rates (estimates, to be replaced by measured numbers
+per <a class="reference internal" href="requirements-test.html"><span class="doc">Test Requirements</span></a> evidence):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Native rate</p></th>
+<th class="head"><p>MVP path bound</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ADRV9361-Z7035</p></td>
+<td><p>2R2T × 61.44 MSPS (LVDS)</p></td>
+<td><p>Zynq-7000 HP ports / DDR3 — full native rate is a burst-capture use case, sustained streaming is host-link bound (GigE)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADRV9009-ZU11EG</p></td>
+<td><p>4R4T × 245.76 MSPS (JESD204B)</p></td>
+<td><p>PS DDR4 and RPU/APU memory bandwidth — fabric can source far more than the PS can sink sustained</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The gap between native and sustained rates is exactly why the offload
+roadmap exists.</p>
+</section>
+<section id="timed-start-per-board-mechanism">
+<h2>Timed start: per-board mechanism<a class="headerlink" href="#timed-start-per-board-mechanism" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">axi_dmac</span></code> has <strong>no trigger input</strong>, so a timed start is always some
+fabric element in front of (RX) or behind (TX) the DMA that is closed
+while the DMA is armed and opened exactly at tick T. The element differs
+per board. <em>This section describes P3b behaviour, implemented in libdatax and run on
+the ZU11EG <code class="docutils literal notranslate"><span class="pre">timed-dma</span></code> image; on an image without a Tick <code class="docutils literal notranslate"><span class="pre">stream_gate_map</span></code>,
+<code class="docutils literal notranslate"><span class="pre">datax_stream_start_at()</span></code> returns <code class="docutils literal notranslate"><span class="pre">-ENOTSUP</span></code>.</em></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Board</p></th>
+<th class="head"><p>RX mechanism</p></th>
+<th class="head"><p>TX mechanism</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ADRV9009-ZU11EG</p></td>
+<td><p>Tick <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> level drives a fabric gate between the TPL outputs and <code class="docutils literal notranslate"><span class="pre">util_cpack</span></code>; a oneshot tagger on RX block 0</p></td>
+<td><p>the same level drives a gate after <code class="docutils literal notranslate"><span class="pre">axi_tx_fifo</span></code> (before <code class="docutils literal notranslate"><span class="pre">util_upack</span></code> and the DAC TPL)</p></td>
+</tr>
+<tr class="row-odd"><td><p>AD9081 (ZCU102)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data_offload</span></code> armed, released by a Tick <code class="docutils literal notranslate"><span class="pre">CAPTURE_ARM</span></code> pulse on <code class="docutils literal notranslate"><span class="pre">sync_ext</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data_offload</span></code> armed by <code class="docutils literal notranslate"><span class="pre">TRANSMIT_ARM</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No ADRV9009 design has a <code class="docutils literal notranslate"><span class="pre">data_offload</span></code>, and on RX it is a bounded burst
+store that cannot start a continuous stream at T and keep it running. The
+ZU11EG therefore uses the gate; the arm commands are not used on that
+board.</p>
+<section id="zu11eg-stream-gate-and-the-dma-gate">
+<h3>ZU11EG: STREAM_GATE and the DMA gate<a class="headerlink" href="#zu11eg-stream-gate-and-the-dma-gate" title="Link to this heading"></a></h3>
+<p>Tick’s <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> command sets or clears a latched level bit. Two such
+bits per direction drive one fabric gate (<code class="docutils literal notranslate"><span class="pre">tick_dma_gate</span></code>): a <strong>level</strong>
+(1 = pass) and a <strong>mode</strong> bit (0 = forced open, the reset state).
+<code class="docutils literal notranslate"><span class="pre">pass</span> <span class="pre">=</span> <span class="pre">!mode</span> <span class="pre">|</span> <span class="pre">level</span></code>, evaluated in the device clock after a two-flop
+clock-domain crossing.</p>
+<ul class="simple">
+<li><p><strong>Reset is open.</strong> With every bit at 0 the image streams exactly like
+the stock design, so an untimed client (iio-oscilloscope, pyadi-iio, a
+P2-era libdatax) sees no difference.</p></li>
+<li><p><strong>RX gate.</strong> While closed it holds cpack’s write enable low, and only
+that pin, so the TPL’s other consumers are untouched. It also holds
+cpack in reset, so channel alignment restarts cleanly on opening. Samples
+during a closed gate are discarded in fabric; that is not an overflow.</p></li>
+<li><p><strong>TX gate.</strong> Before a <code class="docutils literal notranslate"><span class="pre">start_at</span></code> release it holds the TX FIFO’s reads,
+so the first sample on the DAC is the buffer’s first. Later closures
+<strong>mute</strong>: reads continue and the DAC gets zeros (mid-scale), so a
+cyclic buffer stays time-aligned. A true pause behind the DDR
+<code class="docutils literal notranslate"><span class="pre">axi_dacfifo</span></code> corrupts samples (spike G2, 2026-11-24).</p></li>
+<li><p><strong>Tagger.</strong> Tick’s <code class="docutils literal notranslate"><span class="pre">tick_stream_timestamp_tag</span></code>, in oneshot mode behind a
+FIFO-interface adapter, overwrites the first 32 bytes of RX block 0 of
+each release with a header carrying the tick latched when the opening
+<code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> executed (T, for an on-time command).</p></li>
+</ul>
+<p><strong>Latency bound.</strong> The tick clock (100 MHz) and the device clock are
+asynchronous, so the gate opens at a fixed CDC latency, plus or minus one
+device clock, after tick T. The bound is measured on <code class="docutils literal notranslate"><span class="pre">tron</span></code> before the
+capability flips.</p>
+</section>
+<section id="start-sequence">
+<h3>Start sequence<a class="headerlink" href="#start-sequence" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">start_at(T)</span></code> is “close, arm the DMA, open at T”:</p>
+<ol class="arabic simple">
+<li><p>write execute-now commands that set the direction’s mode bit and clear
+its level (exempt from the guard margin). They are sent unreported:
+Tick applies an execute-now command when it is pushed, so there is
+nothing to wait for;</p></li>
+<li><p>open the IIO buffer and enqueue every RX block, or load the TX data;</p></li>
+<li><p>commit the opening <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> at T, late-drop, with a completion.</p></li>
+</ol>
+<p>The stream is <code class="docutils literal notranslate"><span class="pre">started</span></code> at once; <code class="docutils literal notranslate"><span class="pre">recv</span></code> blocks until data arrives.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant App
+    participant SDK as libdatax
+    participant Drv as Tick IIO driver
+    participant GATE as DMA gate (fabric)
+    participant DMA as axi_dmac
+
+    App-&gt;&gt;SDK: stream_start_at(T)
+    SDK-&gt;&gt;Drv: execute-now STREAM_GATE: mode=1, level=0
+    SDK-&gt;&gt;DMA: enqueue + start buffers (pre-arm)
+    SDK-&gt;&gt;Drv: STREAM_GATE level=1 &#64; T
+    Note over GATE: closed — no samples reach the DMA
+    Drv--&gt;&gt;GATE: level rises at tick T (fabric)
+    GATE-&gt;&gt;DMA: samples flow, first sample = T (+ fixed CDC latency, ±1 device clock)
+    DMA--&gt;&gt;SDK: block 0 carries the 32-byte tag
+    SDK--&gt;&gt;App: recv() → {samples, timestamp T}
+    </pre><p>The contract, stated bluntly in the API docs:</p>
+<ul class="simple">
+<li><p>buffers <strong>must</strong> be armed before T; the SDK enforces a configurable
+guard margin and reports <code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code> if T is inside it;</p></li>
+<li><p>if the opening command is late at dispatch (Tick’s late detection), the
+stream is marked failed and <code class="docutils literal notranslate"><span class="pre">recv</span></code>/<code class="docutils literal notranslate"><span class="pre">send</span></code> return <code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code> — never
+a silently-shifted capture;</p></li>
+<li><p>an armed-but-never-opened stream (T unreachable, e.g. time realigned)
+must be cancelable: <code class="docutils literal notranslate"><span class="pre">datax_stream_stop()</span></code> flushes the pending opening
+command and forces the gate open (mode 0), so a later untimed <code class="docutils literal notranslate"><span class="pre">start()</span></code>
+finds it open.</p></li>
+</ul>
+<p>Failure modes and their surfaced errors:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Failure</p></th>
+<th class="head"><p>Surface</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>T already past or inside the guard margin at submit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code> from <code class="docutils literal notranslate"><span class="pre">stream_start_at</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Opening command late at dispatch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DATAX_EVT_LATE_COMMAND</span></code>; stream failed; <code class="docutils literal notranslate"><span class="pre">DATAX_ERR_LATE</span></code> from <code class="docutils literal notranslate"><span class="pre">recv</span></code>/<code class="docutils literal notranslate"><span class="pre">send</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>DMA overflow (RX)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DATAX_EVT_STREAM_OVERFLOW</span></code>; block marked discontinuous; timestamps read 0 until the next <code class="docutils literal notranslate"><span class="pre">start_at</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>TX underflow</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DATAX_EVT_STREAM_UNDERFLOW</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Host too slow draining (RX)</p></td>
+<td><p>standard IIO overflow accounting, surfaced per-block</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="gated-streaming">
+<h2>Gated streaming<a class="headerlink" href="#gated-streaming" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> descriptors latch a fabric enable on tick boundaries. The
+SDK exposes this as schedulable gate windows on a running stream that was
+started with <code class="docutils literal notranslate"><span class="pre">start_at</span></code> —
+<code class="docutils literal notranslate"><span class="pre">sched.at(t1).gate_on(stream)</span></code>, <code class="docutils literal notranslate"><span class="pre">.at(t2).gate_off(stream)</span></code> — the building
+block for TDD frames and burst duty cycles. <code class="docutils literal notranslate"><span class="pre">TDD_SYNC</span></code> alignment of an
+<code class="docutils literal notranslate"><span class="pre">axi_tdd</span></code> instance (where fitted) rides the same mechanism.</p>
+</section>
+<section id="rf-sample-offload-vrt49-today-sdk-surface-on-the-roadmap">
+<h2>RF-sample offload (vrt49 today, SDK surface on the roadmap)<a class="headerlink" href="#rf-sample-offload-vrt49-today-sdk-surface-on-the-roadmap" title="Link to this heading"></a></h2>
+<p>The end state moves samples fabric → Ethernet without touching PS DDR: a
+packetizer in Corundum’s application section consumes tagged samples and
+sources VITA-49-style frames (device timestamp, stream ID, sequence
+numbers) into the NIC datapath. vrt49’s <code class="docutils literal notranslate"><span class="pre">axi_vrt49_framer</span></code> implements
+this on the ZU11EG and hopcap exercises it; the figure and the datapath
+pages below remain the block-level description.</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="adi-figure no-background"
+     viewBox="0 0 1100 370" width="100%"
+     style="max-width: 1080px; height: auto;">
+  <style>
+    svg.adi-figure {
+      --adi-fill-info:   #d4e1ec;
+      --adi-fill-mcu:    #f4dca0;
+      --adi-fill-hw:     #f7c8a4;
+      --adi-fill-blank:  #ffffff;
+      --adi-box-stroke:  #c9bfa9;
+      --adi-panel-bg:    #f7f1e6;
+      --adi-panel-stroke:#e3dcc9;
+      --adi-text-strong: #2b2a26;
+      --adi-text-muted:  #6b6660;
+      --adi-arrow:       #b3aa97;
+      --adi-accent:      #6b8aaa;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg.adi-figure {
+        --adi-fill-info: #2a3a52; --adi-fill-mcu: #4d402a; --adi-fill-hw: #4d3525;
+        --adi-fill-blank: #14181e; --adi-box-stroke: #4a5260;
+        --adi-panel-bg: #1a2028;  --adi-panel-stroke: #3a424b;
+        --adi-text-strong: #e5e5e5; --adi-text-muted: #aaaaaa;
+        --adi-arrow: #6a7484;      --adi-accent: #7da3c4;
+      }
+    }
+    body.dark svg.adi-figure {
+      --adi-fill-info: #2a3a52; --adi-fill-mcu: #4d402a; --adi-fill-hw: #4d3525;
+      --adi-fill-blank: #14181e; --adi-box-stroke: #4a5260;
+      --adi-panel-bg: #1a2028;  --adi-panel-stroke: #3a424b;
+      --adi-text-strong: #e5e5e5; --adi-text-muted: #aaaaaa;
+      --adi-arrow: #6a7484;      --adi-accent: #7da3c4;
+    }
+    svg.adi-figure .adi-panel { fill: var(--adi-panel-bg); stroke: var(--adi-panel-stroke); stroke-width: 1.25; }
+    svg.adi-figure .adi-title { font: 600 18px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-strong); }
+    svg.adi-figure .adi-subtitle { font: 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .box { stroke: var(--adi-box-stroke); stroke-width: 1.25; }
+    svg.adi-figure .box-roadmap { fill: var(--adi-fill-blank); stroke: var(--adi-accent); stroke-width: 1.25; stroke-dasharray: 6 4; }
+    svg.adi-figure .box-text { font: 600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-strong); }
+    svg.adi-figure .box-desc { font: 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .arrow { stroke: var(--adi-arrow); stroke-width: 1.5; fill: none; }
+    svg.adi-figure .arrow-roadmap { stroke: var(--adi-accent); stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    svg.adi-figure .arrowhead-fill { fill: var(--adi-arrow); }
+    svg.adi-figure .arrow-label { font: italic 10px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .note-text { font: italic 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .accent-text { fill: var(--adi-accent); }
+  </style>
+
+  <defs>
+    <marker id="cv-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" class="arrowhead-fill"/>
+    </marker>
+  </defs>
+
+  <rect x="10" y="10" width="1080" height="350" rx="14" class="adi-panel"/>
+
+  <text x="550" y="38" class="adi-title" text-anchor="middle">RF-sample offload through the Corundum application section</text>
+  <text x="550" y="58" class="adi-subtitle" text-anchor="middle">Roadmap phase — samples bypass PS DDR entirely; the MVP DMA path below stays unchanged</text>
+
+  <!-- flow boxes -->
+  <rect x="40" y="110" width="180" height="90" rx="8" class="box" fill="var(--adi-fill-hw)"/>
+  <text x="130" y="138" class="box-text" text-anchor="middle">Converter samples</text>
+  <text x="130" y="156" class="box-desc" text-anchor="middle">JESD204B / LVDS</text>
+  <text x="130" y="172" class="box-desc" text-anchor="middle">cpack channel mux</text>
+
+  <rect x="250" y="110" width="180" height="90" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="340" y="138" class="box-text" text-anchor="middle">Timestamp tag</text>
+  <text x="340" y="156" class="box-desc" text-anchor="middle">tick_stream_timestamp_tag</text>
+  <text x="340" y="172" class="box-desc" text-anchor="middle">device time in-band</text>
+
+  <rect x="460" y="110" width="180" height="90" rx="8" class="box-roadmap"/>
+  <text x="550" y="138" class="box-text accent-text" text-anchor="middle">VITA-49 packetizer</text>
+  <text x="550" y="156" class="box-desc" text-anchor="middle">VRT-style frames</text>
+  <text x="550" y="172" class="box-desc" text-anchor="middle">timestamp · stream ID · seq</text>
+
+  <rect x="670" y="110" width="180" height="90" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="760" y="138" class="box-text" text-anchor="middle">Corundum NIC</text>
+  <text x="760" y="156" class="box-desc" text-anchor="middle">app section → TX queues</text>
+  <text x="760" y="172" class="box-desc" text-anchor="middle">mqnic datapath · PTP-capable</text>
+
+  <rect x="880" y="110" width="180" height="90" rx="8" class="box" fill="var(--adi-fill-info)"/>
+  <text x="970" y="138" class="box-text" text-anchor="middle">Host</text>
+  <text x="970" y="156" class="box-desc" text-anchor="middle">line-rate capture</text>
+  <text x="970" y="172" class="box-desc" text-anchor="middle">kernel stack · DPDK · AF_XDP</text>
+
+  <!-- flow arrows -->
+  <line x1="220" y1="155" x2="248" y2="155" class="arrow" marker-end="url(#cv-arrow)"/>
+  <line x1="430" y1="155" x2="458" y2="155" class="arrow-roadmap" marker-end="url(#cv-arrow)"/>
+  <line x1="640" y1="155" x2="668" y2="155" class="arrow-roadmap" marker-end="url(#cv-arrow)"/>
+  <line x1="850" y1="155" x2="878" y2="155" class="arrow" marker-end="url(#cv-arrow)"/>
+  <text x="864" y="143" class="arrow-label accent-text" text-anchor="middle">SFP+</text>
+
+  <!-- MVP bypass path -->
+  <line x1="340" y1="200" x2="340" y2="250" class="arrow" marker-end="url(#cv-arrow)"/>
+  <rect x="250" y="252" width="180" height="60" rx="8" class="box" fill="var(--adi-fill-blank)"/>
+  <text x="340" y="276" class="box-text" text-anchor="middle">MVP path (unchanged)</text>
+  <text x="340" y="294" class="box-desc" text-anchor="middle">data_offload → axi_dmac → PS DDR</text>
+
+  <!-- bandwidth note -->
+  <text x="700" y="270" class="note-text" text-anchor="middle">Budget: 2 ch × 61.44 MSPS RX+TX ≈ 7.86 Gb/s before headers — marginal on one 10 G link.</text>
+  <text x="700" y="288" class="note-text" text-anchor="middle">ZU11EG native 4 ch × 245.76 MSPS ≈ 31.5 Gb/s per direction → subsets, packing, or 25 G lanes.</text>
+  <text x="700" y="306" class="note-text" text-anchor="middle">Header overhead ≈ 0.9 % at 2048-sample payloads, jumbo frames on a point-to-point link.</text>
+
+  <text x="550" y="340" class="note-text" text-anchor="middle">Dashed = new HDL (packetizer + app-section plumbing). Solid Corundum/NIC blocks exist upstream on the ZU11EG today.</text>
+</svg>
+<p>The block-level walk of this pipeline — every stage, its control
+surface, and the clock domains — is on its own pages:
+<a class="reference internal" href="hdl-datapath-corundum.html"><span class="doc">HDL Datapath: JESD → Corundum → Network</span></a> (RX) and <a class="reference internal" href="hdl-datapath-corundum-tx.html"><span class="doc">HDL Datapath: Network → Corundum → JESD (TX)</span></a>
+(TX).</p>
+<p>The bandwidth arithmetic that gates this phase:</p>
+<ul class="simple">
+<li><p>2 ch × 61.44 MSPS × 32 bit I/Q = 3.93 Gb/s one direction; RX+TX ≈
+<strong>7.86 Gb/s</strong> — before Ethernet/IP/UDP/VRT headers, on one 10 G link.
+That is the <em>smaller</em> platform’s native rate.</p></li>
+<li><p>ZU11EG native (4 ch × 245.76 MSPS) is ≈ 31.5 Gb/s per direction — far
+beyond its dedicated single 10G SFP+ link. Mitigations, in design order:
+channel/rate subsets and sample-width packing (12/8-bit modes). A higher-rate
+transport requires a separately documented board/interface path.</p></li>
+<li><p>Z7035 GTX lanes top out lower; the shipped path is vrt49’s 1G SFP
+design, which at 61.44 MSPS forwards one frame in three (about
+0.68 Gb/s on the wire), with no 10G — its offload story is bounded
+to subsets from day one (<a class="reference internal" href="platform-adrv9361-z7035.html"><span class="doc">Platform: ADRV9361-Z7035</span></a>).</p></li>
+</ul>
+<p>Header budget target: ≤ 2 % overhead — met at 0.9 % with the standard
+2048-sample payload on a jumbo-frame point-to-point link; the frame
+layout is specified in <a class="reference internal" href="vrt-frame-format.html"><span class="doc">VRT Frame Format</span></a>.</p>
+<p><strong>What Corundum does in the MVP, meanwhile:</strong> the NIC is the control and
+telemetry plane — remote iiod over the fabric NIC, SDK event/telemetry
+streams, and a PTP-capable substrate for a post-v1 timing phase. Sample
+data moves on either path; the SDK’s P6 exit in the <a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a> is
+the <code class="docutils literal notranslate"><span class="pre">libdatax</span></code> surface over the vrt49 path.</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="architecture-proposal.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Architecture Proposal</a>
+    <a href="hdl-datapath-corundum.html" title="Next document (Alt+Shift+RightArrow)" class="next">HDL Datapath: JESD → Corundum → Network</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Zynq-7035 + AD9361 SOM. The smaller target. Tick, a FastLock hop controller and a 1G VITA 49.2 path run on it in CI; the remaining work is RF qualification and the SDK’s timed surface. Full parity with the ZU11EG is a committed goal (roadmap P4/P5/P6), and this page is honest about what that costs." name="description" />
+
+    <title>Platform: ADRV9361-Z7035 &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Platform: ADRV9009-ZU11EG" href="platform-adrv9009-zu11eg.html" />
+    <link rel="prev" title="Application Archetypes → API Mapping" href="api-application-mapping.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Platform: ADRV9361-Z7035</a><ul>
+<li><a class="reference internal" href="#board-summary">Board summary</a></li>
+<li><a class="reference internal" href="#what-exists-today">What exists today</a></li>
+<li><a class="reference internal" href="#z7035-runbook">Runbook</a><ul>
+<li><a class="reference internal" href="#runbook-tick-and-hopcap-bitstream-loaded-at-runtime">Runbook: Tick and hopcap (bitstream loaded at runtime)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reproduce">Reproduce</a></li>
+<li><a class="reference internal" href="#remaining-work-roadmap-p4">Remaining work (roadmap P4)</a></li>
+<li><a class="reference internal" href="#g-offload-path-roadmap-p5-still-highest-risk">10G offload path (roadmap P5, still highest-risk)</a></li>
+<li><a class="reference internal" href="#capability-profile">Capability profile</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/logo.svg"/>
+      <img class="only-dark" src="_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="designs/index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9009-zu11eg.html">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs/vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="platform-adrv9361-z7035">
+<h1>Platform: ADRV9361-Z7035<a class="headerlink" href="#platform-adrv9361-z7035" title="Link to this heading"></a></h1>
+<p>Zynq-7035 + AD9361 SOM. The smaller target. Tick, a FastLock hop
+controller and a 1G VITA 49.2 path run on it in CI; the remaining work is RF
+qualification and the SDK’s timed surface. Full parity with the ZU11EG is a
+committed goal (roadmap P4/P5/P6), and this page is honest about what
+that costs.</p>
+<section id="board-summary">
+<h2>Board summary<a class="headerlink" href="#board-summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>SoC</strong>: Xilinx Zynq XC7Z035 (Kintex-class fabric, GTX transceivers).</p></li>
+<li><p><strong>RF</strong>: AD9361 — 2R2T, 70 MHz–6 GHz, up to 61.44 MSPS, LVDS CMOS
+interface (no JESD204).</p></li>
+<li><p><strong>Carriers</strong>: ADRV1CRR-BOB (breakout) and ADRV1CRR-FMC (FMC carrier;
+the FMC route exposes GTX lanes — relevant to the offload item below).</p></li>
+<li><p><strong>Timed-tune mechanism</strong>: AD9361 fastlock — 8 stored PLL profiles
+selected by CTRL_IN pins (<a class="reference internal" href="timing-synchronization.html"><span class="doc">Timing and Synchronization</span></a>).</p></li>
+</ul>
+<svg xmlns="http://www.w3.org/2000/svg" class="adi-figure no-background"
+     viewBox="0 0 1100 440" width="100%"
+     style="max-width: 1080px; height: auto;">
+  <style>
+    svg.adi-figure {
+      --adi-fill-drv:    #cbd9e8;
+      --adi-fill-mcu:    #f4dca0;
+      --adi-fill-hw:     #f7c8a4;
+      --adi-fill-blank:  #ffffff;
+      --adi-box-stroke:  #c9bfa9;
+      --adi-new-stroke:  #c07b3a;
+      --adi-panel-bg:    #f7f1e6;
+      --adi-panel-stroke:#e3dcc9;
+      --adi-datax-bg:    #e4ecf6;
+      --adi-datax-stroke:#b6c4dc;
+      --adi-text-strong: #2b2a26;
+      --adi-text-muted:  #6b6660;
+      --adi-arrow:       #b3aa97;
+      --adi-accent:      #6b8aaa;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg.adi-figure {
+        --adi-fill-drv: #243246; --adi-fill-mcu: #4d402a; --adi-fill-hw: #4d3525;
+        --adi-fill-blank: #14181e; --adi-box-stroke: #4a5260; --adi-new-stroke: #d99a5b;
+        --adi-panel-bg: #1a2028;  --adi-panel-stroke: #3a424b;
+        --adi-datax-bg: #1f2a3d;  --adi-datax-stroke: #3a4960;
+        --adi-text-strong: #e5e5e5; --adi-text-muted: #aaaaaa;
+        --adi-arrow: #6a7484;      --adi-accent: #7da3c4;
+      }
+    }
+    body.dark svg.adi-figure {
+      --adi-fill-drv: #243246; --adi-fill-mcu: #4d402a; --adi-fill-hw: #4d3525;
+      --adi-fill-blank: #14181e; --adi-box-stroke: #4a5260; --adi-new-stroke: #d99a5b;
+      --adi-panel-bg: #1a2028;  --adi-panel-stroke: #3a424b;
+      --adi-datax-bg: #1f2a3d;  --adi-datax-stroke: #3a4960;
+      --adi-text-strong: #e5e5e5; --adi-text-muted: #aaaaaa;
+      --adi-arrow: #6a7484;      --adi-accent: #7da3c4;
+    }
+    svg.adi-figure .adi-panel { fill: var(--adi-panel-bg); stroke: var(--adi-panel-stroke); stroke-width: 1.25; }
+    svg.adi-figure .adi-datax-band { fill: var(--adi-datax-bg); stroke: var(--adi-datax-stroke); stroke-width: 1.25; }
+    svg.adi-figure .adi-title { font: 600 18px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-strong); }
+    svg.adi-figure .adi-section-label { font: 600 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); letter-spacing: 0.04em; }
+    svg.adi-figure .box { stroke: var(--adi-box-stroke); stroke-width: 1.25; }
+    svg.adi-figure .box-new { stroke: var(--adi-new-stroke); stroke-width: 2; }
+    svg.adi-figure .box-roadmap { fill: var(--adi-fill-blank); stroke: var(--adi-accent); stroke-width: 1.25; stroke-dasharray: 6 4; }
+    svg.adi-figure .box-text { font: 600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-strong); }
+    svg.adi-figure .box-desc { font: 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .arrow { stroke: var(--adi-arrow); stroke-width: 1.5; fill: none; }
+    svg.adi-figure .arrow-new { stroke: var(--adi-new-stroke); stroke-width: 1.5; fill: none; }
+    svg.adi-figure .arrowhead-fill { fill: var(--adi-arrow); }
+    svg.adi-figure .arrow-label { font: italic 10px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+    svg.adi-figure .note-text { font: italic 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--adi-text-muted); }
+  </style>
+
+  <defs>
+    <marker id="z7-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" class="arrowhead-fill"/>
+    </marker>
+  </defs>
+
+  <rect x="10" y="10" width="1080" height="420" rx="14" class="adi-panel"/>
+  <text x="550" y="38" class="adi-title" text-anchor="middle">ADRV9361-Z7035 — what exists vs what is new</text>
+
+  <!-- legend -->
+  <rect x="700" y="52" width="14" height="14" rx="3" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="720" y="63" class="note-text">exists</text>
+  <rect x="775" y="52" width="14" height="14" rx="3" class="box-new" fill="var(--adi-fill-mcu)"/>
+  <text x="795" y="63" class="note-text">new work</text>
+  <rect x="870" y="52" width="14" height="14" rx="3" class="box-roadmap"/>
+  <text x="890" y="63" class="note-text">roadmap</text>
+
+  <!-- PS -->
+  <text x="150" y="92" class="adi-section-label" text-anchor="middle">ZYNQ-7000 PS</text>
+  <rect x="40" y="105" width="220" height="110" rx="8" class="box" fill="var(--adi-fill-drv)"/>
+  <text x="150" y="130" class="box-text" text-anchor="middle">Linux</text>
+  <text x="150" y="150" class="box-desc" text-anchor="middle">libiio · iiod · ad9361 driver</text>
+  <text x="150" y="166" class="box-desc" text-anchor="middle">Tick IIO driver (with port)</text>
+  <text x="150" y="182" class="box-desc" text-anchor="middle">GigE — control fallback</text>
+
+  <!-- fabric band -->
+  <text x="595" y="92" class="adi-section-label" text-anchor="middle">FPGA FABRIC (XC7Z035 — GTX AVAILABLE)</text>
+  <rect x="300" y="105" width="590" height="280" rx="8" class="adi-datax-band"/>
+
+  <rect x="320" y="125" width="260" height="90" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
+  <text x="450" y="150" class="box-text" text-anchor="middle">LVDS stream datapath</text>
+  <text x="450" y="168" class="box-desc" text-anchor="middle">axi_ad9361 · cpack / upack</text>
+  <text x="450" y="184" class="box-desc" text-anchor="middle">data_offload · axi_dmac</text>
+  <text x="450" y="200" class="box-desc" text-anchor="middle">stock reference design</text>
+
+  <rect x="610" y="125" width="260" height="90" rx="8" class="box-new" fill="var(--adi-fill-mcu)"/>
+  <text x="740" y="150" class="box-text" text-anchor="middle">Tick scheduler + tagger</text>
+  <text x="740" y="168" class="box-desc" text-anchor="middle">new port (P4) — Pluto analogue</text>
+  <text x="740" y="184" class="box-desc" text-anchor="middle">gates · sync_ext · CTRL_IN GPIO</text>
+  <text x="740" y="200" class="box-desc" text-anchor="middle">XDC + devicetree collateral</text>
+
+  <rect x="320" y="250" width="260" height="90" rx="8" class="box-roadmap"/>
+  <text x="450" y="275" class="box-text" text-anchor="middle">Corundum GTX wrapper</text>
+  <text x="450" y="293" class="box-desc" text-anchor="middle">new (P5) — highest-risk item</text>
+  <text x="450" y="309" class="box-desc" text-anchor="middle">10GBASE-R PHY on GTX · SFP/FMC</text>
+  <text x="450" y="325" class="box-desc" text-anchor="middle">no wrapper exists anywhere today</text>
+
+  <rect x="610" y="250" width="260" height="90" rx="8" class="box-roadmap"/>
+  <text x="740" y="275" class="box-text" text-anchor="middle">VITA-49 packetizer</text>
+  <text x="740" y="293" class="box-desc" text-anchor="middle">roadmap (P6)</text>
+  <text x="740" y="309" class="box-desc" text-anchor="middle">channel / rate subsets only —</text>
+  <text x="740" y="325" class="box-desc" text-anchor="middle">GTX bandwidth bounds the story</text>
+
+  <!-- RF -->
+  <text x="1000" y="92" class="adi-section-label" text-anchor="middle">RF</text>
+  <rect x="920" y="105" width="160" height="110" rx="8" class="box" fill="var(--adi-fill-hw)"/>
+  <text x="1000" y="130" class="box-text" text-anchor="middle">AD9361</text>
+  <text x="1000" y="150" class="box-desc" text-anchor="middle">2R2T · LVDS</text>
+  <text x="1000" y="166" class="box-desc" text-anchor="middle">8 fastlock profiles</text>
+  <text x="1000" y="182" class="box-desc" text-anchor="middle">CTRL_IN select pins</text>
+
+  <!-- arrows -->
+  <line x1="260" y1="160" x2="318" y2="160" class="arrow" marker-end="url(#z7-arrow)"/>
+  <text x="289" y="148" class="arrow-label" text-anchor="middle">AXI</text>
+  <line x1="580" y1="170" x2="608" y2="170" class="arrow-new" marker-end="url(#z7-arrow)"/>
+  <text x="594" y="158" class="arrow-label" text-anchor="middle">sync_ext</text>
+  <line x1="870" y1="150" x2="918" y2="150" class="arrow-new" marker-end="url(#z7-arrow)"/>
+  <text x="894" y="138" class="arrow-label" text-anchor="middle">CTRL_IN</text>
+  <line x1="918" y1="185" x2="582" y2="185" class="arrow" marker-end="url(#z7-arrow)"/>
+  <text x="894" y="200" class="arrow-label" text-anchor="middle">LVDS I/Q</text>
+
+  <text x="550" y="412" class="note-text" text-anchor="middle">MVP fallback: PS GigE for control + DMA streaming — every capability except NET_OFFLOAD_* works without the Corundum wrapper.</text>
+</svg>
+</section>
+<section id="what-exists-today">
+<h2>What exists today<a class="headerlink" href="#what-exists-today" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Stock ADI HDL reference design (<code class="docutils literal notranslate"><span class="pre">adrv9361z7035</span></code>) and Linux support:
+libdatax streaming needs nothing new. <strong>Immediate RX/TX streaming
+validated 2026-11-23</strong> by the <code class="docutils literal notranslate"><span class="pre">kuiper</span></code> leg of libdatax <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> on
+<code class="docutils literal notranslate"><span class="pre">lablp</span></code>. labgrid boots the stock Kuiper 2023_R2_P1 image
+(<code class="docutils literal notranslate"><span class="pre">adrv9361z7035_ccfmc</span></code>, LVDS, <code class="docutils literal notranslate"><span class="pre">hdl_2023_r2</span></code>). The hardware suite passes 10
+tests and skips 15 (the timed-control tests; current main skips 21, because
+the 6 P3b tests skip too). Digital loopback
+(<code class="docutils literal notranslate"><span class="pre">ad9361-phy</span></code> debug <code class="docutils literal notranslate"><span class="pre">loopback</span></code>=1) is bit-exact as TX &gt;&gt; 4 on both
+channels. RX throughput over <code class="docutils literal notranslate"><span class="pre">ip:</span></code> and DMA overflows (read from the RX
+core’s status register) are recorded, not asserted: about 34 MB/s with
+overflows in that run, 41–47 MB/s in the controller-run P2 sessions of
+2026-11-05. Evidence:
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-23-lablp/README.md" target="_blank">libdatax docs/evidence/ci/2026-11-23-lablp</a>
+and <a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/tree/main/docs/evidence/p2" target="_blank">docs/evidence/p2</a>.</p></li>
+<li><p><strong>Tick in the vrt49 1G SFP design</strong> (<code class="docutils literal notranslate"><span class="pre">adrv9361z7035_vrt49_sfp</span></code>): the
+vendored <code class="docutils literal notranslate"><span class="pre">axi_timed_command_scheduler</span></code>, and <code class="docutils literal notranslate"><span class="pre">vrt49_ad9361_hop_ctrl</span></code>
+at <code class="docutils literal notranslate"><span class="pre">0x44AB0000</span></code> driving the AD9361 <code class="docutils literal notranslate"><span class="pre">fastlock_select</span></code> pins from
+<code class="docutils literal notranslate"><span class="pre">gpio_out</span></code> and gating the framer’s sample admission, with hop
+metadata (frequency, epoch) carried in Context packets.
+<code class="docutils literal notranslate"><span class="pre">adrv9361_tick_hop.py</span></code> preloads a fastlock bank of at most eight
+frequencies and submits absolute-time GPIO events. In that design <code class="docutils literal notranslate"><span class="pre">pps_in</span></code> is
+tied low, so Tick time is reset-relative only. See the vrt49
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/adrv9361-tick-examples.md" target="_blank">Tick hop tutorial</a>
+(private repository).</p></li>
+<li><p><strong>Evidence boundary, stated by vrt49</strong>: control and Context/IQ
+transport passed qualification on hardware; an independent
+RF-measured hop settle has <strong>not</strong> been established. That vrt49 row stays
+<em>integration artifacts</em>; hopcap’s rows below are <em>validated</em>.</p></li>
+<li><p><strong>Tick timed GPIO (validated).</strong> Tick’s scheduler is built into ADI’s
+<code class="docutils literal notranslate"><span class="pre">projects/adrv9361z7035/ccfmc_lvds</span></code> (<code class="docutils literal notranslate"><span class="pre">hdl_2026_r1</span></code>) on a 50 MHz PL timebase
+(100 MHz does not close timing on this 7-series part). Tick’s
+<code class="docutils literal notranslate"><span class="pre">lablp-repeat-hil.yml</span></code> loads the bitstream at runtime on the stock Kuiper
+card on place <code class="docutils literal notranslate"><span class="pre">lablp</span></code>, checks finite repeats and reads back <code class="docutils literal notranslate"><span class="pre">CTRL_IN[3:1]</span></code>
+(8 of 8 codes executed, zero skew). See Tick’s
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9361z7035-tick.html" target="_blank">ADRV9361-Z7035 page</a>.</p></li>
+<li><p><strong>Tick-timed FastLock hop, hop-gated VRT capture, VRT timestamps
+(validated 2026-11-26 and 2026-11-30).</strong> hopcap’s <code class="docutils literal notranslate"><span class="pre">adrv9361</span></code> profile hops RX
+and TX together through the AD9361 FastLock pin select, with the same
+runtime load on the stock Kuiper card. <code class="docutils literal notranslate"><span class="pre">hw-test-adrv9361.yml</span></code> boots <code class="docutils literal notranslate"><span class="pre">lablp</span></code>
+three times: every hop landed 2.2-13.4 µs after its Tick timestamp (window
+1-15 µs, 1.25 s period), 16 of 16 capture windows per boot carried the slot’s
+tone, and the VRT timestamps inside the gated windows were sample-exact
+(3,936 steps per boot, 0 errors; the gapless post-PPS short step is tracked
+in hopcap #20). Evidence: hopcap’s
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-11-26-lablp-hop-timing.html" target="_blank">hop-timing report</a>
+(CI <a class="icon git reference external" href="https://github.com/tfcollinsinc/hopcap/actions/runs/45842846376" target="_blank">run 45842846376</a>)
+and <a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-11-30-lablp-vrt-timestamps.html" target="_blank">timestamps report</a>
+(CI <a class="icon git reference external" href="https://github.com/tfcollinsinc/hopcap/actions/runs/46372757213" target="_blank">run 46372757213</a>).
+The hop latency is a Tick-to-RF-tone timing measurement, not the
+RF-measured settle of REQ-TEST-031.</p></li>
+<li><p><strong>libdatax timed control and FastLock timed tunes (validated
+2026-12-07).</strong> The stock image has no Tick, so libdatax’s <code class="docutils literal notranslate"><span class="pre">lablp-adrv9361</span></code>
+leg of <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> boots <code class="docutils literal notranslate"><span class="pre">lablp</span></code> and loads hopcap’s <code class="docutils literal notranslate"><span class="pre">adrv9361</span></code> image at
+runtime (libdatax #41). Its first run on <code class="docutils literal notranslate"><span class="pre">main</span></code> passed the FastLock suite 8/8
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/actions/runs/47901867642" target="_blank">run 47901867642</a>). Staged tables, 8 timed tunes 1 ms apart with the
+reporting tune executed on its requested tick, <code class="docutils literal notranslate"><span class="pre">late_count</span></code> unchanged, and
+immediate LO writes refused while staged. The <code class="docutils literal notranslate"><span class="pre">fastlock-hop</span></code> and <code class="docutils literal notranslate"><span class="pre">sdk-timed</span></code>
+rows are <em>validated</em> (libdatax #42,
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-07-lablp-adrv9361/README.md" target="_blank">evidence</a>).
+Timed GPIO through libdatax is not claimed on this board, because the leg
+does not test it. Tick’s own timed GPIO is validated by <code class="docutils literal notranslate"><span class="pre">lablp-repeat-hil.yml</span></code>.</p></li>
+<li><p><strong>libiio UDP sample mode sent from PL Ethernet</strong> (<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/iiod-udp/platforms/z7035.md#hardware-runs" target="_blank">libiio UDP sample mode from PL Ethernet</a>, private
+repository): validated in vrt49 CI on an opt-in <code class="docutils literal notranslate"><span class="pre">IIOD_UDP_ENABLE=1</span></code> image
+over the 1G SFP, RX1 I/Q at 20 MSPS, DAQIRI socket engine, MTU 1500
+(run 47398217063). Raw DPDK/ibverbs engines, larger MTUs and higher rates
+are not qualified. Known intermittent: the push run of the UDP image’s
+workflow, <code class="docutils literal notranslate"><span class="pre">hdl-adrv9361-sfp-iiod-udp.yml</span></code>, on vrt49 main <code class="docutils literal notranslate"><span class="pre">7daa32a</span></code>
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/49028052872" target="_blank">49028052872</a>)
+failed the 60 s ramp with 34 datagrams lost in the receiving host’s NIC
+receive ring (<code class="docutils literal notranslate"><span class="pre">rx_missed_errors</span></code>), not in the board
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/issues/131" target="_blank">vrt49#131</a>, open). The
+nightly judges this row by that workflow, so it reports the row red until a
+later main run passes.</p></li>
+<li><p><strong>1G SFP network path</strong> (1000BASE-X; at 61.44 MSPS the
+<code class="docutils literal notranslate"><span class="pre">vrt49_frame_throttle</span></code> forwards one frame in three, about 0.68 Gb/s
+on the wire; GPSDO 1PPS timestamping) and a CCFMC LVDS variant
+to host DMA. There is no Corundum port for this board and no 10G
+path. See the vrt49
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/projects/adrv9361z7035_sfp.md" target="_blank">project page</a>
+(private repository).</p></li>
+</ul>
+</section>
+<section id="z7035-runbook">
+<span id="runbook"></span><h2>Runbook<a class="headerlink" href="#z7035-runbook" title="Link to this heading"></a></h2>
+<p>This section covers SDK streaming on the stock image. The step-by-step version,
+with the exact commands and the known-good versions table, is in libdatax
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/blob/main/docs/hardware.md" target="_blank">docs/hardware.md</a>
+(“ADRV9361-Z7035 on ADRV1CRR-FMC”). The vrt49 SFP image is covered by
+vrt49’s <a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/adrv9361-tick-examples.md" target="_blank">Tick hop tutorial</a>
+(private repository).</p>
+<ol class="arabic simple">
+<li><p><strong>Image.</strong> Kuiper 2023_R2_P1 on the SOM’s SD card. Set up its boot
+partition: copy <code class="docutils literal notranslate"><span class="pre">BOOT.BIN</span></code> and <code class="docutils literal notranslate"><span class="pre">devicetree.dtb</span></code> from the
+<code class="docutils literal notranslate"><span class="pre">zynq-adrv9361-z7035-fmc</span></code> folder and <code class="docutils literal notranslate"><span class="pre">uImage</span></code> from <code class="docutils literal notranslate"><span class="pre">zynq-common</span></code> to the
+partition’s root. The board autoboots
+from SD on power-on, which takes about 3 minutes.</p></li>
+<li><p><strong>Known-good versions</strong> (from the validating run): PL <code class="docutils literal notranslate"><span class="pre">hdl_2023_r2</span></code>
+(<code class="docutils literal notranslate"><span class="pre">2156ac7e</span></code>, <code class="docutils literal notranslate"><span class="pre">adrv9361z7035_ccfmc</span></code>, LVDS), kernel
+<code class="docutils literal notranslate"><span class="pre">6.1.70-284114-g2e8908932dfd</span></code>, stock iiod <code class="docutils literal notranslate"><span class="pre">0.26-5e1e9cb</span></code>, and host libiio
+the pinned v1 fork (libdatax <code class="docutils literal notranslate"><span class="pre">pins.json</span></code>). The fork talks to the stock v0
+iiod unchanged.</p></li>
+<li><p><strong>Boot and run in the lab.</strong> Dispatch libdatax <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> with
+<code class="docutils literal notranslate"><span class="pre">place=lablp</span></code>. Or run
+<code class="docutils literal notranslate"><span class="pre">scripts/hw/kuiper-run.sh</span> <span class="pre">lablp</span> <span class="pre">adrv9361z7035</span> <span class="pre">adrv1crr-fmc</span> <span class="pre">&lt;out&gt;</span></code>, which
+asks labgrid for part <code class="docutils literal notranslate"><span class="pre">adrv9361z7035</span></code> on carrier <code class="docutils literal notranslate"><span class="pre">adrv1crr-fmc</span></code>.</p></li>
+<li><p><strong>Run by hand.</strong> Boot the board, set <code class="docutils literal notranslate"><span class="pre">DATAX_HW_URI=ip:&lt;board&gt;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DATAX_HW_IMAGE=stock</span></code>, then run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">tests/hardware</span></code>.</p></li>
+<li><p><strong>Expected result.</strong> 10 passed and 21 skipped (the 15 P3a and 6 P3b tests).</p></li>
+<li><p><strong>Known quirk.</strong> The ADRV1CRR-FMC’s USB console (CP2103) is powered by the
+board, so it appears only a few seconds after power-on. labgrid-plugins
+<code class="docutils literal notranslate"><span class="pre">ec8bf30</span></code> and later reconnect a console that drops then; libdatax pins it.
+An older pin fails the first boot with “Broken pipe”.</p></li>
+<li><p><strong>Known quirk: JTAG boot needs labgrid-plugins <code class="docutils literal notranslate"><span class="pre">ea0962d</span></code> or later.</strong> Since
+lablp’s microSD was reseated on 2026-12-06, the board boots the card on
+power-up. A JTAG bootstrap through <code class="docutils literal notranslate"><span class="pre">BootFPGASoCTFTP</span></code> with an older pin then
+fails before Linux. <code class="docutils literal notranslate"><span class="pre">ps7_init</span></code> stops at <code class="docutils literal notranslate"><span class="pre">0xF8007080</span></code> with
+<code class="docutils literal notranslate"><span class="pre">MMU</span> <span class="pre">section</span> <span class="pre">translation</span> <span class="pre">fault</span></code>, as in vrt49
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/48274364475" target="_blank">run 48274364475</a>
+with <code class="docutils literal notranslate"><span class="pre">ec8bf30</span></code>. labgrid-plugins #212 (<code class="docutils literal notranslate"><span class="pre">ea0962d</span></code>) halts the core and forces
+physical memory accesses before <code class="docutils literal notranslate"><span class="pre">ps7_init</span></code>. With it, the vrt49 <code class="docutils literal notranslate"><span class="pre">adrv9361z7035</span></code>
+leg passed
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/48494157563" target="_blank">run 48494157563</a>).
+libdatax, hopcap #26, vrt49 <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code>, vrt49 <code class="docutils literal notranslate"><span class="pre">hdl-adrv9361-sfp.yml</span></code>
+(vrt49 #126) and Tick’s <code class="docutils literal notranslate"><span class="pre">labgrid-plugins.lock</span></code> (tick #61) all pin <code class="docutils literal notranslate"><span class="pre">ea0962d</span></code>.
+Both lablp legs of <code class="docutils literal notranslate"><span class="pre">hdl-adrv9361-sfp.yml</span></code> passed on vrt49 <code class="docutils literal notranslate"><span class="pre">ff19882</span></code>
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/48820108110" target="_blank">run 48820108110</a>,
+<a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/48820108177" target="_blank">run 48820108177</a>),
+and Tick’s Z7035 repeat HIL passed on <code class="docutils literal notranslate"><span class="pre">d9415e7</span></code>
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/tick/actions/runs/48797830768" target="_blank">run 48797830768</a>).</p></li>
+</ol>
+<section id="runbook-tick-and-hopcap-bitstream-loaded-at-runtime">
+<h3>Runbook: Tick and hopcap (bitstream loaded at runtime)<a class="headerlink" href="#runbook-tick-and-hopcap-bitstream-loaded-at-runtime" title="Link to this heading"></a></h3>
+<p>Tick’s timed GPIO and hopcap’s FastLock hop with gated VRT capture use their
+own bitstreams. Neither writes the SD card: the board boots stock Kuiper, and
+the session loads the PL at runtime through the FPGA manager. The AD9361 has
+no JESD link, so a runtime load is safe on this board (unlike the ZU11EG).
+<code class="docutils literal notranslate"><span class="pre">adi-lg</span> <span class="pre">--power-down</span></code> afterwards returns the board to stock Kuiper.</p>
+<ol class="arabic simple">
+<li><p><strong>Known-good versions.</strong></p>
+<ul class="simple">
+<li><p>ADI HDL <code class="docutils literal notranslate"><span class="pre">hdl_2026_r1</span></code>, Vivado 2025.1 (both workflows build on the lab
+runner).</p></li>
+<li><p>Tick runs at 50 MHz in the PL: 100 MHz does not close timing on this
+part with retained-slot repeats.</p></li>
+<li><p>Kernel <code class="docutils literal notranslate"><span class="pre">6.1.70-284114-g2e8908932dfd</span></code>, the stock Kuiper 2023_R2_P1
+kernel. Modules are cross-built against an ADI Linux <code class="docutils literal notranslate"><span class="pre">2023_r2_p1</span></code>
+checkout with the committed Kuiper config
+(<code class="docutils literal notranslate"><span class="pre">ci/lablp/kuiper-2023_r2_p1-zynq-adrv9361-z7035.config.gz</span></code> in tick).
+A vermagic mismatch is refused at load.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">.bin</span></code> the FPGA manager loads is the bootgen byte-swapped image of
+the bitstream.</p></li>
+</ul>
+</li>
+<li><p><strong>Tick alone</strong> (<code class="docutils literal notranslate"><span class="pre">lablp-repeat-hil.yml</span></code>). It loads the bitstream with
+<code class="docutils literal notranslate"><span class="pre">scripts/lablp_tick_runtime_load.sh</span></code>, then runs the finite-repeat test and
+the <code class="docutils literal notranslate"><span class="pre">CTRL_IN[3:1]</span></code> readback (<code class="docutils literal notranslate"><span class="pre">scripts/lablp_ctrl_in_check.py</span></code>). Steps and
+pin mapping:
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/tick-docs/adrv9361z7035-tick.html" target="_blank">Tick on the ADRV9361-Z7035</a>.</p></li>
+<li><p><strong>hopcap</strong> (<code class="docutils literal notranslate"><span class="pre">hw-test-adrv9361.yml</span></code>, three cold boots by default). It sets
+AD9517 OUT4 to 125 MHz, loads the PL, applies the overlay, loads the Tick
+and vrt49 modules, and restarts <code class="docutils literal notranslate"><span class="pre">iiod</span></code>. It then runs the FastLock plan and
+checks every hop against its Tick timestamp and the VRT timestamps. Steps:
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/how-to/adrv9361-lablp.html" target="_blank">Run on the ADRV9361-Z7035</a>.</p></li>
+<li><p><strong>Expected result.</strong></p>
+<ul class="simple">
+<li><p>Tick: the repeat test and 8/8 <code class="docutils literal notranslate"><span class="pre">CTRL_IN</span></code> codes executed with zero skew.</p></li>
+<li><p>hopcap: every hop lands 1–15 µs after its Tick timestamp (2.2–13.4 µs
+measured), and gated VRT timestamps are sample-exact.</p></li>
+<li><p>The gapless post-PPS short step is report-only
+(<a class="icon git reference external" href="https://github.com/tfcollinsinc/hopcap/issues/20" target="_blank">hopcap#20</a>).</p></li>
+</ul>
+</li>
+<li><p><strong>Evidence.</strong></p>
+<ul class="simple">
+<li><p><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-11-26-lablp-hop-timing.html" target="_blank">hop timing report</a></p></li>
+<li><p><a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/reports/2026-11-30-lablp-vrt-timestamps.html" target="_blank">VRT timestamps report</a></p></li>
+<li><p>the passing runs listed on <a class="reference internal" href="platform-parity.html"><span class="doc">Platform Parity</span></a> and in tick’s and
+hopcap’s CI on <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="reproduce">
+<h2>Reproduce<a class="headerlink" href="#reproduce" title="Link to this heading"></a></h2>
+<p>All three run on place <code class="docutils literal notranslate"><span class="pre">lablp</span></code> through the lab’s self-hosted runner and labgrid.
+The commands are also on <a class="reference internal" href="platform-parity.html"><span class="doc">Platform Parity</span></a>.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span>hw-test-adrv9361.yml<span class="w"> </span>-R<span class="w"> </span>tfcollinsinc/hopcap<span class="w">           </span><span class="c1"># inputs: boots (default 3), plan</span>
+gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span>lablp-repeat-hil.yml<span class="w"> </span>-R<span class="w"> </span>tfcollinsinc/tick<span class="w">             </span><span class="c1"># collaborators only</span>
+gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span>hw-test.yml<span class="w"> </span>-R<span class="w"> </span>tfcollinsinc/libdatax<span class="w"> </span>-f<span class="w"> </span><span class="nv">place</span><span class="o">=</span>lablp<span class="w">   </span><span class="c1"># owner dispatch on main</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">hw-test-adrv9361.yml</span></code> builds the bitstream and ARMv7 modules on the runner
+first (Vivado 2025.1 and an ADI Linux <code class="docutils literal notranslate"><span class="pre">2023_r2_p1</span></code> checkout, per hopcap’s
+<a class="icon link reference external" href="https://tfcollinsinc.github.io/hopcap-docs/how-to/adrv9361-lablp.html" target="_blank">how-to</a>), so a
+run takes hours, not minutes.</p>
+</section>
+<section id="remaining-work-roadmap-p4">
+<h2>Remaining work (roadmap P4)<a class="headerlink" href="#remaining-work-roadmap-p4" title="Link to this heading"></a></h2>
+<p>What is still open (tracked as #12-#14):</p>
+<ol class="arabic simple">
+<li><p>RF-measured fastlock settle (REQ-TEST-031) with scope or spectrum
+evidence (#12).</p></li>
+<li><p><strong>Decided 2026-12-01 (#13): the VRT framer path is the SDK’s timed-streaming
+path on this board.</strong> <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> and <code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code> are already validated
+there (hopcap #16, #19), so no DMA-path timestamp tagger or Tick-driven DMA
+gate (the ZU11EG’s P3b mechanism) is built for the Z7035. Untimed streaming
+stays on the DMA path. Timed streams are limited to what the 1G SFP VRT link
+carries (see the 10G offload path below). libdatax’s VRT RX block
+source has landed (libdatax <code class="docutils literal notranslate"><span class="pre">8360d59</span></code>, <code class="docutils literal notranslate"><span class="pre">src/stream_vrt.c</span></code>); binding it on a
+Tick+VRT image and a <code class="docutils literal notranslate"><span class="pre">lablp</span></code> hardware leg for it remain. Reversible: the DMA-path tagger remains
+possible later.</p></li>
+<li><p>An external PPS route for <code class="docutils literal notranslate"><span class="pre">pps_in</span></code> (#14). The hopcap image times the VRT
+stream from a PPS generated in the fabric.</p></li>
+<li><p>A libdatax image and <code class="docutils literal notranslate"><span class="pre">hw-test.yml</span></code> leg with Tick on this board: <strong>done
+2026-12-07 (#61).</strong> The <code class="docutils literal notranslate"><span class="pre">lablp-adrv9361</span></code> leg boots <code class="docutils literal notranslate"><span class="pre">lablp</span></code>, loads hopcap’s
+<code class="docutils literal notranslate"><span class="pre">adrv9361</span></code> image at runtime and runs the FastLock suite; its first run on
+<code class="docutils literal notranslate"><span class="pre">main</span></code> passed 8/8 (<a class="icon git reference external" href="https://github.com/tfcollinsinc/libdatax/actions/runs/47901867642" target="_blank">run 47901867642</a>). Booting it over JTAG needed
+labgrid-plugins #212 and removing the place’s FSBL step. The tier-2 packet
+gap seen on the bench (about 6% and 20% of board-sent VRT packets missing at
+the host) is explained, not loss. The framer is enabled before the host
+receiver binds its port, so the first packets go to a closed port. The
+window is fixed, so short runs lose a larger share. hopcap #24 now records
+the framer counters at the moment the receiver starts.</p></li>
+<li><p>Runbook (REQ-DOC-004): done. See <a class="reference internal" href="#z7035-runbook"><span class="std std-ref">Runbook</span></a> above, which covers both
+the stock-image SDK flow and the runtime-loaded Tick and hopcap images.</p></li>
+</ol>
+<p>Acceptance criteria (traced in <a class="reference internal" href="requirements-test.html"><span class="doc">Test Requirements</span></a>):</p>
+<ul class="simple">
+<li><p>driver probes; measured tick rate reported and sane;</p></li>
+<li><p>timed-GPIO staircase example passes with scope evidence;</p></li>
+<li><p>timed capture (<code class="docutils literal notranslate"><span class="pre">start_at</span></code>) delivers tick-exact first-sample timestamps;</p></li>
+<li><p>fastlock hop scan: settling within AD9361 fastlock spec, hops confirmed
+on-time through the completion path.</p></li>
+</ul>
+</section>
+<section id="g-offload-path-roadmap-p5-still-highest-risk">
+<h2>10G offload path (roadmap P5, still highest-risk)<a class="headerlink" href="#g-offload-path-roadmap-p5-still-highest-risk" title="Link to this heading"></a></h2>
+<p>The honest hard part. The 1G SFP path is shipped and forwards one
+frame in three at 61.44 MSPS (about 0.68 Gb/s on the wire); 10G on the
+FMC carrier’s GTX lanes is the unshipped part. Z7035 GTX lanes can carry 10GBASE-R, but a Corundum
+port for this board means a new ethernet wrapper (PHY on GTX), a board
+top-level integration, carrier pinout for SFP/FMC-mounted cages, and
+resource-fit work in a fabric much smaller than the ZU11EG’s. It is
+scheduled as its own phase gate and explicitly allowed to slip without
+dragging P4 parity (<a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a>).</p>
+<p><strong>MVP fallback, stated plainly:</strong> PS GigE carries control and telemetry
+(<code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_NIC</span></code> absent); streaming stays on the DMA path. Every SDK
+feature except the two <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_*</span></code> capabilities works over the
+fallback.</p>
+</section>
+<section id="capability-profile">
+<h2>Capability profile<a class="headerlink" href="#capability-profile" title="Link to this heading"></a></h2>
+<p>See the canonical matrix in <a class="reference internal" href="api-object-model.html"><span class="doc">API Object Model</span></a>. Summary: streaming
+at P2 (validated); <code class="docutils literal notranslate"><span class="pre">TIMED_COMMANDS</span></code>/<code class="docutils literal notranslate"><span class="pre">RX_ARM</span></code>/<code class="docutils literal notranslate"><span class="pre">TX_ARM</span></code>/<code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code>/<code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code>/
+<code class="docutils literal notranslate"><span class="pre">FASTLOCK_HOP</span></code> at P4; <code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_NIC</span></code> at P5 (new wrapper);
+<code class="docutils literal notranslate"><span class="pre">NET_OFFLOAD_SAMPLES</span></code> at P6, channel/rate subsets only. <code class="docutils literal notranslate"><span class="pre">FHM_HOP</span></code>, <code class="docutils literal notranslate"><span class="pre">MCS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">PHASE_COHERENT</span></code> are structurally n/a (single chip). Infrastructure
+status per row is in <a class="reference internal" href="support-matrix.html"><span class="doc">Support Matrix</span></a>: <code class="docutils literal notranslate"><span class="pre">TIMED_COMMANDS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FASTLOCK_HOP</span></code>, <code class="docutils literal notranslate"><span class="pre">STREAM_GATE</span></code> and <code class="docutils literal notranslate"><span class="pre">TIMESTAMPS</span></code> infrastructure is <em>validated</em>
+(Tick and hopcap; the gate and timestamps on the VRT path, which is this
+board’s timed-streaming path, #13); no DMA-path gate or timestamp tagger is
+planned.</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="api-application-mapping.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Application Archetypes → API Mapping</a>
+    <a href="platform-adrv9009-zu11eg.html" title="Next document (Alt+Shift+RightArrow)" class="next">Platform: ADRV9009-ZU11EG</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+# ADRV9361-Z7035 images
+
+Board: ADRV9361-Z7035 SOM on ADRV1CRR-FMC, labgrid place `lablp` (stock Kuiper SD
+card; the run's PL, overlay and module are loaded at run time). Both images are
+variants of one vrt49 project, `hdl/projects/adrv9361z7035_vrt49_sfp`: a 1G SFP
+(1000BASE-X) path on the carrier's GTX. The default build carries the VITA 49.2
+framer with a 1-in-3 frame throttle; `IIOD_UDP_ENABLE=1` taps RX1 I/Q before
+`util_cpack2` into the `iiod_udp_framer` at up to 20 MSPS, the 1G line's limit.
+
+This board is the **pilot and the Tick reference**. Its block designs
+(`system_bd.tcl`, `system_bd_iiod_udp.tcl`) instantiate the vendored scheduler as
+`tick_vendor`, with `vrt49_ad9361_hop_ctrl` driving the AD9361 `fastlock_select`
+pins and gating framer admission; `pps_in` is tied low, so Tick time is
+reset-relative. Every other image reuses this pattern. Both transports are
+*validated* by `hdl-adrv9361-sfp.yml` (each run builds one image and plans one
+`lablp` leg; the run's `hardware-gate` job is the gate, not the other leg's
+skipped job). Tick on both images is *integration artifacts*: the scheduler is
+in the design and its control and transport were qualified, but the timed-GPIO
+staircase and the Tick-timed stream start are not yet gated in these two
+workflows. The platform page is {doc}`../platform-adrv9361-z7035`.
+
+```{include} ../_generated/designs-adrv9361-z7035.md
+```

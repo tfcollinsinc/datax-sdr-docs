@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Board: ADRV9009-ZU11EG on ADRV2CRR-FMC, labgrid place tron (JTAG boot through tron’s exporter; no SD mux). Both images are variants of one vrt49 project, hdl/projects/adrv9009zu11eg_vrt49_corundum: the Corundum 10G shell with a dedicated SFP+ link, point to point into nemo’s Intel 82599 port. The default build carries the VITA 49.2 framer; IIOD_UDP_ENABLE=1 swaps in the iiod_udp_framer that sends libiio UDP sample-mode datagrams. One Vivado build is about 1 h 45 min on the single vivado runner, then about 18 min on tron; a run that builds both images needs about 4 h of serialized time." name="description" />
+
+    <title>ADRV9009-ZU11EG images &#8212; DataX SDR SDK 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=081d7bdb" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme-image-swap.css?v=ba741c76" />
+    <script async="async" src="../_static/app.umd.js?v=6d6e615b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ADRV9361-Z7035 images" href="adrv9361-z7035.html" />
+    <link rel="prev" title="Design Catalog" href="index.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX SDR SDK">
+  <meta name="version" content="">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX SDR SDK</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">ADRV9009-ZU11EG images</a><ul>
+<li><a class="reference internal" href="#iiod-udp-sample-mode">IIOD-UDP sample mode</a></li>
+<li><a class="reference internal" href="#vrt49">VRT49</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="../index.html">
+      <img class="only-light" src="../_static/logo.svg"/>
+      <img class="only-dark" src="../_static/logo.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Concepts</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start-here.html">Start Here: Why SDR Applications Are Hard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../out-of-box-experience.html">The Out-of-Box Experience: From Unboxing to First Capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../background-prior-art.html">Background and Prior Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application-domains.html">Application Domains: What Missions Demand</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture-proposal.html">Architecture Proposal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../streaming-model.html">Streaming Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hdl-datapath-corundum.html">HDL Datapath: JESD → Corundum → Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hdl-datapath-corundum-tx.html">HDL Datapath: Network → Corundum → JESD (TX)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vrt-frame-format.html">VRT Frame Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../timing-synchronization.html">Timing and Synchronization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../non-goals.html">Non-Goals</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">API Specification</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api-design-goals.html">Focused API: Goals and Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-object-model.html">API Object Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-c-core.html">C Core API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-python.html">Python Bindings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-application-mapping.html">Application Archetypes → API Mapping</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Platforms</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9361-z7035.html">Platform: ADRV9361-Z7035</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9009-zu11eg.html">Platform: ADRV9009-ZU11EG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-adrv9009-zc706.html">Platform: ADRV9009 on ZC706</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support-matrix.html">Support Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-parity.html">Platform Parity</a></li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Design Catalog</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ADRV9009-ZU11EG images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adrv9361-z7035.html">ADRV9361-Z7035 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ad9081-zcu102.html">AD9081 + ZCU102 images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vcu118-daq3.html">VCU118 + FMCDAQ3 images</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Requirements &amp; Plan</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-hardware.html">Hardware Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-test.html">Test Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-documentation.html">Documentation Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-support.html">Support Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-process.html">Process Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../checklists.html">Phase-Gate and Release Checklists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release-v0-1.html">Release v0.1 scope</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Download</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://tfcollinsinc.github.io/datax-sdr-docs/datax-sdr-sdk.pdf">PDF version</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Design Catalog</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="adrv9009-zu11eg-images">
+<h1>ADRV9009-ZU11EG images<a class="headerlink" href="#adrv9009-zu11eg-images" title="Link to this heading"></a></h1>
+<p>Board: ADRV9009-ZU11EG on ADRV2CRR-FMC, labgrid place <code class="docutils literal notranslate"><span class="pre">tron</span></code> (JTAG boot through
+tron’s exporter; no SD mux). Both images are variants of one vrt49 project,
+<code class="docutils literal notranslate"><span class="pre">hdl/projects/adrv9009zu11eg_vrt49_corundum</span></code>: the Corundum 10G shell with a
+dedicated SFP+ link, point to point into nemo’s Intel 82599 port. The default
+build carries the VITA 49.2 framer; <code class="docutils literal notranslate"><span class="pre">IIOD_UDP_ENABLE=1</span></code> swaps in the
+<code class="docutils literal notranslate"><span class="pre">iiod_udp_framer</span></code> that sends libiio UDP sample-mode datagrams. One Vivado build is
+about 1 h 45 min on the single <code class="docutils literal notranslate"><span class="pre">vivado</span></code> runner, then about 18 min on <code class="docutils literal notranslate"><span class="pre">tron</span></code>; a run
+that builds both images needs about 4 h of serialized time.</p>
+<p>Both images are <em>validated</em> for their transport, by vrt49’s <code class="docutils literal notranslate"><span class="pre">hdl-corundum.yml</span></code>
+and its UDP sample-mode caller <code class="docutils literal notranslate"><span class="pre">hdl-corundum-iiod-udp.yml</span></code>, and both were
+validated <strong>without Tick</strong>: there is no <code class="docutils literal notranslate"><span class="pre">tick_vendor</span></code> instance in this project at
+the pinned revision. The ETH-8 work for this board is to add the Tick scheduler
+on the Z7035 pattern, gate the timed-GPIO staircase and the Tick-timed stream
+start in both hardware legs, and keep the gates below green while doing it. The
+platform page is <a class="reference internal" href="../platform-adrv9009-zu11eg.html"><span class="doc">Platform: ADRV9009-ZU11EG</span></a>; the SDK-level evidence
+(libdatax timed streams, hopcap) sits there and in the <a class="reference internal" href="../support-matrix.html"><span class="doc">Support Matrix</span></a>.</p>
+<p>Known intermittent: host-side receive drops on nemo failed one <code class="docutils literal notranslate"><span class="pre">ramp_60s</span></code> push
+run at full rate without an FPGA fault (vrt49#127). The rule is to rerun once and
+say so, never to relax the gate.</p>
+<section id="iiod-udp-sample-mode">
+<h2>IIOD-UDP sample mode<a class="headerlink" href="#iiod-udp-sample-mode" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Image</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/adrv9009zu11eg_vrt49_corundum</span></code> (IIOD_UDP_ENABLE=1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>vrt49 revision</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">852f28d31cca</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Labgrid place</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tron</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Receive host</p></td>
+<td><p>nemo, Intel 82599 10G SFP+ (ixgbe), direct point-to-point link from the board’s SFP+</p></td>
+</tr>
+<tr class="row-even"><td><p>Receive engine</p></td>
+<td><p>DAQIRI socket engine in the libiio-daqiri-ci container, MTU 1500</p></td>
+</tr>
+<tr class="row-odd"><td><p>Workflow</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-corundum.yml</span></code> with <code class="docutils literal notranslate"><span class="pre">iiod-udp-enable=true</span></code>, called by <code class="docutils literal notranslate"><span class="pre">hdl-corundum-iiod-udp.yml</span></code> on push; gate <code class="docutils literal notranslate"><span class="pre">ZU11EG</span> <span class="pre">UDP</span> <span class="pre">sample</span> <span class="pre">mode</span> <span class="pre">/</span> <span class="pre">ZU11EG</span> <span class="pre">hardware</span> <span class="pre">gate</span> <span class="pre">(tron</span> <span class="pre">leg</span> <span class="pre">ran</span> <span class="pre">and</span> <span class="pre">passed)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/integration/test_hw_iiod_udp.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CRO pool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cro-ram-4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Tick</p></td>
+<td><p>planned (validated without Tick: the ZU11EG Corundum project carries no tick_vendor instance at the pin; ETH-8 adds it on the adrv9361z7035_vrt49_sfp pattern)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status</p></td>
+<td><p>validated, T2: all five hardware gates, no skips, 7.864 Gb/s payload over 60 s with every loss counter 0 (runs 47319545720, 47409843118); host-side receive drops seen once on a push run (vrt49#127)</p></td>
+</tr>
+<tr class="row-even"><td><p>Evidence</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/docs/iiod-udp/platforms/zu11eg.md#hardware-runs" target="_blank">evidence</a>, <a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/47409843118" target="_blank">run</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rate arithmetic, per stream:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sample rate</p></td>
+<td><p>245,760,000 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p>Channels x bytes per sample</p></td>
+<td><p>2 x 2 = 4 bytes per sample set</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample sets per packet</p></td>
+<td><p>364 (1456 payload bytes)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transport header</p></td>
+<td><p>16 bytes (1472-byte UDP payload)</p></td>
+</tr>
+<tr class="row-even"><td><p>Wire overhead</p></td>
+<td><p>66 bytes (UDP, IPv4, Ethernet, FCS, preamble/SFD, IFG): 1538 bytes per packet</p></td>
+</tr>
+<tr class="row-odd"><td><p>Frame throttle</p></td>
+<td><p>1 in 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Streams</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Note</p></td>
+<td><p>RX0 I/Q, signed 16-bit, 4-byte sample sets; 1456-byte sample payload at MTU 1500 (vrt49 docs/iiod-udp/platforms/zu11eg.md)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Expected</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Packets per second</p></td>
+<td><p>675,164.835</p></td>
+</tr>
+<tr class="row-odd"><td><p>Payload</p></td>
+<td><p>7,864,320,000 b/s (7.864 Gb/s)</p></td>
+</tr>
+<tr class="row-even"><td><p>Wire</p></td>
+<td><p>8,307,228,132 b/s (8.307 Gb/s)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vrt49">
+<h2>VRT49<a class="headerlink" href="#vrt49" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Image</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl/projects/adrv9009zu11eg_vrt49_corundum</span></code> (default build)</p></td>
+</tr>
+<tr class="row-odd"><td><p>vrt49 revision</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">852f28d31cca</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Labgrid place</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tron</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Receive host</p></td>
+<td><p>nemo, Intel 82599 10G SFP+ (ixgbe), direct point-to-point link from the board’s SFP+</p></td>
+</tr>
+<tr class="row-even"><td><p>Receive engine</p></td>
+<td><p>vrt49 SFP qualification capture of hdl-corundum.yml (corundum-hardware-init job)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Workflow</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hdl-corundum.yml</span></code> with <code class="docutils literal notranslate"><span class="pre">iiod-udp-enable=false</span></code>; gate <code class="docutils literal notranslate"><span class="pre">ZU11EG</span> <span class="pre">hardware</span> <span class="pre">gate</span> <span class="pre">(tron</span> <span class="pre">leg</span> <span class="pre">ran</span> <span class="pre">and</span> <span class="pre">passed)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/integration/test_hw_corundum_init.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/integration/test_hw_corundum_sfp.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/integration/test_hw_corundum_pps.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/integration/test_hw_corundum_network.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/integration/test_hw_tx.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CRO pool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cro-ram-4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Tick</p></td>
+<td><p>planned (validated without Tick: no tick_vendor instance in this project at the pin)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status</p></td>
+<td><p>validated, T2: 9-test Corundum qualification, no skips, at the same commit as the UDP sample-mode gate (run 47431719504)</p></td>
+</tr>
+<tr class="row-even"><td><p>Evidence</p></td>
+<td><p><a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/blob/main/doc/source/tutorials/hw-results-zu11eg.md" target="_blank">evidence</a>, <a class="icon git reference external" href="https://github.com/tfcollinsinc/vrt49/actions/runs/47431719504" target="_blank">run</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rate arithmetic, per stream:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sample rate</p></td>
+<td><p>245,760,000 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p>Channels x bytes per sample</p></td>
+<td><p>2 x 2 = 4 bytes per sample set</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample sets per packet</p></td>
+<td><p>360 (1440 payload bytes)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transport header</p></td>
+<td><p>28 bytes (1468-byte UDP payload)</p></td>
+</tr>
+<tr class="row-even"><td><p>Wire overhead</p></td>
+<td><p>66 bytes (UDP, IPv4, Ethernet, FCS, preamble/SFD, IFG): 1534 bytes per packet</p></td>
+</tr>
+<tr class="row-odd"><td><p>Frame throttle</p></td>
+<td><p>1 in 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Streams</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Note</p></td>
+<td><p>RX0 I/Q CI16; v49_packet_mtu 1468 bytes = 367 VITA words, 360 payload words (vrt49 doc/source/how-to/adrv9009-corundum-direct.md)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Expected</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Packets per second</p></td>
+<td><p>682,666.667</p></td>
+</tr>
+<tr class="row-odd"><td><p>Payload</p></td>
+<td><p>7,864,320,000 b/s (7.864 Gb/s)</p></td>
+</tr>
+<tr class="row-even"><td><p>Wire</p></td>
+<td><p>8,377,685,333 b/s (8.378 Gb/s)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="index.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Design Catalog</a>
+    <a href="adrv9361-z7035.html" title="Next document (Alt+Shift+RightArrow)" class="next">ADRV9361-Z7035 images</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

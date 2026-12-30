@@ -1,0 +1,26 @@
+# ADRV9009-ZU11EG images
+
+Board: ADRV9009-ZU11EG on ADRV2CRR-FMC, labgrid place `tron` (JTAG boot through
+tron's exporter; no SD mux). Both images are variants of one vrt49 project,
+`hdl/projects/adrv9009zu11eg_vrt49_corundum`: the Corundum 10G shell with a
+dedicated SFP+ link, point to point into nemo's Intel 82599 port. The default
+build carries the VITA 49.2 framer; `IIOD_UDP_ENABLE=1` swaps in the
+`iiod_udp_framer` that sends libiio UDP sample-mode datagrams. One Vivado build is
+about 1 h 45 min on the single `vivado` runner, then about 18 min on `tron`; a run
+that builds both images needs about 4 h of serialized time.
+
+Both images are *validated* for their transport, by vrt49's `hdl-corundum.yml`
+and its UDP sample-mode caller `hdl-corundum-iiod-udp.yml`, and both were
+validated **without Tick**: there is no `tick_vendor` instance in this project at
+the pinned revision. The ETH-8 work for this board is to add the Tick scheduler
+on the Z7035 pattern, gate the timed-GPIO staircase and the Tick-timed stream
+start in both hardware legs, and keep the gates below green while doing it. The
+platform page is {doc}`../platform-adrv9009-zu11eg`; the SDK-level evidence
+(libdatax timed streams, hopcap) sits there and in the {doc}`../support-matrix`.
+
+Known intermittent: host-side receive drops on nemo failed one `ramp_60s` push
+run at full rate without an FPGA fault (vrt49#127). The rule is to rerun once and
+say so, never to relax the gate.
+
+```{include} ../_generated/designs-adrv9009-zu11eg.md
+```
